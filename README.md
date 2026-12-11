@@ -1,12 +1,14 @@
 # azs-cad
 
-A printed circuit board CAD that runs in a web browser: **one HTML page, `azs-cad.html`**, plain HTML, CSS and JavaScript, no library, no dependency, works offline. Inspired by the spirit of Eagle 4.01 (library, schematic, board), not a clone. The interface is French or English depending on the browser. Current version: **1.73.1**.
+A printed circuit board CAD that runs in a web browser: **one HTML page, `azs-cad.html`**, plain HTML, CSS and JavaScript, no library, no dependency, works offline. Inspired by the spirit of Eagle 4.01 (library, schematic, board), not a clone. The interface is French or English depending on the browser. Current version: **1.102.1**. Full user manual: [azs-cad-manual-en.odt](azs-cad-manual-en.odt) (LibreOffice Writer).
 
 ![Schematic](azs-schematic.png)
 
 ![Board](azs-board.png)
 
-![Gerber preview](azs-gerber.png)
+![Adding a module](azs-merge.png)
+
+![Gerber preview](azs-gerber-en.png)
 
 ## Modules
 
@@ -19,8 +21,8 @@ One project is open at a time and shared in memory by the three modules (nothing
 ## Board
 
 - **Stack-up**: one ground plane below, one plane per secondary supply (same voltages grouped on one layer), signals everywhere. Panel *Supply planes*: per net, auto / no plane / chosen inner layer.
-- **Fabrication minimums** from PCBCart + 33 %; only track width and via drill are set, the copper diameter follows.
-- **Route the ratsnest**: automatic routing by priority (50 ohm lines, signals, supplies, grounds), clockwise spiral from the densest IC, top then bottom pass. A net that has a plane is never drawn as tracks: its pins reach the plane through their via.
+- **Fabrication minimums** from PCBCart + 30 %; only track width and via drill are set, the copper diameter follows.
+- **Route the ratsnest**: automatic routing by priority (50 ohm lines, signals, supplies, grounds), clockwise spiral from the densest IC, top pass then inner layers; as a last step, the +5V main supply is routed on top as a “taut string” (0.5 mm, shortest path rounded around obstacles). A net that has a plane is never drawn as tracks: its pins reach the plane through their via.
 - **Re-route**, three modes (50 ohm lines, patches, planes and filled faces excepted), progress shown in yellow, Esc to stop, a single Ctrl+Z:
   - *shortest*: every track is undone and redrawn; the new trace is kept only if its cost (length + vias) does not rise, or if it runs less often between the pins of a fine-pitch part; pin by pin, segment by segment, step by step (Space, arrows, Esc) with the decision and its reason displayed. A **clearance check** ends it: a track or via too close to foreign copper or to the edge, or lying between two pins, goes back to the ratsnest;
   - *at any cost*: every net is undone and redrawn, supplies routed as tracks first then from shortest to longest, kept even if longer; length and via report before / after;
@@ -30,7 +32,7 @@ One project is open at a time and shared in memory by the three modules (nothing
 - **Fine-pitch parts** (pitch 1.27 mm or less, SOIC included): no track and no via between two neighbouring pins; two vias and a pass underneath or beside are preferred.
 - **Routing weights** (Optimize): distance, power layer, via (mm per layer change), crossing under a 50 ohm line, drawing in a power layer, crossing between fine pins; saved with the board.
 - **Grid and mesh**: board grid always automatic (finest IC pitch); routing mesh independent, dividing the ball pitch (via in every ball); under a ball grid package, inner layers keep their copper bridges between vias.
-- **Group selection**: Ctrl + rectangle(s), release Ctrl: parts, tracks, vias and texts of the area follow the mouse, click to drop; tracks cut by the area edge go back to the ratsnest.
+- **Group selection**: Ctrl + rectangle(s), release Ctrl: parts, tracks, vias and texts of the area follow the mouse, click to drop; tracks cut by the area edge go back to the ratsnest; right click: alignment with equal spacing.
 - **Optimize**: vias, 45 degree corners, parallel tracks spaced, tracks centered between neighbours (a via follows the track, or its entry is shifted at 45 degrees), LEDs / resistors / coupling capacitors moved close to their pins.
 - **Right click on a track**: width, centering, **Round** (one single arc; on an integrated circuit pad, straight exit along the pad axis, then the arc).
 - **Outline**: format of choice, margin, square, convex or concave corners; *Recenter* gives equal margins top / bottom and left / right.
@@ -45,9 +47,16 @@ One project is open at a time and shared in memory by the three modules (nothing
 - The router lets other signals cross under a thick 50 ohm line only as a last resort: inner layer, at 90 degrees, straight, fixed length, counted in the report.
 - Patterns from 400 to 3000 MHz: Wilkinson 2-way divider, T divider 2/4/8 outputs, directional coupler 15/20/30 dB, low-pass and band-pass filters, rectangular patch antenna, quarter-wave monopole.
 
+## Adding a module
+
+- Opening a project while one is open: **Replace** or **Merge**.
+- Merge: the module sheets are added to the schematic, its components renumbered after the existing ones, its library joins the project library.
+- Review of shared net names (strictly equal names): **Connect** or **Rename** (`new-name`); two facing PAD pads with the same name disappear into a direct connection.
+- On the board, the routed module arrives as one block with its tracks, follows the mouse and is dropped with a click; *Group identical voltages* merges supplies of the same value.
+
 ## Outputs
 
-- Gerber RS-274X and Excellon in a zip with preview (unfed zones shown). The export is refused while a silkscreen text lies on a pad.
+- Gerber RS-274X, Excellon and `<name>-XY.csv` placement file in a zip with preview (unfed zones shown). ERC / DRC check on the files read back: the zip stays greyed out while an error is neither fixed nor accepted. A silkscreen text on a pad is framed in red and clipped in the Gerber.
 - Bill of materials `.xls` and `.csv` with the columns of the sample BOM.
 - Project: `<project>.azs.zip` containing `<project>.lib`, `<project>.sch.dxf` and `<project>.brd.dxf` (DXF R12). Ctrl+S saves it. The board is never changed by itself: *Update the board* is offered when the schematic differs.
 

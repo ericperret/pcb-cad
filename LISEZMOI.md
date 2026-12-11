@@ -1,10 +1,12 @@
 # azs-cad
 
-Une CAO de circuits imprimés qui tourne dans un navigateur : **une seule page HTML, `azs-cad.html`**, en HTML, CSS et JavaScript natifs, sans librairie ni dépendance, utilisable hors ligne. Dans l'esprit d'Eagle 4.01 (bibliothèque, schéma, circuit), sans en être un clone. L'interface est en français ou en anglais selon le navigateur. Version actuelle : **1.73.1**.
+Une CAO de circuits imprimés qui tourne dans un navigateur : **une seule page HTML, `azs-cad.html`**, en HTML, CSS et JavaScript natifs, sans librairie ni dépendance, utilisable hors ligne. Dans l'esprit d'Eagle 4.01 (bibliothèque, schéma, circuit), sans en être un clone. L'interface est en français ou en anglais selon le navigateur. Version actuelle : **1.102.1**. Manuel utilisateur complet : [azs-cad-manuel-fr.odt](azs-cad-manuel-fr.odt) (LibreOffice Writer).
 
 ![Schéma](azs-schema.png)
 
 ![Circuit](azs-circuit.png)
+
+![Ajout de module](azs-fusion.png)
 
 ![Aperçu Gerber](azs-gerber.png)
 
@@ -19,8 +21,8 @@ Un seul projet est ouvert à la fois, partagé en mémoire par les trois modules
 ## Circuit
 
 - **Empilage** : une masse unique au dessous, un plan par alimentation secondaire (tensions identiques regroupées sur une même couche), signaux partout. Panneau *Plans d'alimentation* : réseau par réseau, auto / sans plan / couche interne choisie.
-- **Minimums de fabrication** PCBCart + 33 % ; seuls la largeur de piste et le perçage des vias se règlent, le Ø de cuivre en découle.
-- **Router le chevelu** : routage automatique par priorité (lignes 50 Ω, signaux, alimentations, masses), en spirale horaire depuis l'IC le plus dense, passe dessus puis dessous. Une équipotentielle qui a un plan n'est jamais tracée en pistes : ses pattes rejoignent le plan par leur via.
+- **Minimums de fabrication** PCBCart + 30 % ; seuls la largeur de piste et le perçage des vias se règlent, le Ø de cuivre en découle.
+- **Router le chevelu** : routage automatique par priorité (lignes 50 Ω, signaux, alimentations, masses), en spirale horaire depuis l'IC le plus dense, passe dessus puis couches internes ; en dernière étape, l'alimentation principale +5V est routée sur le dessus en « corde tendue » (0,5 mm, plus court chemin arrondi autour des obstacles). Une équipotentielle qui a un plan n'est jamais tracée en pistes : ses pattes rejoignent le plan par leur via.
 - **Re-router**, trois modes (hors lignes 50 Ω, patchs, plans et faces remplies), progression en jaune, Échap pour arrêter, un seul Ctrl+Z :
   - *au plus court* : chaque piste est défaite puis refaite ; le nouveau tracé n'est gardé que si son coût (longueur + vias) ne monte pas, ou s'il passe moins souvent entre les pattes d'un composant fin ; patte par patte, tronçon par tronçon, pas à pas (Espace, flèches, Échap), décision et raison affichées. Un **contrôle d'isolement** termine : piste ou via trop près du cuivre voisin ou du bord, ou posée entre deux pattes, son cuivre repart en chevelu ;
   - *quoi qu'il en coûte* : chaque équipotentielle est défaite et retracée, alimentations en pistes d'abord puis des plus courtes aux plus longues, gardée même plus longue ; bilan longueur et vias avant / après ;
@@ -30,7 +32,7 @@ Un seul projet est ouvert à la fois, partagé en mémoire par les trois modules
 - **Composants fins** (pas de 1,27 mm ou moins, SOIC compris) : ni piste ni via entre deux pattes voisines ; deux vias et passage dessous ou à côté sont préférés.
 - **Pondérations du routage** (Optimiser) : distance, couche d'alimentation, via (mm par changement de couche), passage sous une ligne 50 Ω, dessin dans une couche d'alimentation, passage entre pattes fines ; enregistrées dans le circuit.
 - **Grille et maille** : grille du circuit toujours automatique (pas le plus fin des IC) ; maille du tracé indépendante, divisant le pas des billes (via dans chaque bille) ; sous un boîtier à billes, les couches internes gardent leurs ponts de cuivre entre vias.
-- **Sélection de groupe** : Ctrl + rectangle(s), relâcher Ctrl : composants, pistes, vias et textes de la zone suivent la souris, clic pour poser ; pistes coupées par le bord de la zone remises en chevelu.
+- **Sélection de groupe** : Ctrl + rectangle(s), relâcher Ctrl : composants, pistes, vias et textes de la zone suivent la souris, clic pour poser ; pistes coupées par le bord de la zone remises en chevelu ; clic droit : alignement à espacement égal.
 - **Optimiser** : vias, coudes à 45°, pistes qui se longent espacées, pistes centrées entre voisines (une via suit la piste, ou son attaque est décalée à 45°), LED, résistances et condensateurs de liaison rapprochés de leurs pattes.
 - **Clic droit sur une piste** : largeur, centrage, **Arrondir** (un seul arc ; sur une pastille de circuit intégré, sortie droite dans l'axe puis l'arc).
 - **Contour** : format au choix, marge, coins droits, convexes ou concaves ; *Recentrer* donne des marges égales haut / bas et gauche / droite.
@@ -45,9 +47,16 @@ Un seul projet est ouvert à la fois, partagé en mémoire par les trois modules
 - Le routeur ne laisse passer un autre signal sous une ligne 50 Ω épaisse qu'en dernier recours : couche interne, à 90°, droit, longueur fixe, compté dans le bilan.
 - Motifs de 400 à 3000 MHz : diviseur Wilkinson 2 voies, diviseur en T 2/4/8 sorties, coupleur directionnel 15/20/30 dB, filtres passe-bas et passe-bande, antenne patch rectangulaire, monopôle λ/4.
 
+## Ajout de module
+
+- Ouvrir un projet alors qu'un projet est ouvert : **Remplacer** ou **Fusionner**.
+- Fusionner : les planches du module s'ajoutent au schéma, ses composants sont renumérotés à la suite, sa bibliothèque rejoint celle du projet.
+- Revue des noms de réseau communs (noms strictement égaux) : **Connecter** ou **Renommer** (`new-nom`) ; deux pastilles PAD de même nom face à face disparaissent dans une liaison directe.
+- Sur le circuit, le module routé arrive d'un bloc avec ses pistes, suit la souris et se pose d'un clic ; *Regrouper les tensions identiques* réunit les alimentations de même valeur.
+
 ## Sorties
 
-- Gerber RS-274X et Excellon dans une archive avec aperçu (zones non irriguées visibles). L'export est refusé tant qu'un texte de sérigraphie est sur une pastille.
+- Gerber RS-274X, Excellon et fichier de placement `<nom>-XY.csv` dans une archive avec aperçu (zones non irriguées visibles). Contrôle ERC / DRC sur les fichiers relus : le zip reste grisé tant qu'une erreur n'est ni corrigée ni acceptée. Un texte de sérigraphie sur une pastille est encadré en rouge et coupé dans le Gerber.
 - Nomenclature `.xls` et `.csv` aux colonnes de la BOM de référence.
 - Projet : `<projet>.azs.zip` contenant `<projet>.lib`, `<projet>.sch.dxf` et `<projet>.brd.dxf` (DXF R12). Ctrl+S l'enregistre. Le circuit n'est jamais modifié tout seul : « Mettre à jour le circuit » est proposé quand le schéma diffère.
 

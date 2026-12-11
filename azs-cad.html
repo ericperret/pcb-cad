@@ -5,14 +5,14 @@
  Projet     : azs-cad - CAO de circuits imprimés
  Objet      : Page unique : bibliothèque, schéma et circuit d'un même projet
  Auteur     : Eric PERRET
- Date       : 2026-11-28
- Version    : 1.88.3
+ Date       : 2026-12-11
+ Version    : 1.102.1
  Dépendances: aucune (HTML/CSS/JavaScript natif, fonctionne hors ligne)
  Fichiers   : <projet>.azs.zip, archive du projet qui contient
               <projet>.lib (composants et gabarits du projet),
               <projet>.sch.dxf (schéma), <projet>.brd.dxf (circuit),
               bibliothèques de gabarits .lib communes à tous les projets
- Modules    : Bibliothèque 1.4.1, Schéma 1.21.0, Circuit 1.73.3 (cartouche et
+ Modules    : Bibliothèque 1.4.1, Schéma 1.21.0, Circuit 1.87.1 (cartouche et
               historique de chacun en tête de sa section <template>)
  Historique :
    1.0.0  2026-11-02  Chantier 7 : bibliotheque.html, schema.html et board.html
@@ -439,6 +439,59 @@
                       central) reliée au plan par un pont (U3.10 +3V3 isolé sous le couloir de N58 / N59)
    1.86.2 2026-11-27  Circuit 1.71.2 : ERC, source d'alimentation reconnue au travers d'une self ou d'une ferrite
                       (patte SW / LX d'un convertisseur à découpage, ex. TLV62569)
+   1.102.1 2026-12-11 Circuit 1.87.1 : alimentation principale : le contournement des composants est une priorité, pas
+                      une interdiction ; ce qui ne passe pas en contournant est routé entre les pattes
+   1.102.0 2026-12-11 Circuit 1.87.0 : alimentation principale : poulie = cuivre étranger le plus proche de l'appui,
+                      la corde ne tourne jamais plus que le coude tendu (plus de bosse) ; aucun passage entre deux
+                      pattes voisines d'un même composant, quel que soit le pas
+   1.101.0 2026-12-11 Circuit 1.86.0 : alimentation principale (étape 4) en corde tendue sur poulies : plus d'axe de
+                      sortie imposé, le chemin de la grille ne fixe que le côté des obstacles ; corde tendue puis
+                      chaque appui devient une poulie de rayon le plus grand possible (au plus loin des obstacles)
+   1.100.0 2026-12-11 Circuit 1.85.0 : Router le chevelu, étape 4 : quand il ne reste en chevelu que l'alimentation
+                      principale (dessus), elle est routée sur le dessus, sans via, pistes de 0,5 mm (largeur de la
+                      pastille si elle est plus fine), sortie de patte souple : biais à 45° permis
+   1.99.0 2026-12-10  Circuit 1.84.0 : Élargir les pistes : gonflage par segments d'abord (toutes les pistes à la
+                      fois, segments rigides centrés entre leurs voisines, vias libres comprises), puis élargissement
+   1.98.4 2026-12-10  Circuit 1.83.4 : Élargir les pistes : pistes en arc élargies aussi (tracé ajustable) ;
+                      raccord en T reporté sur le tracé redessiné (ex. N32)
+   1.98.3 2026-12-10  Circuit 1.83.3 : Élargir les pistes : sortie allongée raccordée par une double courbe
+                      (suit un S de tracé arrondi, ex. N72), sinon raccord à 45°
+   1.98.2 2026-12-10  Circuit 1.83.2 : Élargir les pistes : sortie allongée puis arc tangent (plus de cassure) ;
+                      rétrécissement seulement si l'isolement l'exige, 1,5 mm au plus ; arrivée hors axe remise dans
+                      l'axe sans crochet
+   1.98.1 2026-12-10  Circuit 1.83.1 : Élargir les pistes : rétrécissement à la pastille (morceau côté pastille gardé
+                      fin, au plus court, tracé inchangé) quand la sortie ne passe pas à 0,2 mm (ex. N100) ; sortie
+                      allongée aussi sur une piste arrondie
+   1.98.0 2026-12-10  Circuit 1.83.0 : Élargir les pistes : sortie de pastille trop courte allongée dans l'axe (premier
+                      coude reculé) ; piste en cours en jaune, avancement, Échap arrête ; 50 Ω jamais touchées
+   1.97.1 2026-12-10  Circuit 1.82.1 : Élargir les pistes : refusé si la sortie de pastille (droite sur la
+                      demi-pastille plus la largeur) ne tient plus à 0,2 mm, compté à part dans le message
+   1.97.0 2026-12-10  Circuit 1.82.0 : Mise au point ▸ Élargir les pistes à 0,2 mm : piste plus fine élargie (au plus la
+                      largeur de sa pastille) si l'isolement tient, au besoin en écartant son segment ou celui de la
+                      voisine ; sinon laissée telle quelle
+   1.96.1 2026-12-07  Circuit 1.81.1 : Routage ▸ « Pousser les vias de patte en infraction » (pousseur seul) ;
+                      Alt + glisser une via posée dans une patte : la via sort, piste de sortie de la largeur de la
+                      patte ; via à via au moins pastille à pastille
+   1.96.0 2026-12-07  Circuit 1.81.0 : Router le chevelu, pousseur de via d'alimentation : via de patte CMS en
+                      infraction avec une via ou une patte voisine sortie dans l'axe de sa patte au bout d'une piste
+                      minimale, sinon chevelu ; Importer Gerber : titre des couches tiré du nom du fichier
+   1.95.0 2026-12-05  Circuit 1.80.0 : Fichier ▸ Importer Gerber (relecture) : zip de fabrication relu, même
+                      contrôle ERC / DRC contre le circuit ouvert, XY recoupé avec le circuit et le cuivre
+   1.94.0 2026-12-05  Circuit 1.79.0 : le routage applique piste à pastille et trou de via à pastille ;
+                      re-routage forcé : sans tracé légal, l'équipotentielle passe en chevelu
+   1.93.0 2026-12-05  Circuit 1.78.0 : audit des cotes de fabrication, toutes tirées des règles PCBCart + 30 %
+                      (table REGLE) ; contrôles DRC piste à pastille, pastille à pastille, trou de via à pastille,
+                      via dans une pastille ; vernis remis à 0,1 mm
+   1.92.0 2026-12-05  Circuit 1.77.0 : pâte à braser dessus <nom>-pate-dessus.gtp dans le zip ; marge de vernis
+                      0,05 mm (pas de 0,5 mm)
+   1.91.1 2026-12-05  Circuit 1.76.1 : <nom>-XY.csv, CMS seuls, centre du boîtier, rotation IPC-7351
+   1.91.0 2026-12-04  Circuit 1.76.0 : fichier de placement <nom>-XY.csv (Designator, Mid X, Mid Y, Layer,
+                      Rotation ; mm, repère des Gerber, dessus, CMS et traversants) ajouté à <nom>-gerber.zip
+   1.90.0 2026-11-30  Circuit 1.75.0 : Routage ▸ Arrondir tout ce qui peut l'être (hors 50 Ω) : piste courte en
+                      arc unique, piste longue coudes arrondis, isolement et connexion tenus
+   1.89.0 2026-11-30  Circuit 1.74.0 : alimentation principale (+5V) jamais modifiée par les re-routages ; face
+                      du dessus remplie = complément, plus distribution de masse (vias de masse posées) ; îlots
+                      sans via ni patte traversante retirés des faces remplies
    1.88.3 2026-11-28  Circuit 1.73.3 : groupe de passifs : le cadre remplace le contour sérigraphié de chaque boîtier
    1.88.2 2026-11-28  Circuit 1.73.2 : clic droit sur le composant sélectionné = rotation 90° ; groupe de sérigraphie
                       « R1..10.33R » entouré d'un cadre (portée du groupe), pas de groupe si un composant est dans le cadre
@@ -7882,14 +7935,14 @@ function traduire(s) {
  Projet     : azs-cad - CAO de circuits imprimés
  Objet      : Circuit imprimé : import du schéma, gabarits, placement, chevelu
  Auteur     : Eric PERRET
- Date       : 2026-11-28
- Version    : 1.73.3
+ Date       : 2026-12-11
+ Version    : 1.87.1
  Dépendances: aucune (HTML/CSS/JavaScript natif, fonctionne hors ligne)
  Entrées    : bibliothèque .lib (bibliotheque.html), schéma .sch.dxf (schema.html)
  Fichier    : <nom>.brd.dxf (AutoCAD R12, AC1009)
  Fabrication: <nom>-cuivre1.gtl, cuivre2.g2l … cuivreN.gbl, vernis .gts/.gbs, sérigraphie
-              .gto/.gbo, contour .gko (Gerber RS-274X, mm 4.6), perçage .drl
-              (Excellon, mm), regroupés dans <nom>-gerber.zip ;
+              .gto/.gbo, pâte à braser .gtp, contour .gko (Gerber RS-274X, mm 4.6), perçage .drl
+              (Excellon, mm), position des composants <nom>-XY.csv, regroupés dans <nom>-gerber.zip ;
               nomenclature <nom>.bom.xls et <nom>.bom.csv
  Historique :
    0.1.0  2026-10-31  Chantier 5a : import du schéma (composants, équipotentielles,
@@ -8566,6 +8619,107 @@ function traduire(s) {
                       < 0,5 mm, hors pastille dans un BGA), 0,2 (pastille 0,5 à 2 mm, hors pastille, matrices), 0,8
                       (pastille ≥ 2 mm), inférieur si la via ne tient pas ; appliqué après routage et re-routage.
                       DRC : isolements et couronnes re-mesurés sur une fenêtre au pas de 2 µm, tolérance 3 µm
+   1.87.1 2026-12-11  Étape 4 : liaisons restées en chevelu après le contournement reprises avec le passage entre
+                      pattes voisines permis (le but est de router)
+   1.87.0 2026-12-11  Étape 4 : la poulie est le cuivre étranger le plus proche de l'appui (centre de via ou de
+                      pastille ronde, point de piste ou du contour de pastille), rayon de base = demi-épaisseur +
+                      isolement + demi-largeur, agrandi tant que l'arc est libre et que la corde ne tourne pas plus
+                      qu'au coude tendu d'origine (plus de bosse ni de S) ; aucun passage entre deux pattes voisines
+                      d'un même composant, quel que soit le pas (couloirs interdits pendant l'étape 4)
+   1.86.0 2026-12-11  Étape 4 (alimentation principale) : « fil tendu ». Sortie de pastille sans axe imposé, départ du
+                      centre dans n'importe quelle direction ; le chemin de la grille ne sert qu'à choisir le côté de
+                      chaque obstacle ; tension (raccourcis libres, sommets glissés vers la corde de leurs voisins), puis
+                      chaque appui devient une poulie centrée sur l'obstacle, rayon de base isolement + demi-largeur plus
+                      le plus grand surplus libre (jusqu'à 4 mm) : tangentes entre poulies et arcs ; rétrécissement à la
+                      pastille fine conservé, 0,5 mm dès la sortie de sa zone
+   1.85.0 2026-12-11  Router le chevelu, étape 4 : s'il ne reste en chevelu que l'alimentation principale (VCC du
+                      dessus), elle est routée sur le dessus sans via, toutes ses pistes à 0,5 mm, rétrécies à la
+                      pastille plus fine (jamais plus larges que la pastille) ; sortie de patte souple : en plus des
+                      axes, départ en biais à 45° permis sur les pastilles rectangulaires
+   1.84.0 2026-12-10  Élargir les pistes, phase 1 « gonflage » : enveloppe de 0,2 à 1,2 mm par pas de 0,025 mm, toutes
+                      les pistes au même tour ; bloc rigide (segment droit, suite de petits segments d'un arc déformée d'un
+                      seul tenant, segment de bout tenu par une via libre) touché : glisse du plus petit pas qui le libère,
+                      à l'opposé du contact, sans traverser de cuivre ; touché des deux côtés : place idéale ; chaque
+                      glissement contrôlé à la vraie largeur. Phase 2 : élargissement piste par piste (inchangé)
+   1.83.4 2026-12-10  Élargir les pistes : pistes en arc traitées comme les autres (seul compte l'isolement avec les
+                      voisines ; arc devenu polyligne s'il est déplacé) ; sortie allongée : un raccord en T de la même
+                      équipotentielle décroché est reporté au point le plus proche du nouveau tracé, au-delà de la sortie
+                      droite, son premier segment refait à l'isolement (sinon refus)
+   1.83.3 2026-12-10  Élargir les pistes : sortie allongée raccordée à l'ancien tracé par une double courbe (deux arcs
+                      tangents, rayon au moins une demi-largeur), point rejoint pris aux sommets et le long des segments
+                      longs, tracé valide le plus court gardé ; sinon raccord à 45° vers le premier segment long
+   1.83.2 2026-12-10  Élargir les pistes : sortie trop courte allongée dans l'axe, raccord au tracé par le segment
+                      suivant glissé ou un arc tangent (plus de raccord droit cassé) ; rétrécissement à la pastille
+                      seulement si l'isolement l'exige (jamais pour la longueur de sortie), 1,5 mm au plus ; arrivée
+                      hors axe d'une piste élargie remise au centre dans l'axe (passe 4) si le tracé ne s'allonge pas de
+                      plus de 0,3 mm et ne prend pas de crochet
+   1.83.1 2026-12-10  Élargir les pistes : rétrécissement à la pastille : tracé inchangé, premier et / ou dernier
+                      morceau côté pastille gardé à sa largeur d'origine (le plus court possible, isolement et sortie
+                      tenus à chaque largeur), le reste à 0,2 mm ; sortie allongée sur piste arrondie (raccord droit au
+                      premier sommet au-delà de la sortie)
+   1.83.0 2026-12-10  Élargir les pistes : sortie de pastille trop courte pour 0,2 mm allongée dans l'axe (premier
+                      coude reculé : segment suivant glissé, sinon raccord à 45°) ; traitement piste par piste, piste en
+                      cours en jaune fluo, avancement (passe, piste), Échap arrête ; lignes 50 Ω jamais touchées
+   1.82.1 2026-12-10  Élargir les pistes : sortie de pastille tenue à la nouvelle largeur, sinon piste laissée
+                      (comptée à part : sortie de pastille trop courte)
+   1.82.0 2026-12-10  Mise au point ▸ Élargir les pistes à 0,2 mm (hors 50 Ω, alimentation principale,
+                      ponts) : largeur bornée à la pastille d'arrivée ; isolement non tenu : segment intérieur glissé,
+                      sinon segment de la voisine écarté ; sans place, piste et voisines inchangées
+   1.81.1 2026-12-07  Routage ▸ « Pousser les vias de patte en infraction (alimentations) » : le pousseur seul,
+                      sur tout le circuit ou l'équipotentielle sélectionnée. Alt + glisser sur une via posée dans une
+                      patte : la via est prise (et non la patte), sortie à la main avec une piste de sortie de la
+                      largeur de la patte ; refus si via, piste ou via voisine hors règles (via à via : pastille à pastille)
+   1.81.0 2026-12-07  Router le chevelu, étape 1 : pousseur de via d'alimentation ; via d'une équipotentielle à plan
+                      dans une patte CMS (hors bille) en infraction (isolement, trou de via à pastille) : une reste dans
+                      sa patte, l'autre sort dans l'axe de sa patte vers l'extérieur, au bout d'une piste minimale où
+                      tout passe (via à via : pastille à pastille) ; sinon la patte repasse en chevelu. Importer Gerber : titre des couches tiré du nom
+                      du fichier (cuivreN-équipotentielle)
+   1.80.0 2026-12-05  Fichier ▸ Importer Gerber (relecture) : projet vide = visionneuse autonome (contour tiré du
+                      fichier contour, contrôle géométrique seul) ; sinon zip au format de l'export, aperçu et même contrôle
+                      ERC / DRC contre le circuit ouvert ; XY : absent, composant manquant ou en trop, couche,
+                      position (0,01 mm), rotation, pastilles CMS hors du cuivre relu ; pas de téléchargement
+   1.79.0 2026-12-05  Routeur à grille, optimisation et poses de vias : pastilles tenues à 0,135 mm (polygones
+                      compris), trou de via à 0,265 mm d'une pastille CMS hors via dans sa propre pastille.
+                      Re-routage forcé : équipotentielle sans tracé légal remise en chevelu (plus de « laissée
+                      comme avant »)
+   1.78.0 2026-12-05  Règles de fabrication : table PCBCART (valeurs publiées) et REGLE (+ 30 %, arrondi 0,005 mm
+                      supérieur), seule source des cotes : piste 0,1, isolement 0,1, piste à pastille 0,135,
+                      piste à cuivre 0,2, couronne 0,1, perçage 0,2, vernis 0,1, plan interne 0,4, rayon
+                      thermique 0,335, trou de via à pastille 0,265, pastille à pastille 0,17, cuivre au bord
+                      0,26, via au bord 0,26, trou au bord 0,52, sérigraphie trait 0,265 et hauteur 0,995.
+                      Dégagement des plans : plus de réglage (0,4 plans internes, 0,2 faces remplies) ; retrait
+                      du bord 0,5 → 0,26 ; rayons thermiques 0,3 → 0,335 ; marge de vernis 0,05 → 0,1 (valeur de
+                      la 1.77.0 fixée au jugement, retirée) ; sérigraphie : trait mini 0,15 → 0,265, hauteur
+                      0,8 retirée (1,0 mini). Routage et optimisation : pastilles des autres équipotentielles
+                      tenues à 0,135. DRC : piste à pastille, pastille à pastille, trou de via à pastille CMS
+                      (erreurs), vias dans des pastilles CMS (avertissement : option PCBCart « Via in pad ») ;
+                      zone du bord à un pas de relecture près ; contour concave : cordes du retrait à la cote.
+                      Non publiés par PCBCart, gardés : trou à trou 0,25, sérigraphie à pastille 0,15,
+                      dégagement 0,1 sous les boîtiers à billes
+   1.77.0 2026-12-05  Export Gerber : <nom>-pate-dessus.gtp (pochoir) : pastilles CMS des composants du fichier XY,
+                      1:1, pastille centrale EP en 4 fenêtres (64 %) ; marge de vernis 0,1 → 0,05 mm par côté
+                      (BGA et LFCSP au pas de 0,5 mm : barrette de vernis conservée entre pastilles)
+   1.76.1 2026-12-05  <nom>-XY.csv : CMS seuls (traversants exclus) ; centre = origine du gabarit (centre du
+                      boîtier), patch Wilkinson = milieu de sa résistance ; rotation IPC-7351 (orientation du
+                      gabarit déduite de la patte 1 : SOT23, SOT89, SOIC, quartz 4 pattes +90°)
+   1.76.0 2026-12-04  Export Gerber : <nom>-XY.csv dans le zip (Designator, Mid X, Mid Y, Layer, Rotation ; mm,
+                      origine des Gerber ; composants du dessus, CMS et traversants, mêmes exclusions que la
+                      nomenclature : connecteurs J, PAD, PWR, PONT) ; centre = centre des pastilles
+   1.75.0 2026-11-30  Routage ▸ Arrondir tout ce qui peut l'être (tout le circuit, ou l'équipotentielle de la piste
+                      sélectionnée) : tronçon de 5 mm au plus en un seul arc (comme Arrondir, sortie dans l'axe d'une
+                      pastille d'IC), sinon coudes arrondis (arc tangent, plus grand rayon permis par l'isolement, sortie
+                      de pastille droite) ; isolement tenu, couloirs 50 Ω compris (un passage à 90° sous une ligne
+                      reste droit), rien dé-routé ; tout ce qui touchait le tronçon le touche encore, pattes groupées
+                      comme avant, sinon remis ; hors lignes 50 Ω et ponts d'irrigation ; un seul Ctrl+Z
+   1.74.0 2026-11-30  Re-router (au plus court, quoi qu'il en coûte, négocié, tronçons) : l'alimentation principale
+                      (+5V) est exclue comme une ligne 50 Ω, piste du dessus et renforts gardés tels quels. Face du
+                      dessus remplie GND : complément de masse, plus distribution ; la masse se distribue par le
+                      dessous seul (connexité, chevelu, sorties de masse, vias dans les billes) : chaque patte CMS
+                      de masse du dessus reçoit sa via. Faces remplies (dessus, dessous) : une zone sans via ni patte
+                      traversante de la masse est un îlot, retirée (plus de poches entre les billes ni autour d'une
+                      pastille seule). Place de via réservée, toutes couches, sous chaque bille d'alimentation ou de
+                      masse encore sans via : aucune piste d'une autre équipotentielle n'y passe (routeur, re-routages,
+                      tension, contrôle d'isolement)
    1.73.3 2026-11-28  Membres d'un groupe de sérigraphie R, C, L, FB : contour du boîtier effacé (écran et Gerber), le
                       cadre du groupe le remplace ; repères ponctuels gardés ; diodes, LED, IC inchangés
    1.73.2 2026-11-28  Clic droit sur le composant sélectionné (hors pastille reliée à un plan : menu de raccord) =
@@ -8832,9 +8986,10 @@ function traduire(s) {
   #bulle{position:fixed; pointer-events:none; background:#1f2328; color:#fff; border-radius:5px; padding:3px 8px; font-size:12px; white-space:pre; display:none; z-index:25}
 </style>
 <div id="barre">
-  <span class="titre">azs-cad<span>Circuit 1.73.3</span></span>
+  <span class="titre">azs-cad<span>Circuit 1.87.1</span></span>
   <button id="btFichier" class="principal">Fichier ▾</button>
   <input type="file" id="fichierBrd" class="cache" accept=".dxf">
+  <input type="file" id="fichierGerber" class="cache" accept=".zip">
   <input type="file" id="fichierLib" class="cache" accept=".lib,.txt">
   <input type="file" id="fichierSch" class="cache" accept=".dxf">
   <input type="text" id="nomBrd" value="circuit.brd.dxf" spellcheck="false" readonly>
@@ -8882,6 +9037,7 @@ function traduire(s) {
   <div class="op" data-action="maj" title="Circuit vide : import ; sinon mise à jour (seul ce qui a changé repart en chevelu)">Mettre à jour depuis le schéma</div>
   <div class="sepMenu"></div>
   <div class="op" data-action="gerber" title="Gerber RS-274X et Excellon, une couche par fichier">Export Gerber…</div>
+  <div class="op" data-action="importGerber" title="Relecture d'un zip de fabrication (même format que l'export) : aperçu et contrôle ERC / DRC contre le circuit ouvert, rien n'est écrit">Importer Gerber (relecture)…</div>
   <div class="op" data-action="bomXls" title="Colonnes de BOMsample.xls : une ligne par valeur, gabarit et face identiques">Exporter la nomenclature (.xls)</div>
   <div class="op" data-action="bom" title="Mêmes colonnes, séparateur « ; »">Exporter la nomenclature (.csv)</div>
 </div>
@@ -9028,7 +9184,7 @@ var TRAD_EN = [
   ['Tout, dans cet ordre de priorité', 'Everything, in this order of priority'], ['Vias : au plus court, inutiles supprimées', 'Vias: shortest path, useless ones removed'],
   ['Coudes à 45° au lieu de 90°', '45° corners instead of 90°'], ['Écarter les pistes qui se longent', 'Spread traces running side by side'],
   ['Arrivées centrées, dans l\'axe des pastilles', 'Trace ends centred, along the pad axis'], ['sortie(s) de pastille hors axe restante(s) (Re-router)', 'off-axis pad exit(s) remaining (Re-route)'], ['Aligner sur la grille', 'Align to the grid'], ['Ctrl+Z annule', 'Ctrl+Z undoes'],
-  ['via(s) déplacée(s)', 'via(s) moved'], ['supprimée(s)', 'removed'], ['coude(s) à 45°', '45° corner(s)'], ['segment(s) écarté(s)', 'segment(s) spread'], ['Réglages automatiques', 'Automatic settings'], ['Isolement, largeur et via réglés sur le boîtier à billes le plus fin posé', 'Clearance, width and via set from the finest ball-grid package placed'], ['Fabrication (PCBCart + 33 %) : piste et isolement', 'Fabrication (PCBCart + 33%): trace and clearance'], ['via dans la bille', 'via in the ball pad'], ['via(s) de plan dans les billes', 'plane via(s) in ball pads'], ['au minimum', 'minimum'], ['Billes au pas de', 'Balls at pitch'], ['via entre quatre billes', 'via between four balls'], ['aucune via ne tient entre les billes', 'no via fits between the balls'], ['une piste entre deux billes', 'one trace between two balls'], ['aucune piste ne tient entre deux billes', 'no trace fits between two balls'], ['Router le chevelu (liaisons non routées)', 'Route the ratsnest (unrouted links)'], ['Routage du chevelu', 'Ratsnest routing'], ['sur le dessus', 'on top'], ['liaison(s) routée(s)', 'link(s) routed'], ['restante(s)', 'remaining'], ['liaison(s) laissée(s) en chevelu (alimentation principale, patchs)', 'link(s) left as ratsnest (main supply, patches)'], ['segment(s) centré(s) entre les voisines', 'segment(s) centred between neighbours'], ['Centrer entre les voisines (hors « Tout »)', 'Centre between neighbours (not in "Everything")'], ['Centrer entre les voisines', 'Centre between neighbours'],
+  ['via(s) déplacée(s)', 'via(s) moved'], ['supprimée(s)', 'removed'], ['coude(s) à 45°', '45° corner(s)'], ['segment(s) écarté(s)', 'segment(s) spread'], ['Réglages automatiques', 'Automatic settings'], ['Isolement, largeur et via réglés sur le boîtier à billes le plus fin posé', 'Clearance, width and via set from the finest ball-grid package placed'], ['Fabrication (PCBCart + 33 %) : piste et isolement', 'Fabrication (PCBCart + 33%): trace and clearance'], ['via dans la bille', 'via in the ball pad'], ['via(s) de plan dans les billes', 'plane via(s) in ball pads'], ['au minimum', 'minimum'], ['Billes au pas de', 'Balls at pitch'], ['via entre quatre billes', 'via between four balls'], ['aucune via ne tient entre les billes', 'no via fits between the balls'], ['une piste entre deux billes', 'one trace between two balls'], ['aucune piste ne tient entre deux billes', 'no trace fits between two balls'], ['Pousser les vias de patte en infraction (alimentations)', 'Push rule-breaking pad vias out (power)'], ['Router le chevelu (liaisons non routées)', 'Route the ratsnest (unrouted links)'], ['Routage du chevelu', 'Ratsnest routing'], ['sur le dessus', 'on top'], ['liaison(s) routée(s)', 'link(s) routed'], ['restante(s)', 'remaining'], ['liaison(s) laissée(s) en chevelu (alimentation principale, patchs)', 'link(s) left as ratsnest (main supply, patches)'], ['segment(s) centré(s) entre les voisines', 'segment(s) centred between neighbours'], ['Élargir les pistes à 0,2 mm (hors « Tout »)', 'Widen traces to 0.2 mm (not in "Everything")'], ['piste(s) élargie(s) à ', 'trace(s) widened to '], [' avec espacement corrigé, ', ' with spacing corrected, '], [' rétrécie(s) à la pastille, ', ' necked down at the pad, '], [' arrivée(s) remise(s) au centre dans l\'axe)', ' arrival(s) re-centred on the pad axis)'], ['piste(s) laissée(s) (pas de place)', 'trace(s) left (no room)'], ['Élargir les pistes à ', 'Widen traces to '], ['aucune piste élargie', 'no trace widened'], ['aucune piste à élargir', 'no trace to widen'], ['Connexion modifiée : tout est remis', 'Connection changed: everything restored'], ['connexion modifiée, tout est remis', 'connection changed, everything restored'], ['Échap : arrêter', 'Esc: stop'], ['arrêté (Échap)', 'stopped (Esc)'], ['piste(s) laissée(s) (sortie de pastille trop courte pour 0,2 mm)', 'trace(s) left (pad exit too short for 0.2 mm)'], ['Centrer entre les voisines (hors « Tout »)', 'Centre between neighbours (not in "Everything")'], ['Centrer entre les voisines', 'Centre between neighbours'],
   ['arrivée(s) centrée(s)', 'end(s) centred'], ['segment(s) aligné(s) sur la grille', 'segment(s) aligned to the grid'], ['étape(s) annulée(s) (connexions)', 'step(s) cancelled (connections)'],
   ['Colonnes de BOMsample.xls : une ligne par valeur, gabarit et face identiques', 'BOMsample.xls columns: one line per identical value, footprint and side'], ['Mêmes colonnes, séparateur « ; »', 'Same columns, separator “;”'],
   ['Une ligne par valeur et gabarit identiques, séparateur « ; »', 'One line per identical value and footprint, separator “;”'],
@@ -9095,7 +9251,7 @@ var TRAD_EN = [
   ['Texte · sérigraphie', 'Text · silkscreen'],
   ['Recentrer le texte', 'Recenter the text'],
   ['Replace le contour autour des composants, puis le fige', 'Puts the outline back around the components, then fixes it'],
-  ['Recentrer le contour', 'Recenter the outline'], ['Coin bas-gauche', 'Bottom-left corner'], ['(fixe)', '(fixed)'], ['(centré sur les composants)', '(centred on the components)'], ['Arrondir : un seul arc sur toute la ligne pleine largeur', 'Round: a single arc over the whole full-width line'], ['tronçon(s) en arc unique', 'segment(s) as a single arc'], ['rayon', 'radius'], ['tronçon(s) laissé(s), aucun arc libre (isolement ou bord de carte)', 'segment(s) left, no free arc (clearance or board edge)'], ['déjà droit(s) ou en arc', 'already straight or arc'], ['signal(aux) dé-routé(s), passai(en)t sous la ligne', 'signal(s) unrouted, ran under the line'], ['aucun tronçon à arrondir', 'no segment to round'], ['Longueur', 'Length'], ['pleine largeur', 'full width'], ['au total', 'in total'], ['pont(s) d\'irrigation', 'feed bridge(s)'], ['Revue des découplages (propositions, appliquées au schéma)', 'Decoupling review (proposals, applied to the schematic)'], ['Revue des découplages', 'Decoupling review'], ['Appliquer au schéma', 'Apply to the schematic'], ['Fermer', 'Close'], ['Repère', 'Reference'], ['Valeur', 'Value'], ['Raison', 'Reason'], ['Supprimer', 'Delete'], ['Passer à ', 'Change to '], ['condensateur(s) de découplage examiné(s)', 'decoupling capacitor(s) examined'], ['jamais touché(s) (moins de 1 nF, régulateur)', 'never touched (under 1 nF, regulator)'], ['proposition(s)', 'proposal(s)'], ['Rien à proposer : les découplages sont pertinents.', 'Nothing to propose: the decoupling is relevant.'], ['second 100 nF sur ', 'second 100 nF on '], [' 100 nF sur ', ' 100 nF on '], ['gardé', 'kept'], ['à côté de ', 'next to '], ['anti-résonance entre valeurs mélangées', 'anti-resonance between mixed values'], ['passé à 100 nF il serait un second 100 nF sur le point', 'changed to 100 nF it would be a second 100 nF on the point'], ['Placer les découplages (au plus près de leur patte)', 'Place the decoupling capacitors (next to their pin)'], ['Placer les découplages', 'Place decoupling'], ['Placement des découplages…', 'Placing decoupling capacitors…'], ['condensateur(s) déplacé(s)', 'capacitor(s) moved'], ['déjà en place', 'already in place'], ['sans place libre à moins de ', 'no free room within '], ['Router le chevelu pour refaire leurs vias', 'Route the ratsnest to redo their vias'], ['réservoir en plus sur ', 'extra bulk capacitor on '], ['modification(s) faite(s) dans le schéma (Ctrl+Z dans le schéma pour annuler)', 'change(s) made in the schematic (Ctrl+Z in the schematic to undo)'], ['« Mettre à jour le circuit » pour les reporter ici', '"Update the board" to bring them here'], ['sans sérigraphie, pas de place', 'without silkscreen, no room'], ['aucune place pour un pont d\'irrigation : ', 'no room for a feed bridge: '], ['Arrondir', 'Round'], ['Lignes 50 Ω mises à', '50 Ω lines set to'], ['piste(s)', 'trace(s)'], ['trop près du cuivre voisin', 'too close to nearby copper'],
+  ['Recentrer le contour', 'Recenter the outline'], ['Coin bas-gauche', 'Bottom-left corner'], ['(fixe)', '(fixed)'], ['(centré sur les composants)', '(centred on the components)'], ['Arrondir : un seul arc sur toute la ligne pleine largeur', 'Round: a single arc over the whole full-width line'], ['tronçon(s) en arc unique', 'segment(s) as a single arc'], ['rayon', 'radius'], ['tronçon(s) laissé(s), aucun arc libre (isolement ou bord de carte)', 'segment(s) left, no free arc (clearance or board edge)'], ['déjà droit(s) ou en arc', 'already straight or arc'], ['signal(aux) dé-routé(s), passai(en)t sous la ligne', 'signal(s) unrouted, ran under the line'], ['aucun tronçon à arrondir', 'no segment to round'], ['Longueur', 'Length'], ['pleine largeur', 'full width'], ['au total', 'in total'], ['pont(s) d\'irrigation', 'feed bridge(s)'], ['Revue des découplages (propositions, appliquées au schéma)', 'Decoupling review (proposals, applied to the schematic)'], ['Revue des découplages', 'Decoupling review'], ['Appliquer au schéma', 'Apply to the schematic'], ['Fermer', 'Close'], ['Repère', 'Reference'], ['Valeur', 'Value'], ['Raison', 'Reason'], ['Supprimer', 'Delete'], ['Passer à ', 'Change to '], ['condensateur(s) de découplage examiné(s)', 'decoupling capacitor(s) examined'], ['jamais touché(s) (moins de 1 nF, régulateur)', 'never touched (under 1 nF, regulator)'], ['proposition(s)', 'proposal(s)'], ['Rien à proposer : les découplages sont pertinents.', 'Nothing to propose: the decoupling is relevant.'], ['second 100 nF sur ', 'second 100 nF on '], [' 100 nF sur ', ' 100 nF on '], ['gardé', 'kept'], ['à côté de ', 'next to '], ['anti-résonance entre valeurs mélangées', 'anti-resonance between mixed values'], ['passé à 100 nF il serait un second 100 nF sur le point', 'changed to 100 nF it would be a second 100 nF on the point'], ['Placer les découplages (au plus près de leur patte)', 'Place the decoupling capacitors (next to their pin)'], ['Placer les découplages', 'Place decoupling'], ['Placement des découplages…', 'Placing decoupling capacitors…'], ['condensateur(s) déplacé(s)', 'capacitor(s) moved'], ['déjà en place', 'already in place'], ['sans place libre à moins de ', 'no free room within '], ['Router le chevelu pour refaire leurs vias', 'Route the ratsnest to redo their vias'], ['réservoir en plus sur ', 'extra bulk capacitor on '], ['modification(s) faite(s) dans le schéma (Ctrl+Z dans le schéma pour annuler)', 'change(s) made in the schematic (Ctrl+Z in the schematic to undo)'], ['« Mettre à jour le circuit » pour les reporter ici', '"Update the board" to bring them here'], ['sans sérigraphie, pas de place', 'without silkscreen, no room'], ['aucune place pour un pont d\'irrigation : ', 'no room for a feed bridge: '], ['Arrondir', 'Round'], ['Arrondir tout ce qui peut l\'être (hors 50 Ω)', 'Round whatever can be rounded (except 50 Ω)'], ['Arrondir tout : ', 'Round all: '], ['Arrondir tout : rien à arrondir', 'Round all: nothing to round'], [' tronçon(s) examiné(s)', ' segment(s) examined'], [' piste(s) courte(s) en arc unique', ' short trace(s) as a single arc'], [' coude(s) arrondi(s)', ' bend(s) rounded'], [' tronçon(s) laissé(s) (isolement, connexion ou déjà droits)', ' segment(s) left (clearance, connection or already straight)'], [' · remises (connexion) : ', ' · restored (connection): '], ['Lignes 50 Ω mises à', '50 Ω lines set to'], ['piste(s)', 'trace(s)'], ['trop près du cuivre voisin', 'too close to nearby copper'],
   ['Texte sur une pastille : le déplacer (Maj + glisser) ou le placer automatiquement', 'Text on a pad: move it (Shift + drag) or place it automatically'],
   ['Même hauteur et même rotation pour le texte de tous les composants', 'Same height and rotation for the text of all components'],
   ['texte(s) sur une pastille : export Gerber refusé', 'text(s) on a pad: Gerber export refused'],
@@ -10325,7 +10481,7 @@ function traduire(s) {
       if (estPad(e) || (silkDansCadre(c) && e.t !== 'point')) continue;
       w = elMonde(c, e);
       if (!w) continue;
-      ctx.lineWidth = Math.max(w.w || 0, fin);
+      ctx.lineWidth = Math.max(w.w || 0, REGLE.serigTrait, fin);
       ctx.beginPath();
       switch (w.t) {
         case 'trait': ctx.moveTo(w.x1, w.y1); ctx.lineTo(w.x2, w.y2); ctx.stroke(); break;
@@ -10337,15 +10493,52 @@ function traduire(s) {
     }
   }
   /* ======================================================================
+     Règles de fabrication : valeurs publiées par PCBCart + 30 %, arrondies au 0,005 mm supérieur ; seule source
+     des cotes de fabrication du module, aucune cote fixée au jugement.
+     Sources : capacités « Standard PCB » (pcbcart.com/pcb-fab/standard-pcb.html et comparatif prototype /
+     standard) ; pour ce que les capacités ne donnent pas, guide « Design PCBs to Better Take Advantage of
+     PCBCart's Manufacturing Capabilities » (pcbcart.com/article/content/PCB-design-tips.html).
+     Non publiées par PCBCart, à faire confirmer : trou à trou (DRC_MINI.trous), sérigraphie à pastille
+     (MARGE_SERIG), dégagement réduit sous les boîtiers à billes (degEn)
+     ====================================================================== */
+  var MIL = 0.0254;
+  var PCBCART = {
+    piste: 3 * MIL,             /* largeur de piste, 3 mil */
+    isolement: 3 * MIL,         /* piste à piste, 3 mil */
+    pistePastille: 4 * MIL,     /* piste à pastille, 4 mil */
+    pisteCuivre: 6 * MIL,       /* piste à cuivre (remplissage des faces), 6 mil */
+    couronne: 3 * MIL,          /* couronne, 3 mil */
+    percage: 6 * MIL,           /* perçage mécanique, 6 mil */
+    vernis: 0.075,              /* tolérance du vernis LPI, 0,075 mm */
+    plan: 12 * MIL,             /* couche interne, pastille fleur, dégagement A, 12 mil */
+    rayon: 10 * MIL,            /* couche interne, pastille fleur, B et C, 10 mil */
+    viaPastille: 8 * MIL,       /* bord du trou de via au bord d'une pastille (via sous vernis), 8 mil */
+    pastillePastille: 5 * MIL,  /* pastille à pastille, 5 mil */
+    bord: 0.2,                  /* cuivre au bord détouré, 0,2 mm */
+    bordVia: 0.2,               /* bord de via au bord détouré, 0,2 mm */
+    bordTrou: 0.4,              /* bord de trou au bord détouré, 0,4 mm */
+    serigTrait: 8 * MIL,        /* sérigraphie, trait, 8 mil */
+    serigTexte: 30 * MIL        /* sérigraphie, hauteur de caractère, 30 mil */
+  };
+  function plus30(v) { return arr(Math.ceil(v * 1.3 / 0.005 - 1e-6) * 0.005); }
+  var REGLE = {};
+  (function () { var k; for (k in PCBCART) if (PCBCART.hasOwnProperty(k)) REGLE[k] = plus30(PCBCART[k]); })();
+  /* Dégagement du cuivre de masse : plan interne (pastille fleur) ou face remplie (piste à cuivre) */
+  function degagement(n) { return n > 1 && n < bas() ? REGLE.plan : REGLE.pisteCuivre; }
+  /* Écart supplémentaire autour des pastilles pour les pistes et vias des autres équipotentielles : piste à pastille
+     au-delà de l'isolement piste à piste */
+  function haloPastille() { return Math.max(0, REGLE.pistePastille - (B.isolement || MINI.isolement)); }
+  /* ======================================================================
      Textes de sérigraphie au vrai : police au trait du Gerber, hauteur (mm) et
      rotation réelles ; ce qui est dessiné est ce qui sera fabriqué
      ====================================================================== */
   var MARGE_SERIG = 0.15, CONFLITS_SERIG = { comps: [], libres: [] };
   function posTexte(c) { var k = centre(c); return { x: k.x + (c.tx || 0), y: k.y + (c.ty || 0) }; }
-  function hTexte(c) { return c.th || B.serig.h; }
+  function hTexte(c) { return Math.max(c.th || B.serig.h, REGLE.serigTexte); }
+  function hLibre(t) { return Math.max(t.h, REGLE.serigTexte); }
   function rotTexte(c) { return typeof c.trot === 'number' ? c.trot : B.serig.orient; }
   function traitsComp(c) { var p = posTexte(c); return traitsTexte(texteSerig(c), p.x, p.y, hTexte(c), rotTexte(c), c.dessous); }
-  function traitsLibre(t) { return traitsTexte(t.txt, t.x, t.y, t.h, t.rot, t.dessous); }
+  function traitsLibre(t) { return traitsTexte(t.txt, t.x, t.y, hLibre(t), t.rot, t.dessous); }
   /* Rectangle monde [x0, y0, x1, y1] d'un texte au trait centré en (x, y), épaisseur du trait comprise */
   function boiteTexte(txt, x, y, h, rot) {
     var w = (Math.max(1, String(txt).length) * 5 - 1) * h / 6, a = rot * Math.PI / 180, ca = Math.abs(Math.cos(a)), sa = Math.abs(Math.sin(a)),
@@ -10416,7 +10609,7 @@ function traduire(s) {
     }
   }
   /* Cadre de portée d'un groupe de sérigraphie : rectangle autour des pastilles de tous les membres */
-  var MARGE_GROUPE = 0.3, EP_GROUPE = 0.15;
+  var MARGE_GROUPE = 0.3, EP_GROUPE = REGLE.serigTrait;
   function cadreGroupe(l) {
     var b = [Infinity, Infinity, -Infinity, -Infinity];
     l.forEach(function (d) { var q = bboxPadsSeul(d); b[0] = Math.min(b[0], q[0]); b[1] = Math.min(b[1], q[1]); b[2] = Math.max(b[2], q[2]); b[3] = Math.max(b[3], q[3]); });
@@ -10499,7 +10692,7 @@ function traduire(s) {
     return b[0] <= b[2] ? b : bboxMonde(c);
   }
   /* Trait de rappel : texte posé à plus de SEUIL_RAPPEL de ses pastilles, trait fin du bord du texte au bord des pastilles */
-  var SEUIL_RAPPEL = 1.5, EP_RAPPEL = 0.15, RAPPEL_MAX = 12;
+  var SEUIL_RAPPEL = 1.5, EP_RAPPEL = REGLE.serigTrait, RAPPEL_MAX = 12;
   function ecartBoites(p, q) { var dx = Math.max(0, q[0] - p[2], p[0] - q[2]), dy = Math.max(0, q[1] - p[3], p[1] - q[3]); return Math.sqrt(dx * dx + dy * dy); }
   function rappelSeg(pb, bx) {
     var pc = { x: (pb[0] + pb[2]) / 2, y: (pb[1] + pb[3]) / 2 }, a, b, m = 0.2;
@@ -10563,7 +10756,7 @@ function traduire(s) {
     majGroupesSerig();
     CONFLITS_SERIG = {
       comps: B.comps.filter(function (c) { return gab(c) && texteSerig(c) && texteSurPastille(traitsComp(c), hTexte(c), boiteComp(c), pf[c.dessous ? 1 : 0]); }),
-      libres: B.textes.filter(function (t) { return texteSurPastille(traitsLibre(t), t.h, boiteLibre(t), pf[t.dessous ? 1 : 0]); }),
+      libres: B.textes.filter(function (t) { return texteSurPastille(traitsLibre(t), hLibre(t), boiteLibre(t), pf[t.dessous ? 1 : 0]); }),
       chev: [], masques: B.comps.filter(function (c) { return gab(c) && c.tm; }).length
     };
     /* textes qui se chevauchent (même face) */
@@ -10645,7 +10838,7 @@ function traduire(s) {
       return s;
     }
     choix('Contenu', [['ref', 'Référence (R1)'], ['refval', 'Référence.valeur (R1.100K)'], ['val', 'Valeur (100K)']], B.serig.contenu, function (v) { B.serig.contenu = v; });
-    choix('Hauteur', [['0.8', '0,8 mm'], ['1', '1,0 mm'], ['1.2', '1,2 mm'], ['1.5', '1,5 mm']], B.serig.h, function (v) { B.serig.h = parseFloat(v); B.comps.forEach(function (c) { c.th = B.serig.h; }); });
+    choix('Hauteur', [['1', '1,0 mm'], ['1.2', '1,2 mm'], ['1.5', '1,5 mm']], Math.max(B.serig.h, 1), function (v) { B.serig.h = parseFloat(v); B.comps.forEach(function (c) { c.th = B.serig.h; }); });
     choix('Orientation', [['0', 'Horizontale'], ['90', 'Verticale']], B.serig.orient, function (v) { B.serig.orient = parseInt(v, 10); B.comps.forEach(function (c) { c.trot = B.serig.orient; }); });
     b.appendChild(E('div', 'stat', 'Trait ' + String(epTexte(B.serig.h)).replace('.', ',') + ' mm · rappel ' + String(EP_RAPPEL).replace('.', ',') + ' mm au-delà de ' + String(SEUIL_RAPPEL).replace('.', ',') + ' mm des pastilles'));
     sel = E('div', 'boutons'); b.appendChild(sel);
@@ -11098,7 +11291,7 @@ function traduire(s) {
     if (B.coupe) {
       va = E('button', '', 'Inverser AGND / DGND'); va.addEventListener('click', function () { empiler(); B.coupe.agndG = !B.coupe.agndG; toutRafraichir(); }); d.appendChild(va);
       va = E('button', '', 'Supprimer la coupe'); va.addEventListener('click', function () { empiler(); B.coupe = null; toutRafraichir(); }); d.appendChild(va);
-      b.appendChild(E('div', 'stat', 'Coupe : ' + B.coupe.pts.length + ' points · saignée ' + String(arr(2 * B.degPlan)).replace('.', ',') + ' mm · GND simple côté AGND'));
+      b.appendChild(E('div', 'stat', 'Coupe : ' + B.coupe.pts.length + ' points · saignée ' + String(arr(2 * REGLE.plan)).replace('.', ',') + ' mm · GND simple côté AGND'));
     } else if (netParNom('DGND')) b.appendChild(E('div', 'avert', 'DGND sans coupe : ses pastilles ne sont pas reliées aux plans de masse.'));
     sel = champ(b, 'Masse des faces', E('select'));
     [['', 'Dessous'], ['H', 'Dessus et dessous']].forEach(function (v) { var o = E('option', '', v[1]); o.value = v[0]; sel.appendChild(o); });
@@ -11109,7 +11302,7 @@ function traduire(s) {
     if (B.vias.some(function (v) { return v.couture; })) { va = E('button', '', 'Retirer les vias de couture'); va.addEventListener('click', retirerCouture); d.appendChild(va); }
     va = E('button', '', 'Renforcer les vias de puissance'); va.title = 'Inductances, régulateurs à découpage et leurs condensateurs sur un réseau à plan : plusieurs vias alignées dans la pastille (0,3/0,6 si la place le permet)'; va.addEventListener('click', renforcerVias); d.appendChild(va);
     if (B.vias.some(function (v) { return v.renfort; })) { va = E('button', '', 'Retirer les vias de renfort'); va.addEventListener('click', retirerRenforts); d.appendChild(va); }
-    b.appendChild(E('div', 'stat', 'Faces et plans : dégagement ' + String(B.degPlan).replace('.', ',') + ' mm, rayons thermiques, îlots isolés supprimés à l\'export · vias de couture : ' + B.vias.filter(function (v) { return v.couture; }).length + ' · vias de renfort : ' + B.vias.filter(function (v) { return v.renfort; }).length));
+    b.appendChild(E('div', 'stat', 'Faces et plans : dégagement ' + String(REGLE.plan).replace('.', ',') + ' mm (plans), ' + String(REGLE.pisteCuivre).replace('.', ',') + ' mm (faces), rayons thermiques, îlots isolés supprimés à l\'export · vias de couture : ' + B.vias.filter(function (v) { return v.couture; }).length + ' · vias de renfort : ' + B.vias.filter(function (v) { return v.renfort; }).length));
     va = tousPads().filter(function (p) { return enPlein(p.ref, p.nom) && coucheRaccord(p); }).length;
     b.appendChild(E('div', 'stat', 'Clic droit sur une pastille : frein thermique ou plein' + (va ? ' · ' + va + ' pastille(s) en plein' : '')));
     if (B.nc === 2) return;
@@ -11123,9 +11316,7 @@ function traduire(s) {
       .forEach(function (n) { var o = E('option', '', n); o.value = n; sel.appendChild(o); });
     sel.value = B.planVcc && netParNom(B.planVcc) && estAlim(netParNom(B.planVcc)) ? B.planVcc : '';
     sel.addEventListener('change', function () { empiler(); B.planVcc = this.value; toutRafraichir(); });
-    inp = champ(b, 'Dégagement (mm)', E('input')); inp.value = B.degPlan;
-    inp.addEventListener('change', function () { var v = lireNb(this.value); if (v && v < B.isolement) refusMini('Dégagement', B.isolement); else if (v && v !== B.degPlan) { empiler(); B.degPlan = arr(v); toutRafraichir(); } this.value = B.degPlan; });
-    b.appendChild(E('div', 'stat', 'Thermiques : 4 rayons de 0,3 mm · retrait du bord 0,5 mm · vias reliées en plein'));
+    b.appendChild(E('div', 'stat', 'Thermiques : 4 rayons de ' + String(RAYON_THERMIQUE).replace('.', ',') + ' mm · retrait du bord ' + String(RETRAIT_PLAN).replace('.', ',') + ' mm · vias reliées en plein · règles PCBCart + 30 %'));
     if (!netParNom('GND') && !netParNom('AGND') && !netParNom('DGND')) b.appendChild(E('div', 'avert', 'Aucune équipotentielle GND : le plan GND reste isolé.'));
   }
   /* --- Couches internes : état, vider une couche, ponts retirés des couches devenues plans --- */
@@ -11423,14 +11614,16 @@ function traduire(s) {
     if (B.route) { if (ev.button === 0) clicRoute(w); else if (ev.button === 2) terminerRoute(); return true; }
     if (ev.button !== 0) return false;
     pads = tousPads();
-    if (padSous(pads, w.x, w.y, 0)) { B.selP = null; B.selV = null; departRoute(w); toutRafraichir(); return true; }
-    v = pontSous(w);
-    if (v) { debutGlisserPont(v, w); toutRafraichir(); return true; }
+    /* Alt + glisser : la via d'abord, même posée dans une pastille (via dans la pastille sortie à la main) */
+    v = ev.altKey ? viaSous(w.x, w.y) : -1;
+    if (v < 0 && padSous(pads, w.x, w.y, 0)) { B.selP = null; B.selV = null; departRoute(w); toutRafraichir(); return true; }
+    v = v >= 0 ? -1 : pontSous(w);
+    if (v && v !== -1) { debutGlisserPont(v, w); toutRafraichir(); return true; }
     v = viaSous(w.x, w.y);
     if (v >= 0) {
       /* via : clic = sélection (second clic sans bouger = départ d'un tracé) ; glisser = déplacement à la main,
          les bouts de pistes posés sur la via la suivent */
-      B.drag = { via: v, dejaSel: B.selV === v, w: w, x0: accrocheTrace(w.x), y0: accrocheTrace(w.y), vx: B.vias[v].x, vy: B.vias[v].y, att: viaAttaches(v), avant: instantane(), bouge: false };
+      B.drag = { via: v, dejaSel: B.selV === v, w: w, x0: accrocheTrace(w.x), y0: accrocheTrace(w.y), vx: B.vias[v].x, vy: B.vias[v].y, att: viaAttaches(v), avant: instantane(), bouge: false, pad: padDeVia(v) };
       B.selV = v; B.selP = null;
       toutRafraichir(); return true;
     }
@@ -11460,6 +11653,13 @@ function traduire(s) {
     });
     return l;
   }
+  /* Pastille CMS (une couche) de la même équipotentielle sous la via : via dans la pastille, sinon null */
+  function padDeVia(v) {
+    var via = B.vias[v], p = padSous(tousPads(), via.x, via.y, 0), nt;
+    if (!p || p.e.t !== 'smd' || p.couches.length !== 1) return null;
+    nt = netDe(p.ref + ':' + p.nom);
+    return nt && nt.nom === via.net ? p : null;
+  }
   function glisserVia(d, w) {
     var dx = accrocheTrace(w.x) - d.x0, dy = accrocheTrace(w.y) - d.y0, via = B.vias[d.via];
     if (!dx && !dy && !d.bouge) return;
@@ -11472,14 +11672,19 @@ function traduire(s) {
     var via = B.vias[d.via], ok, ancien = OPT, err = '';
     if (!d.bouge) { if (d.dejaSel) { B.selV = null; departRoute(d.w); } return; }
     optDebut();
+    /* via sortie de sa pastille (Alt + glisser) : piste de sortie de la largeur de la patte, du centre de la patte à la via */
+    if (d.pad && !dansForme(d.pad.e, via.x, via.y, 0)) { d.sortie = { couche: d.pad.couches[0], w: arr(Math.min(d.pad.e.dx, d.pad.e.dy)), net: via.net, pts: [optPt(d.pad.e.x, d.pad.e.y), optPt(via.x, via.y)] }; B.pistes.push(d.sortie); OPT.obs = {}; }
     ok = optDansCarte(via, via.diam / 2) && optJeu(via, via, via.diam / 2, 0, via.net, B.isolement) >= B.isolement - 1e-6;
     if (!ok) err = 'via trop près du cuivre voisin';
+    if (ok && B.vias.some(function (w2) { return w2 !== via && dist(w2, via) - (w2.diam + via.diam) / 2 < REGLE.pastillePastille - 1e-9; })) { ok = false; err = 'via trop près d\'une via voisine (pastille à pastille)'; }
+    if (ok && d.sortie && !optLibre(d.sortie.pts[0], d.sortie.pts[1], d.sortie.w / 2, d.sortie.couche, via.net)) { ok = false; err = 'piste de sortie trop près du cuivre voisin'; }
     d.att.forEach(function (a) {
       var t = B.pistes[a.i], k2 = a.k === 0 ? 1 : a.k - 1;
       if (ok && t.pts.length > 1 && !optLibre(t.pts[a.k], t.pts[k2], t.w / 2, t.couche, t.net)) { ok = false; err = 'piste trop près du cuivre voisin'; }
     });
     OPT = ancien;
     if (ok) { d.att.forEach(function (a) { var t = B.pistes[a.i]; t.pts = optNettoyer(t.pts); }); empiler(d.avant); message('Via déplacée'); return; }
+    if (d.sortie) B.pistes.splice(B.pistes.indexOf(d.sortie), 1);
     via.x = d.vx; via.y = d.vy;
     d.att.forEach(function (a) { var q = B.pistes[a.i].pts[a.k]; q.x = a.x; q.y = a.y; });
     message('Déplacement refusé : ' + err + ' (isolement ' + String(B.isolement).replace('.', ',') + ' mm)', true);
@@ -11593,9 +11798,8 @@ function traduire(s) {
      Routage manuel (pistes, vias) et connexité
      Piste : { couche: 1..4, w, net, pts: [{x, y}] } — Via : { x, y, perc, diam, net }
      ====================================================================== */
-  /* Minimums de fabrication : PCBCart standard (piste/isolement 3 mil = 0,076, perçage 6 mil = 0,152,
-     couronne 3 mil = 0,076) + 30 %, arrondis au 0,005 mm supérieur ; réglages d'un nouveau circuit = ces minimums */
-  var MINI = { piste: 0.1, isolement: 0.1, percage: 0.2, couronne: 0.1 };
+  /* Minimums de fabrication (REGLE : PCBCart + 30 %) ; réglages d'un nouveau circuit = ces minimums */
+  var MINI = { piste: REGLE.piste, isolement: REGLE.isolement, percage: REGLE.percage, couronne: REGLE.couronne };
   var MAT_GAB = {};
   function matriceGabarit(p) {
     var pads, cles = {}, pas, i, e, k, d = 0, ok = false;
@@ -11679,7 +11883,8 @@ function traduire(s) {
   function nomPlan(n) { var g = pile().g[n]; return g ? g.join(' + ') : netRemp(n); }
   function substratDefaut(nc) { return nc >= 8 ? 1.6 : 0.8; }
   var COUL_INTERNE = { 2: '#D9A21B', 3: '#2E9E5B', 4: '#A855F7', 5: '#14B8A6', 6: '#E879A6', 7: '#84CC16' };
-  var RETRAIT_PLAN = 0.5, RAYON_THERMIQUE = 0.3;
+  /* retrait du cuivre au bord = cuivre au bord ; rayon thermique = pastille fleur B, C (REGLE) */
+  var RETRAIT_PLAN = REGLE.bord, RAYON_THERMIQUE = REGLE.rayon;
   function bas() { return B.nc; }
   function toutesCouches() { var r = [], n; for (n = 1; n <= B.nc; n++) r.push(n); return r; }
   function typeCouche(n) { return pile().t[n - 1]; }
@@ -11736,7 +11941,9 @@ function traduire(s) {
   /* L'équipotentielle est-elle celle du remplissage de la couche n au point (x, y) ? */
   function relieRemp(n, net, x, y) { var r = netRemp(n); if (!r || !net) return false; return r === 'GND' ? relieMasse(net, x, y) : dansPlan(n, net); }
   function cleRemp(n, x, y) { var r = netRemp(n); return r === 'GND' ? cleMasse(x, y) : 'PLAN:' + r; }
-  function coucheRemp(net, x, y) { var n; for (n = 1; n <= B.nc; n++) if (relieRemp(n, net, x, y)) return n; return 0; }
+  /* Couche qui distribue l'équipotentielle : la face du dessus remplie n'est qu'un complément de masse (morcelée entre
+     les pattes, sous les billes), jamais une distribution : la masse se distribue par le dessous */
+  function coucheRemp(net, x, y) { var n; for (n = 2; n <= B.nc; n++) if (relieRemp(n, net, x, y)) return n; return 0; }
   /* Raccord au plan par pastille : frein thermique par défaut ; plein si la patte figure dans c.plein
      (noms de pattes séparés par « | », chaîne simple pour que l'annulation la copie) */
   function pattesPleines(c) { return c && c.plein ? String(c.plein).split('|') : []; }
@@ -11801,7 +12008,7 @@ function traduire(s) {
         if (!dansContour(ct, { x: x, y: y }, rv + 0.5) || empieteCoin(ct, [x - rv, y - rv, x + rv, y + rv])) continue;
         if (x > az[0][0] - rv - 0.3 && x < az[1][0] + rv + 0.3 && y > az[0][1] - rv - 0.3 && y < az[2][1] + rv + 0.3) continue;
         if (pz.some(function (q) { return x > q[0] - rv && x < q[2] + rv && y > q[1] - rv && y < q[3] + rv; })) continue;
-        if (B.coupe && coupeEtendue().some(function (q, i, t) { return i > 0 && distSeg(x, y, t[i - 1], q) < rv + B.degPlan + 0.2; })) continue;
+        if (B.coupe && coupeEtendue().some(function (q, i, t) { return i > 0 && distSeg(x, y, t[i - 1], q) < rv + REGLE.plan + 0.2; })) continue;
         if (B.vias.concat(l).some(function (v) { return Math.sqrt((v.x - x) * (v.x - x) + (v.y - y) * (v.y - y)) < rv + v.diam / 2 + B.isolement; })) continue;
         obs[net] = obs[net] || obstacles(net);
         ok = !conflits({ x: x, y: y }, { x: x, y: y }, rv, 0, obs[net]).length;
@@ -11918,7 +12125,7 @@ function traduire(s) {
     if (o) { l = o.pts.concat(o.cur ? [o.cur] : []); if (!l.length) return; }
     if (!l) return;
     monde();
-    ctx.strokeStyle = B.nc > 2 ? coulCouche(2) : '#D9A21B'; ctx.lineWidth = Math.max(2 * B.degPlan, 1.5 / B.z); ctx.setLineDash([6 / B.z, 4 / B.z]); ctx.lineCap = 'butt';
+    ctx.strokeStyle = B.nc > 2 ? coulCouche(2) : '#D9A21B'; ctx.lineWidth = Math.max(2 * REGLE.plan, 1.5 / B.z); ctx.setLineDash([6 / B.z, 4 / B.z]); ctx.lineCap = 'butt';
     ctx.beginPath(); ctx.moveTo(l[0].x, l[0].y); for (k = 1; k < l.length; k++) ctx.lineTo(l[k].x, l[k].y); ctx.stroke(); ctx.setLineDash([]);
     if (o || l.length < 2) return;
     k = Math.floor((l.length - 1) / 2); a = l[k]; b = l[k + 1]; dx = b.x - a.x; dy = b.y - a.y; n = Math.sqrt(dx * dx + dy * dy) || 1;
@@ -12042,7 +12249,7 @@ function traduire(s) {
       for (i = 0; i < pads.length; i++) if (pads[i].e.t === 'pad') { t = netDe(pads[i].ref + ':' + pads[i].nom); l = t ? clePlan(t.nom, pads[i].e.x, pads[i].e.y) : null; if (l) u('P:' + pads[i].ref + ':' + pads[i].nom, l); }
       for (j = 0; j < B.vias.length; j++) { l = clePlan(B.vias[j].net, B.vias[j].x, B.vias[j].y); if (l) u('V' + j, l); }
     }
-    [1, bas()].forEach(function (n) {
+    [bas()].forEach(function (n) {
       var q, nt;
       if (!remplit(n)) return;
       for (i = 0; i < pads.length; i++) if (pads[i].couches.indexOf(n) >= 0) { nt = netDe(pads[i].ref + ':' + pads[i].nom); if (nt && relieRemp(n, nt.nom, pads[i].e.x, pads[i].e.y)) u('P:' + pads[i].ref + ':' + pads[i].nom, cleRemp(n, pads[i].e.x, pads[i].e.y)); }
@@ -12485,8 +12692,8 @@ function traduire(s) {
     b.appendChild(E('div', 'stat', 'Liaisons restant à router : ' + chevelu().length));
     inp = E('div', 'boutons'); b.appendChild(inp);
     sel = E('button', '', 'Pondérations du routage…'); sel.addEventListener('click', dialoguePoids); inp.appendChild(sel);
-    blocOperations(f, 'Opérations de routage · ' + cibleOpt(), [['chevelu', 'Router le chevelu (liaisons non routées)'], ['rerouter', 'Re-router au plus court, ligne par ligne, puis tout'],
-      ['forcer', 'Re-router quoi qu\'il en coûte (hors 50 Ω), gardé même plus long'], ['negocier', 'Re-router par négociation (optimum global, hors 50 Ω)'], ['milieu', 'Centrer entre les voisines']], optimiser);
+    blocOperations(f, 'Opérations de routage · ' + cibleOpt(), [['chevelu', 'Router le chevelu (liaisons non routées)'], ['pousservias', 'Pousser les vias de patte en infraction (alimentations)'], ['rerouter', 'Re-router au plus court, ligne par ligne, puis tout'],
+      ['forcer', 'Re-router quoi qu\'il en coûte (hors 50 Ω), gardé même plus long'], ['negocier', 'Re-router par négociation (optimum global, hors 50 Ω)'], ['milieu', 'Centrer entre les voisines'], ['arrondir', 'Arrondir tout ce qui peut l\'être (hors 50 Ω)']], optimiser);
     reconnaitrePonts();
     blocOperations(f, 'Irrigation · ' + Object.keys(pontsGroupes()).length + ' pont(s)', [['placer', 'Placer les ponts (plans d\'alimentation coupés)'], ['reset', 'Reset : supprimer tous les ponts'],
       ['deplacer', 'Déplacer : clic sur un pont (ligne, via ou texte) puis glisser']], function (k) { if (k === 'placer') placerPonts(); else if (k === 'reset') resetPonts(); else deplacerPonts(); });
@@ -12504,7 +12711,7 @@ function traduire(s) {
   function ficheMiseAuPoint(f) {
     blocOperations(f, 'Découplages', [['decouplage', 'Revue des découplages (propositions, appliquées au schéma)'], ['placerdec', 'Placer les découplages (au plus près de leur patte)']], optimiser);
     blocOperations(f, 'Passes de finition · ' + cibleOpt(), [['tout', 'Tout, dans cet ordre de priorité'], ['vias', '1 · Vias : au plus court, inutiles supprimées'], ['coudes', '2 · Coudes à 45° au lieu de 90°'],
-      ['ecarter', '3 · Écarter les pistes qui se longent'], ['centrer', '4 · Arrivées centrées, dans l\'axe des pastilles'], ['grille', '5 · Aligner sur la grille']], optimiser);
+      ['ecarter', '3 · Écarter les pistes qui se longent'], ['centrer', '4 · Arrivées centrées, dans l\'axe des pastilles'], ['grille', '5 · Aligner sur la grille'], ['elargir', 'Élargir les pistes à 0,2 mm (hors « Tout »)']], optimiser);
     f.lastChild.appendChild(E('div', 'stat', 'Clic sur une piste ou une via : passes limitées à son équipotentielle · Ctrl+Z annule'));
   }
   /* Sérigraphie : opérations, puis format et contrôle */
@@ -12555,8 +12762,8 @@ function traduire(s) {
       n = (netDe(pads[i].ref + ':' + pads[i].nom) || {}).nom || '';
       if (n && n === net) continue;
       f = formePad(pads[i].e);
-      if (f.disque) r.push({ k: 'd', c: { x: f.disque.x, y: f.disque.y }, r: f.disque.r, couches: pads[i].couches });
-      else r.push({ k: 'p', pts: f.pts.map(function (q) { return { x: q[0], y: q[1] }; }), couches: pads[i].couches });
+      if (f.disque) r.push({ k: 'd', c: { x: f.disque.x, y: f.disque.y }, r: f.disque.r + haloPastille(), couches: pads[i].couches });
+      else r.push({ k: 'p', pts: f.pts.map(function (q) { return { x: q[0], y: q[1] }; }), r: haloPastille(), couches: pads[i].couches });
     }
     for (i = 0; i < B.pistes.length; i++) {
       t = B.pistes[i];
@@ -12575,14 +12782,14 @@ function traduire(s) {
     var q, best, i, j, m;
     if (o.k === 'd') { q = projSeg(o.c, a, b); return { d: dist(q, o.c) - o.r - h, p: q }; }
     if (o.k === 's') { m = distSegSeg(a, b, o.a, o.b); return { d: m.d - o.r - h, p: m.p }; }
-    if (dansPoly(o.pts, a)) return { d: -h, p: a };
-    if (dansPoly(o.pts, b)) return { d: -h, p: b };
+    if (dansPoly(o.pts, a)) return { d: -h - (o.r || 0), p: a };
+    if (dansPoly(o.pts, b)) return { d: -h - (o.r || 0), p: b };
     best = null;
     for (i = 0, j = o.pts.length - 1; i < o.pts.length; j = i++) {
       m = distSegSeg(a, b, o.pts[j], o.pts[i]);
       if (!best || m.d < best.d) best = m;
     }
-    return { d: best.d - h, p: best.p };
+    return { d: best.d - h - (o.r || 0), p: best.p };
   }
   /* Conflits d'un segment sur une couche (couche 0 : via, toutes couches) */
   function conflits(a, b, h, couche, obs) {
@@ -12759,34 +12966,61 @@ function traduire(s) {
      angle de départ, balayage), pas de ARC_PAS degrés et ARC_CORDE mm au plus. Puis les signaux (hors masse) qui
      passent sous la ligne arrondie sont dé-routés (retour au chevelu) ; un seul Ctrl+Z */
   var ARC_PAS = 3, ARC_CORDE = 1, ARC_FLECHES = [1, 0.9, 1.1, 0.8, 1.2, 0.7, 1.3, 0.6, 1.4, 0.5, 1.5, 0.4, 0.3, 0.2, 0.1];
+  /* arc de S à E de flèche fl (> 0 : bombé à gauche de S → E) */
+  function arcEntre(S, E, fl) {
+    var ux = E.x - S.x, uy = E.y - S.y, c = Math.sqrt(ux * ux + uy * uy), h = c / 2, R, C, a0, th, da, m, pts = [], k;
+    ux /= c; uy /= c;
+    R = (h * h + fl * fl) / (2 * Math.abs(fl));
+    C = { x: (S.x + E.x) / 2 - uy * (fl - (fl > 0 ? R : -R)), y: (S.y + E.y) / 2 + ux * (fl - (fl > 0 ? R : -R)) };
+    th = 2 * Math.atan2(h, R - Math.abs(fl)); da = fl > 0 ? -th : th;
+    a0 = Math.atan2(S.y - C.y, S.x - C.x);
+    m = Math.max(2, Math.ceil(th * 180 / Math.PI / ARC_PAS), Math.ceil(R * th / ARC_CORDE));
+    for (k = 0; k <= m; k++) pts.push(optPt(C.x + R * Math.cos(a0 + da * k / m), C.y + R * Math.sin(a0 + da * k / m)));
+    pts[0] = optPt(S.x, S.y); pts[m] = optPt(E.x, E.y);
+    return { pts: pts, arc: { x: arr(C.x), y: arr(C.y), r: arr(R), a0: Math.round(a0 * 1e6) / 1e6, da: Math.round(da * 1e6) / 1e6 } };
+  }
+  /* bout sur une pastille de circuit intégré : sortie droite dans l'axe de la pastille le plus proche du départ du
+     tracé, sur la demi-pastille plus une largeur de piste ; l'arc commence au bout de cette sortie */
+  function sortiePadIC(Q, Qn, t, net) {
+    var i = optPadSous(Q, t.couche, net), c, C, l, vx, vy, best = null, bs = -2;
+    if (i < 0) return null;
+    c = compParRef(OPT.pads[i].ref);
+    if (!c || c.type !== 'IC') return null;
+    C = optCentre(i); l = dist(Q, Qn); if (l < 1e-6) return null;
+    vx = (Qn.x - Q.x) / l; vy = (Qn.y - Q.y) / l;
+    optAxes(i).forEach(function (A) { var sc = A.d[0] * vx + A.d[1] * vy; if (sc > bs) { bs = sc; best = A; } });
+    return best ? { c: C, s: optPt(C.x + best.d[0] * (best.L0 + t.w), C.y + best.d[1] * (best.L0 + t.w)) } : null;
+  }
+  /* Jonction bout à bout des pistes retenues par « garder » (même couche ; jonction sans via, pastille ni troisième piste) */
+  function joindreTroncons(garder) {
+    var fait = true, i, j, a, b, ok, q;
+    function deg(q, couche) {
+      var c = 0;
+      B.pistes.forEach(function (u) { if (u.couche === couche && optDistPoly(q, u.pts) <= u.w / 2 + 0.01) c++; });
+      return c;
+    }
+    while (fait) {
+      fait = false;
+      for (i = 0; i < B.pistes.length && !fait; i++) for (j = i + 1; j < B.pistes.length && !fait; j++) {
+        a = B.pistes[i]; b = B.pistes[j];
+        if (!garder(a) || !garder(b) || a.couche !== b.couche) continue;
+        ok = null;
+        if (optEg(a.pts[a.pts.length - 1], b.pts[0])) { ok = a.pts.concat(b.pts.slice(1)); q = b.pts[0]; }
+        else if (optEg(a.pts[a.pts.length - 1], b.pts[b.pts.length - 1])) { ok = a.pts.concat(b.pts.slice(0, -1).reverse()); q = b.pts[b.pts.length - 1]; }
+        else if (optEg(a.pts[0], b.pts[b.pts.length - 1])) { ok = b.pts.concat(a.pts.slice(1)); q = a.pts[0]; }
+        else if (optEg(a.pts[0], b.pts[0])) { ok = a.pts.slice().reverse().concat(b.pts.slice(1)); q = a.pts[0]; }
+        if (!ok || optTenue(q, a.couche) || deg(q, a.couche) !== 2) continue;
+        a.pts = optNettoyer(ok); B.pistes.splice(j, 1); fait = true;
+      }
+    }
+  }
   function arrondir50(net, wx) {
     var W = wx || largeur50(), avant = instantane(), nArc = 0, nKo = 0, nDroit = 0, rayons = [], f, rac = {}, noms = {}, nd = 0, ligne, l = [];
     function epaisse(t) { return t.net === net && !t.arc && Math.abs(t.w - W) < 1e-3; }
     if (B.route) terminerRoute();
     optDebut();
     /* jonction des pistes pleine largeur bout à bout */
-    (function () {
-      var fait = true, i, j, a, b, ok, q;
-      function deg(q, couche) {
-        var c = 0;
-        B.pistes.forEach(function (u) { if (u.couche === couche && optDistPoly(q, u.pts) <= u.w / 2 + 0.01) c++; });
-        return c;
-      }
-      while (fait) {
-        fait = false;
-        for (i = 0; i < B.pistes.length && !fait; i++) for (j = i + 1; j < B.pistes.length && !fait; j++) {
-          a = B.pistes[i]; b = B.pistes[j];
-          if (!epaisse(a) || !epaisse(b) || a.couche !== b.couche) continue;
-          ok = null;
-          if (optEg(a.pts[a.pts.length - 1], b.pts[0])) { ok = a.pts.concat(b.pts.slice(1)); q = b.pts[0]; }
-          else if (optEg(a.pts[a.pts.length - 1], b.pts[b.pts.length - 1])) { ok = a.pts.concat(b.pts.slice(0, -1).reverse()); q = b.pts[b.pts.length - 1]; }
-          else if (optEg(a.pts[0], b.pts[b.pts.length - 1])) { ok = b.pts.concat(a.pts.slice(1)); q = a.pts[0]; }
-          else if (optEg(a.pts[0], b.pts[0])) { ok = a.pts.slice().reverse().concat(b.pts.slice(1)); q = a.pts[0]; }
-          if (!ok || optTenue(q, a.couche) || deg(q, a.couche) !== 2) continue;
-          a.pts = optNettoyer(ok); B.pistes.splice(j, 1); fait = true;
-        }
-      }
-    })();
+    joindreTroncons(epaisse);
     /* jeu sur la couche de la ligne, sans les couloirs projetés par le cuivre des couches internes (dé-routé ensuite) */
     function libre(a, b, couche) {
       var obs = optObs(net), i, o, h = W / 2, m = h + B.isolement;
@@ -12799,31 +13033,8 @@ function traduire(s) {
       }
       return true;
     }
-    /* arc de S à E de flèche fl (> 0 : bombé à gauche de S → E) */
-    function arcSE(S, E, fl) {
-      var ux = E.x - S.x, uy = E.y - S.y, c = Math.sqrt(ux * ux + uy * uy), h = c / 2, R, C, a0, th, da, m, pts = [], k;
-      ux /= c; uy /= c;
-      R = (h * h + fl * fl) / (2 * Math.abs(fl));
-      C = { x: (S.x + E.x) / 2 - uy * (fl - (fl > 0 ? R : -R)), y: (S.y + E.y) / 2 + ux * (fl - (fl > 0 ? R : -R)) };
-      th = 2 * Math.atan2(h, R - Math.abs(fl)); da = fl > 0 ? -th : th;
-      a0 = Math.atan2(S.y - C.y, S.x - C.x);
-      m = Math.max(2, Math.ceil(th * 180 / Math.PI / ARC_PAS), Math.ceil(R * th / ARC_CORDE));
-      for (k = 0; k <= m; k++) pts.push(optPt(C.x + R * Math.cos(a0 + da * k / m), C.y + R * Math.sin(a0 + da * k / m)));
-      pts[0] = optPt(S.x, S.y); pts[m] = optPt(E.x, E.y);
-      return { pts: pts, arc: { x: arr(C.x), y: arr(C.y), r: arr(R), a0: Math.round(a0 * 1e6) / 1e6, da: Math.round(da * 1e6) / 1e6 } };
-    }
-    /* bout sur une pastille de circuit intégré : sortie droite dans l'axe de la pastille le plus proche du départ du
-       tracé, sur la demi-pastille plus une largeur de piste ; l'arc commence au bout de cette sortie */
-    function sortieIC(Q, Qn, t) {
-      var i = optPadSous(Q, t.couche, net), c, C, l, vx, vy, best = null, bs = -2;
-      if (i < 0) return null;
-      c = compParRef(OPT.pads[i].ref);
-      if (!c || c.type !== 'IC') return null;
-      C = optCentre(i); l = dist(Q, Qn); if (l < 1e-6) return null;
-      vx = (Qn.x - Q.x) / l; vy = (Qn.y - Q.y) / l;
-      optAxes(i).forEach(function (A) { var sc = A.d[0] * vx + A.d[1] * vy; if (sc > bs) { bs = sc; best = A; } });
-      return best ? { c: C, s: optPt(C.x + best.d[0] * (best.L0 + t.w), C.y + best.d[1] * (best.L0 + t.w)) } : null;
-    }
+    function arcSE(S, E, fl) { return arcEntre(S, E, fl); }
+    function sortieIC(Q, Qn, t) { return sortiePadIC(Q, Qn, t, net); }
     B.pistes.filter(epaisse).forEach(function (t) {
       var P = optNettoyer(t.pts), n = P.length, Lt = optLong(P), d = 0, k, M = null, S = P[0], E = P[n - 1], ux, uy, c, fl0, A = null, j, q, ok, s0, s1, S2, E2, morceaux;
       if (n < 3) { nDroit++; return; }
@@ -12872,6 +13083,170 @@ function traduire(s) {
     if (nKo) l.push(nKo + ' tronçon(s) laissé(s), aucun arc libre (isolement ou bord de carte)');
     if (nd) l.push(Object.keys(noms).length + ' signal(aux) dé-routé(s), passai(en)t sous la ligne : ' + Object.keys(noms).join(', '));
     message('Arrondir · ' + net + ' : ' + l.join(' · '), nKo > 0);
+    toutRafraichir();
+  }
+  /* --- Arrondir tout ce qui peut l'être (Routage, avec « Centrer entre les voisines ») : chaque tronçon (pistes d'une
+         même équipotentielle, couche et largeur jointes bout à bout, jonction sans via, pastille ni troisième piste).
+         Tronçon court (ARR_COURT mm au plus) : un seul arc entre ses deux bouts, comme Arrondir (sortie droite dans l'axe
+         d'une pastille d'IC) ; sinon, ou si l'arc unique ne passe pas : seuls ses coudes sont arrondis (arc tangent aux
+         deux segments, le plus grand rayon que l'isolement permet, sortie de pastille droite sur la demi-pastille plus
+         une largeur de piste). Isolement tenu (couloirs des lignes 50 Ω compris : un passage à 90° sous une ligne reste
+         droit), rien n'est dé-routé ; connexion vérifiée : tout ce qui touchait le tronçon (via, piste, pastille) le
+         touche encore, sinon il reste tel quel, et une équipotentielle dont les pattes ne sont plus groupées comme avant
+         est remise. Hors lignes 50 Ω et ponts d'irrigation ; un seul Ctrl+Z --- */
+  var ARR_COURT = 5, ARR_PAS_CONGE = 15, ARR_RAYONS = [1, 0.75, 0.5, 0.35, 0.25];
+  function arrondirTout(seul) {
+    var avant = instantane(), nArc = 0, nCong = 0, nTr = 0, nKo = 0, remis = [], groupes = {}, p0, p1;
+    if (B.route) terminerRoute();
+    B.selP = null; B.selV = null;
+    /* pattes de chaque équipotentielle groupées par le cuivre (forme canonique) */
+    function partitions() {
+      var pads = tousPads(), f = connexite(pads), g = {}, r = {};
+      pads.forEach(function (p) { var nt = netDe(p.ref + ':' + p.nom), k; if (!nt) return; k = f('P:' + p.ref + ':' + p.nom); g[nt.nom] = g[nt.nom] || {}; (g[nt.nom][k] = g[nt.nom][k] || []).push(p.ref + ':' + p.nom); });
+      Object.keys(g).forEach(function (n) { r[n] = Object.keys(g[n]).map(function (k) { return g[n][k].sort().join(','); }).sort().join('|'); });
+      return r;
+    }
+    function libre(a, b, couche, h, net) {
+      var obs = optObs(net), i, o, m = h + B.isolement;
+      if (!optDansCarte(a, h) || !optDansCarte(b, h)) return false;
+      for (i = 0; i < obs.length; i++) {
+        o = obs[i];
+        if (o.couches.indexOf(couche) < 0) continue;
+        if (o.bx[0] > Math.max(a.x, b.x) + m || o.bx[2] < Math.min(a.x, b.x) - m || o.bx[1] > Math.max(a.y, b.y) + m || o.bx[3] < Math.min(a.y, b.y) - m) continue;
+        if (ecart(a, b, h, o).d < B.isolement - 1e-6) return false;
+      }
+      return true;
+    }
+    function libres(pts, t) { var k; for (k = 0; k + 1 < pts.length; k++) if (!libre(pts[k], pts[k + 1], t.couche, t.w / 2, t.net)) return false; return true; }
+    /* ce qui touche un tracé (listes de polylignes) : vias, bouts de pistes, pistes touchées par ses bouts, pastilles de ses bouts */
+    function touche(polys, t, u) {
+      var r = Math.max(t.w, u.w) / 2;
+      return polys.some(function (P) {
+        return [u.pts[0], u.pts[u.pts.length - 1]].some(function (q) { return optDistPoly(q, P) <= r + 1e-6; }) ||
+               [P[0], P[P.length - 1]].some(function (q) { return optDistPoly(q, u.pts) <= r + 1e-6; });
+      });
+    }
+    function attaches(t) {
+      var l = [];
+      B.vias.forEach(function (v) { if (v.net === t.net && optDistPoly(v, t.pts) <= Math.max(t.w / 2, v.diam / 2) + 1e-6) l.push({ v: v }); });
+      B.pistes.forEach(function (u) { if (u !== t && u.net === t.net && u.couche === t.couche && touche([t.pts], t, u)) l.push({ u: u }); });
+      OPT.pads.forEach(function (p, i) { if (OPT.cuPads[i].net === t.net && p.couches.indexOf(t.couche) >= 0 && (optDansPad(i, t.pts[0].x, t.pts[0].y, 0.01) || optDansPad(i, t.pts[t.pts.length - 1].x, t.pts[t.pts.length - 1].y, 0.01))) l.push({ i: i }); });
+      return l;
+    }
+    function tenues(l, polys, t) {
+      return l.every(function (a) {
+        if (a.v) return polys.some(function (P) { return optDistPoly(a.v, P) <= Math.max(t.w / 2, a.v.diam / 2) + 1e-6; });
+        if (a.u) return touche(polys, t, a.u);
+        return polys.some(function (P) { return optDansPad(a.i, P[0].x, P[0].y, 0.01) || optDansPad(a.i, P[P.length - 1].x, P[P.length - 1].y, 0.01); });
+      });
+    }
+    /* longueur gardée droite au bout E d'un tracé (vers Nb) : sortie de pastille (demi-pastille plus une largeur), sinon une demi-largeur */
+    function garde(E, Nb, t) {
+      var i = optPadSous(E, t.couche, t.net), C, l, vx, vy, best = null, bs = -2;
+      if (i < 0) return t.w / 2;
+      C = optCentre(i); l = dist(E, Nb); if (l < 1e-6) return t.w / 2;
+      vx = (Nb.x - E.x) / l; vy = (Nb.y - E.y) / l;
+      optAxes(i).forEach(function (A) { var sc = A.d[0] * vx + A.d[1] * vy; if (sc > bs) { bs = sc; best = A; } });
+      return Math.max(t.w / 2, best.L0 + t.w - ((E.x - C.x) * vx + (E.y - C.y) * vy));
+    }
+    /* arc unique (tronçon court) : pièces de remplacement ou null */
+    function arcUnique(t, P) {
+      var n = P.length, Lt = optLong(P), d = 0, k, M = null, S = P[0], E = P[n - 1], ux, uy, c, fl0, A = null, j, q, s0, s1, S2, E2, m;
+      for (k = 0; k + 1 < n && !M; k++) {
+        q = dist(P[k], P[k + 1]);
+        if (d + q >= Lt / 2) M = { x: P[k].x + (P[k + 1].x - P[k].x) * (Lt / 2 - d) / q, y: P[k].y + (P[k + 1].y - P[k].y) * (Lt / 2 - d) / q };
+        d += q;
+      }
+      s0 = sortiePadIC(S, P[1], t, t.net); s1 = sortiePadIC(E, P[n - 2], t, t.net);
+      S2 = s0 ? s0.s : S; E2 = s1 ? s1.s : E;
+      if (s0) S = s0.c; if (s1) E = s1.c;
+      ux = E2.x - S2.x; uy = E2.y - S2.y; c = Math.sqrt(ux * ux + uy * uy);
+      if (c < 0.2 || !M) return null;
+      fl0 = (ux * (M.y - S2.y) - uy * (M.x - S2.x)) / c;
+      if (Math.abs(fl0) < 0.01) return null;
+      if ((s0 && !libre(S, S2, t.couche, t.w / 2, t.net)) || (s1 && !libre(E2, E, t.couche, t.w / 2, t.net))) return null;
+      for (j = 0; j < ARC_FLECHES.length && !A; j++) { A = arcEntre(S2, E2, fl0 * ARC_FLECHES[j]); if (!libres(A.pts, t)) A = null; }
+      if (!A) return null;
+      m = [];
+      if (s0) m.push({ couche: t.couche, w: t.w, net: t.net, pts: [optPt(S.x, S.y), S2] });
+      m.push({ couche: t.couche, w: t.w, net: t.net, pts: A.pts, arc: A.arc });
+      if (s1) m.push({ couche: t.couche, w: t.w, net: t.net, pts: [E2, optPt(E.x, E.y)] });
+      return m;
+    }
+    /* coudes arrondis (tronçon long) : nouvelle polyligne et nombre de coudes arrondis */
+    function coudes(t, P) {
+      var n = P.length, out = [P[0]], k, nb = 0, kS = garde(P[0], P[1], t), kE = garde(P[n - 1], P[n - 2], t);
+      function autreBout(V) { return B.pistes.some(function (u) { return u !== t && u.net === t.net && u.couche === t.couche && (optEg(u.pts[0], V) || optEg(u.pts[u.pts.length - 1], V)); }); }
+      for (k = 1; k < n - 1; k++) (function () {
+        var A0 = P[k - 1], V = P[k], C2 = P[k + 1], a = dist(A0, V), b = dist(V, C2), u1, u2, cr, th, lmax, f, tl, R, T1, T2, s, O, a0, da, m, j, arc;
+        if (a < 1e-6 || b < 1e-6) { out.push(V); return; }
+        u1 = { x: (V.x - A0.x) / a, y: (V.y - A0.y) / a }; u2 = { x: (C2.x - V.x) / b, y: (C2.y - V.y) / b };
+        cr = u1.x * u2.y - u1.y * u2.x; th = Math.atan2(Math.abs(cr), u1.x * u2.x + u1.y * u2.y);
+        if (th < 2 * Math.PI / 180 || th > 179 * Math.PI / 180 || optTenue(V, t.couche) || autreBout(V)) { out.push(V); return; }
+        lmax = Math.min(k === 1 ? a - kS : a / 2, k === n - 2 ? b - kE : b / 2);
+        s = cr > 0 ? 1 : -1;
+        for (f = 0; f < ARR_RAYONS.length; f++) {
+          tl = lmax * ARR_RAYONS[f];
+          if (tl < t.w / 2) break;
+          R = tl / Math.tan(th / 2);
+          T1 = { x: V.x - u1.x * tl, y: V.y - u1.y * tl }; T2 = { x: V.x + u2.x * tl, y: V.y + u2.y * tl };
+          O = { x: T1.x - u1.y * s * R, y: T1.y + u1.x * s * R };
+          a0 = Math.atan2(T1.y - O.y, T1.x - O.x); da = s * th;
+          m = Math.max(2, Math.ceil(th * 180 / Math.PI / ARR_PAS_CONGE), Math.ceil(R * th / ARC_CORDE));
+          arc = [];
+          for (j = 0; j <= m; j++) arc.push(optPt(O.x + R * Math.cos(a0 + da * j / m), O.y + R * Math.sin(a0 + da * j / m)));
+          arc[0] = optPt(T1.x, T1.y); arc[m] = optPt(T2.x, T2.y);
+          if (libres(arc, t)) { Array.prototype.push.apply(out, arc); nb++; return; }
+        }
+        out.push(V);
+      })();
+      out.push(P[n - 1]);
+      out = out.filter(function (q, i) { return !i || dist(q, out[i - 1]) > 1e-4; });
+      return { pts: out, n: nb };
+    }
+    optDebut();
+    p0 = partitions();
+    /* équipotentielle, couche et largeur : tronçons joints */
+    B.pistes.forEach(function (t) {
+      if ((seul !== null && seul !== undefined && t.net !== seul) || t.arc || estPont(t) || optRf(t.net)) return;
+      groupes[t.net + '\u0001' + t.couche + '\u0001' + t.w] = { net: t.net, couche: t.couche, w: t.w };
+    });
+    Object.keys(groupes).forEach(function (k) {
+      var g = groupes[k];
+      joindreTroncons(function (t) { return t.net === g.net && t.couche === g.couche && Math.abs(t.w - g.w) < 1e-6 && !t.arc && !estPont(t); });
+    });
+    B.pistes.filter(function (t) { return groupes[t.net + '\u0001' + t.couche + '\u0001' + t.w] && !t.arc && !estPont(t); }).forEach(function (t) {
+      var P = optNettoyer(t.pts), att, m = null, c, i;
+      if (P.length < 3) return;
+      nTr++;
+      att = attaches(t);
+      if (optLong(P) <= ARR_COURT + 1e-6) {
+        m = arcUnique(t, P);
+        if (m && !tenues(att, m.map(function (x) { return x.pts; }), t)) m = null;
+        if (m) nArc++;
+      }
+      if (!m) {
+        c = coudes(t, P);
+        if (!c.n) { nKo++; return; }
+        if (!tenues(att, [c.pts], t)) { nKo++; return; }
+        m = [{ couche: t.couche, w: t.w, net: t.net, pts: c.pts }]; nCong += c.n;
+      }
+      i = B.pistes.indexOf(t);
+      Array.prototype.splice.apply(B.pistes, [i, 1].concat(m));
+      OPT.obs = {};
+    });
+    /* contrôle de connexion par équipotentielle : pattes groupées comme avant, sinon remise */
+    p1 = partitions();
+    Object.keys(p0).forEach(function (n) {
+      if (p0[n] === p1[n] || !groupes[Object.keys(groupes).filter(function (k) { return groupes[k].net === n; })[0]]) return;
+      B.pistes = B.pistes.filter(function (t) { return t.net !== n; }).concat(avant.pistes.filter(function (t) { return t.net === n; }).map(copiePiste));
+      remis.push(n);
+    });
+    OPT = null;
+    if (!nArc && !nCong) { B.pistes = avant.pistes; B.vias = avant.vias; message('Arrondir tout : rien à arrondir' + (nKo ? ' · ' + nKo + ' tronçon(s) laissé(s) (isolement, connexion ou déjà droits)' : ''), !!nKo); toutRafraichir(); return; }
+    empiler(avant);
+    message('Arrondir tout : ' + nTr + ' tronçon(s) examiné(s) · ' + nArc + ' piste(s) courte(s) en arc unique · ' + nCong + ' coude(s) arrondi(s)' +
+            (nKo ? ' · ' + nKo + ' tronçon(s) laissé(s) (isolement, connexion ou déjà droits)' : '') + (remis.length ? ' · remises (connexion) : ' + remis.join(', ') : '') + ' · Ctrl+Z annule', remis.length > 0);
     toutRafraichir();
   }
   /* Clic droit sur une pastille : raccord au plan (frein thermique / plein) ; renvoie true si le clic est consommé */
@@ -13728,7 +14103,7 @@ function traduire(s) {
   }
   function dessinerTexteLibre(t, sel) {
     var r;
-    tracerTraits(traitsLibre(t), epTexte(t.h), t.dessous ? COUL.serigDessous : COUL.serigDessus);
+    tracerTraits(traitsLibre(t), epTexte(hLibre(t)), t.dessous ? COUL.serigDessous : COUL.serigDessus);
     if (CONFLITS_SERIG.libres.indexOf(t) >= 0) cadreConflit(boiteLibre(t));
     if (sel) {
       r = rectEcran(boiteLibre(t));
@@ -13829,6 +14204,8 @@ function traduire(s) {
         for (i = 0; i <= n; i++) { a = (c.q + 180 + 90 * i / n) * Math.PI / 180; l.push([arr(cx + rho * Math.cos(a)), arr(cy + rho * Math.sin(a))]); }
       } else if (k === 'concaves') {
         rho = R + r; d = Math.asin(Math.min(1, r / rho)) * 180 / Math.PI;
+        /* cordes au moins à r du bord : sommets sur le cercle circonscrit (milieu des cordes à R + r) */
+        if (r > 0) rho = rho / Math.cos((90 - 2 * d) / n / 2 * Math.PI / 180);
         for (i = 0; i <= n; i++) { a = (c.q + 90 - d - (90 - 2 * d) * i / n) * Math.PI / 180; l.push([arr(c.x + rho * Math.cos(a)), arr(c.y + rho * Math.sin(a))]); }
       } else l.push([arr(c.x + c.sx * r), arr(c.y + c.sy * r)]);
     });
@@ -14056,7 +14433,7 @@ function traduire(s) {
     }
     return r;
   }
-  function epTexte(h) { return Math.max(0.15, arr(h * 0.12)); }
+  function epTexte(h) { return Math.max(REGLE.serigTrait, arr(h * 0.12)); }
 
   /* ======================================================================
      Gerber RS-274X (mm, format 4.6) et Excellon
@@ -14164,8 +14541,12 @@ function traduire(s) {
      claire (autres équipotentielles, zones des patchs, saignée de la coupe, mires, « AZS »), rayons
      thermiques en polarité sombre ; renvoie les points d'ancrage (cuivre de l'équipotentielle) */
   function phaseMasse(G, n, ct, plan) {
-    var pads = tousPads(), m = mires(ct), dg = B.degPlan, zb = zonesBga(), r = RETRAIT_PLAN, ancres = [], i, p, t, v, nt, meme, obsNet = {}, a, saignee = B.coupe && netRemp(n) === 'GND' ? coupeEtendue() : null, evid = [];
+    var pads = tousPads(), m = mires(ct), dg = degagement(n), zb = zonesBga(), r = RETRAIT_PLAN, ancres = [], i, p, t, v, nt, meme, obsNet = {}, a, saignee = B.coupe && netRemp(n) === 'GND' ? coupeEtendue() : null, evid = [];
     function relie(net, x, y) { return relieRemp(n, net, x, y); }
+    /* face remplie (dessus, dessous) : seul ce qui traverse (via, patte traversante, via-pastille) ancre le cuivre ;
+       une zone tenue par une pastille CMS ou une piste seule est un îlot (« trop de masse tue la masse ») */
+    var face = !plan && (n === 1 || n === bas());
+    function traverse(p2) { return p2.e.t === 'pad' || !!p2.e.via; }
     G.region(contourPts(ct, r));
     G.polarite(false);
     patchs().forEach(function (c) { var z = cuivrePatch(c).zone; if (z) G.region(z); });
@@ -14184,11 +14565,11 @@ function traduire(s) {
       if (plan ? p.e.t !== 'pad' : p.couches.indexOf(n) < 0) continue;
       nt = netDe(p.ref + ':' + p.nom); meme = !!nt && relie(nt.nom, p.e.x, p.e.y);
       /* via de patch, ou pastille forcée en plein : reliée sans dégagement ni rayons */
-      if (meme && (p.e.via || padPlein(p))) { ancres.push({ x: p.e.x, y: p.e.y }); continue; }
-      gPastille(G, p.e, degEn(p.e, zb));
+      if (meme && (p.e.via || padPlein(p))) { if (!face || traverse(p)) ancres.push({ x: p.e.x, y: p.e.y }); continue; }
+      gPastille(G, p.e, degEn(p.e, zb, n));
     }
     var dgs = [];
-    for (i = 0; i < B.vias.length; i++) { v = B.vias[i]; if (relie(v.net, v.x, v.y)) ancres.push({ x: v.x, y: v.y }); else { G.flash(v.x, v.y, v.diam + 2 * degEn(v, zb)); dgs.push({ x: v.x, y: v.y, r: v.diam / 2 + degEn(v, zb) }); } }
+    for (i = 0; i < B.vias.length; i++) { v = B.vias[i]; if (relie(v.net, v.x, v.y)) ancres.push({ x: v.x, y: v.y }); else { G.flash(v.x, v.y, v.diam + 2 * degEn(v, zb, n)); dgs.push({ x: v.x, y: v.y, r: v.diam / 2 + degEn(v, zb, n) }); } }
     /* anti-éclats (« sparkles ») : entre deux dégagements voisins, le cuivre plus fin que la largeur minimale est retiré
        (bande de la largeur du plus petit dégagement, d'un centre à l'autre) : ni pointe, ni îlot entre les vias */
     (function () {
@@ -14209,7 +14590,7 @@ function traduire(s) {
     if (!plan) for (i = 0; i < B.pistes.length; i++) {
       t = B.pistes[i];
       if (t.couche !== n) continue;
-      if (relie(t.net, t.pts[0].x, t.pts[0].y)) ancres = ancres.concat(t.pts);
+      if (relie(t.net, t.pts[0].x, t.pts[0].y)) { if (!face) ancres = ancres.concat(t.pts); }
       else G.trait(t.pts, t.w + 2 * dg);
     }
     G.region(boiteAzs(ct));
@@ -14245,8 +14626,8 @@ function traduire(s) {
       if ((plan ? p.e.t !== 'pad' : p.couches.indexOf(n) < 0) || p.e.via || padPlein(p)) continue;
       nt = netDe(p.ref + ':' + p.nom);
       if (nt && relie(nt.nom, p.e.x, p.e.y)) {
-        a = rayons(G, p.e, degEn(p.e, zb), n, obsNet[nt.nom] || (obsNet[nt.nom] = obstacles(nt.nom)), saignee);
-        if (a) ancres.push(a);
+        a = rayons(G, p.e, degEn(p.e, zb, n), n, obsNet[nt.nom] || (obsNet[nt.nom] = obstacles(nt.nom)), saignee);
+        if (a && (!face || traverse(p))) ancres.push(a);
       }
     }
     return ancres;
@@ -14374,7 +14755,7 @@ function traduire(s) {
   }
   /* Zones des boîtiers à billes où le cuivre d'une couche interne (plan ou remplissage) n'est pas aminci */
   function mailleBga(n) { return n > 1 ? zonesBga() : []; }
-  function degEn(q, zb) { return zb.some(function (b) { return q.x >= b[0] && q.x <= b[2] && q.y >= b[1] && q.y <= b[3]; }) ? Math.min(B.degPlan, B.isolement) : B.degPlan; }
+  function degEn(q, zb, n) { return zb.some(function (b) { return q.x >= b[0] && q.x <= b[2] && q.y >= b[1] && q.y <= b[3]; }) ? Math.min(degagement(n), B.isolement) : degagement(n); }
   function retirerIlots(G, n, ct, plan) {
     var res = ilots(function (Gt) { return phaseMasse(Gt, n, ct, plan); }, ct, mailleBga(n));
     delete RAYONS_NULS[n];
@@ -14460,7 +14841,7 @@ function traduire(s) {
         if (estPad(e) || (silkDansCadre(c) && e.t !== 'point')) continue;
         w = elMonde(c, e);
         if (!w) continue;
-        ep = Math.max(w.w || 0, 0.15);
+        ep = Math.max(w.w || 0, REGLE.serigTrait);
         switch (w.t) {
           case 'trait': G.trait([{ x: w.x1, y: w.y1 }, { x: w.x2, y: w.y2 }], ep); break;
           case 'poly': G.trait(w.pts.concat([w.pts[0]]).map(function (q) { return { x: q[0], y: q[1] }; }), ep); break;
@@ -14475,8 +14856,8 @@ function traduire(s) {
       (function () { var r = rappel(c); if (r) G.trait([r.a, r.b], EP_RAPPEL); })();
       if (c.gl) G.trait(traitsCadreGroupe(c), EP_GROUPE);
     }
-    for (i = 0; i < B.textes.length; i++) { t = B.textes[i]; if (!!t.dessous === dessous) G.texte(t.txt, t.x, t.y, t.h, t.rot, dessous); }
-    for (i = 0; i < m.length; i++) G.trait(ptsArc(m[i].x, m[i].y, MIRE.anneau / 2, 0, 360), 0.15);
+    for (i = 0; i < B.textes.length; i++) { t = B.textes[i]; if (!!t.dessous === dessous) G.texte(t.txt, t.x, t.y, hLibre(t), t.rot, dessous); }
+    for (i = 0; i < m.length; i++) G.trait(ptsArc(m[i].x, m[i].y, MIRE.anneau / 2, 0, 360), REGLE.serigTrait);
     marquerAzs(G, ct, dessous);
     /* sérigraphie coupée sur les pastilles et les vias (polarité claire) */
     (function () { var n = dessous ? bas() : 1, pads = tousPads(); G.polarite(false); pads.forEach(function (p) { if (p.couches.indexOf(n) >= 0) gPastille(G, p.e, MARGE_SERIG); }); B.vias.forEach(function (v) { G.flash(v.x, v.y, v.diam + 2 * MARGE_SERIG); }); G.polarite(true); })();
@@ -14506,6 +14887,78 @@ function traduire(s) {
     l.push('M30');
     return l.join('\n') + '\n';
   }
+  /* Fichier de placement <nom>-XY.csv : Designator, Mid X, Mid Y, Layer, Rotation (mm, repère des Gerber, dessus, CMS seuls).
+     Mêmes composants que la nomenclature, traversants exclus. Centre = origine du gabarit (centre du boîtier) ; patch
+     Wilkinson : milieu de sa résistance 0603. Rotation IPC-7351 (0 à 360, sens trigonométrique) : rotation du composant
+     + orientation du gabarit, déduite de la patte 1 (gauche ou haut gauche : 0, bas gauche : 90, bas droite : 180,
+     haut droite : 270 ; sur un axe : gauche 0, bas 90, droite 180, haut 270) */
+  /* Composant posé par l'assembleur : dessus, CMS, présent dans la nomenclature (hors connecteurs J, PAD, PWR,
+     PONT, patchs autres que Wilkinson) ; rend son gabarit, sinon null */
+  function gabPose(c) {
+    var p;
+    if (c.type === 'PAD' || c.type === 'PWR' || c.type === 'PONT' || c.dessous) return null;
+    if (/^J\d/i.test(c.ref)) return null;
+    if (c.type === 'PATCH' && !/^WILK/.test(c.val)) return null;
+    p = gab(c);
+    return p && infoGabBom(p).mont === 'SMD' ? p : null;
+  }
+  function xyCsv() {
+    var l = ['Designator,Mid X,Mid Y,Layer,Rotation'], t = [], i, j, c, p, e, ps, r, cx, cy, p1, k, m, eps = 0.01, vus;
+    for (i = 0; i < B.comps.length; i++) {
+      c = B.comps[i];
+      p = gabPose(c);
+      if (!p) continue;
+      ps = [];
+      for (j = 0; j < p.el.length; j++) { e = p.el[j]; if (e.t === 'smd' && !e.via) ps.push(e); }
+      if (!ps.length) continue;
+      if (c.type === 'PATCH') {
+        /* résistance : seconde pastille OUT1 et seconde pastille OUT2 du gabarit */
+        vus = {}; r = [];
+        ps.forEach(function (q) { if (vus[q.nom]) r.push(q); vus[q.nom] = true; });
+        if (r.length !== 2) continue;
+        r.sort(function (a, b) { return a.nom < b.nom ? -1 : 1; });
+        cx = (r[0].x + r[1].x) / 2; cy = (r[0].y + r[1].y) / 2; p1 = r[0];
+      } else {
+        cx = 0; cy = 0;
+        p1 = ps.filter(function (q) { return q.nom === '1' || q.nom === 'A1'; })[0] || ps[0];
+      }
+      e = { x: p1.x - cx, y: p1.y - cy };
+      if (Math.abs(e.x) < eps && Math.abs(e.y) < eps) k = 0;
+      else if (Math.abs(e.y) < eps) k = e.x < 0 ? 0 : 180;
+      else if (Math.abs(e.x) < eps) k = e.y < 0 ? 90 : 270;
+      else k = e.x < 0 ? (e.y > 0 ? 0 : 90) : (e.y < 0 ? 180 : 270);
+      m = ptMonde(c, cx, cy);
+      t.push([ascii(c.ref), m[0], m[1], (((c.rot + k) % 360) + 360) % 360]);
+    }
+    t.sort(function (a, b) { return triNat(a[0], b[0]); });
+    t.forEach(function (q) { l.push(q[0] + ',' + q[1].toFixed(3) + ',' + q[2].toFixed(3) + ',Top,' + (Math.round(q[3] * 100) / 100)); });
+    return l.join('\r\n') + '\r\n';
+  }
+  /* Pâte à braser dessus (pochoir) : pastilles CMS des composants posés (ceux du fichier XY), au ras du cuivre ;
+     patch Wilkinson : sa résistance seule ; pastille centrale « EP » en 4 fenêtres de 0,4 × 0,4 de sa taille
+     (64 % de la surface, limite le soulèvement et les vides) ; null si aucune pastille */
+  function gerberPate() {
+    var G = new Gerber('Pate a braser dessus (pochoir)'), i, j, c, p, e, w, vus, a, b, q, cs, sn;
+    for (i = 0; i < B.comps.length; i++) {
+      c = B.comps[i]; p = gabPose(c);
+      if (!p) continue;
+      vus = {};
+      for (j = 0; j < p.el.length; j++) {
+        e = p.el[j];
+        if (e.t !== 'smd' || e.via) continue;
+        if (c.type === 'PATCH') { if (!vus[e.nom]) { vus[e.nom] = true; continue; } }
+        w = elMonde(c, e);
+        if (e.nom !== 'EP') { gPastille(G, w, 0); continue; }
+        cs = Math.cos(w.rot * Math.PI / 180); sn = Math.sin(w.rot * Math.PI / 180);
+        [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (f) {
+          a = f[0] * 0.25 * w.dx; b = f[1] * 0.25 * w.dy;
+          q = copieObj(w); q.x = w.x + a * cs - b * sn; q.y = w.y + a * sn + b * cs; q.dx = 0.4 * w.dx; q.dy = 0.4 * w.dy;
+          gPastille(G, q, 0);
+        });
+      }
+    }
+    return G.vide ? null : G.sortie();
+  }
   /* Export : une couche existante par fichier ; aperçu relu avant téléchargement */
   function exporterGerber() {
     var ct = calculerContour(), ex, base, f = [], i;
@@ -14521,10 +14974,13 @@ function traduire(s) {
     f.push([base + '-vernis-dessus.gts', gerberVernis(false, ct)]);
     if (ex.vernisDessous) f.push([base + '-vernis-dessous.gbs', gerberVernis(true, ct)]);
     f.push([base + '-serigraphie-dessus.gto', gerberSerig(false, ct)]);
+    (function () { var g = gerberPate(); if (g) f.push([base + '-pate-dessus.gtp', g]); })();
     if (ex.serigDessous) f.push([base + '-serigraphie-dessous.gbo', gerberSerig(true, ct)]);
     f.push([base + '-contour.gko', gerberContour(ct)]);
     f.push([base + '-percage.drl', excellon(ct)]);
+    AP.xyImport = null; $('apTelecharger').style.display = '';
     apercuGerber(f, ct);
+    AP.xy = [base + '-XY.csv', xyCsv()];
     i = Object.keys(ILOTS).reduce(function (t, k) { return t + ILOTS[k]; }, 0);
     message('Aperçu : ' + f.length + ' fichier(s)' + (nbConflits() ? ' · ' + nbConflits() + ' texte(s) sur une pastille, coupé(s) dans le Gerber' : '') + (i ? ' · ' + i + ' îlot(s) de masse isolé(s) supprimé(s)' : '') + rayonsNuls() + zonesCoupees() + (function () { var v = passagesThermiques(); return v ? ' · ' + v + ' passage(s) de piste entre deux pattes dont une à frein thermique : Optimiser ▸ Re-router' : ''; })() + ' · ' + ct.nom + ' ' + String(arr(ct.l)).replace('.', ',') + ' × ' + String(arr(ct.h)).replace('.', ',') + ' mm' + (ct.tient ? '' : ' · le projet dépasse le format'), !ct.tient || !!zonesCoupees());
   }
@@ -14558,9 +15014,9 @@ function traduire(s) {
     OPT = { pads: tousPads(), obs: {}, ct: calculerContour(), pz: patchs().map(function (c) { return bboxMonde(c); }) };
     OPT.formes = OPT.pads.map(function (p) { return formePad(p.e); });
     OPT.cuPads = OPT.pads.map(function (p, i) {
-      var f = OPT.formes[i], o = f.disque ? { k: 'd', c: { x: f.disque.x, y: f.disque.y }, r: f.disque.r, couches: p.couches }
-                                          : { k: 'p', pts: f.pts.map(function (q) { return { x: q[0], y: q[1] }; }), couches: p.couches };
-      o.net = (netDe(p.ref + ':' + p.nom) || {}).nom || '';
+      var f = OPT.formes[i], o = f.disque ? { k: 'd', c: { x: f.disque.x, y: f.disque.y }, r: f.disque.r + haloPastille(), couches: p.couches }
+                                          : { k: 'p', pts: f.pts.map(function (q) { return { x: q[0], y: q[1] }; }), r: haloPastille(), couches: p.couches };
+      o.net = (netDe(p.ref + ':' + p.nom) || {}).nom || ''; o.smd = p.e.t === 'smd';
       return optBoite(o);
     });
     OPT.regles = optCouloirs();
@@ -14637,6 +15093,35 @@ function traduire(s) {
     function d(b) { return !!b && x >= b[0] - 1e-6 && x <= b[2] + 1e-6 && y >= b[1] - 1e-6 && y <= b[3] + 1e-6; }
     return d(sg.bxa) || d(sg.bxb);
   }
+  /* Alimentation principale (Router le chevelu, étape 4) : aucun passage entre deux pattes voisines d'un même composant,
+     quel que soit le pas (couloir de la patte de départ vers sa voisine, dans les deux sens, sur les couches communes) */
+  function optEntreToutes() {
+    var l = [], parRef = {};
+    function demi(i, ux, uy) { var bx = OPT.cuPads[i].bx; return Math.min(Math.abs(ux) > 1e-6 ? (bx[2] - bx[0]) / 2 / Math.abs(ux) : Infinity, Math.abs(uy) > 1e-6 ? (bx[3] - bx[1]) / 2 / Math.abs(uy) : Infinity); }
+    OPT.pads.forEach(function (p, i) { if (!p.e.via && !p.e.passage && p.ref !== '~') (parRef[p.ref] = parRef[p.ref] || []).push(i); });
+    Object.keys(parRef).forEach(function (ref) {
+      var v = parRef[ref];
+      if (v.length < 2) return;
+      v.forEach(function (i) {
+        var p = OPT.pads[i], dmin = Infinity;
+        v.forEach(function (j) { if (j !== i) dmin = Math.min(dmin, dist(p.e, OPT.pads[j].e)); });
+        v.forEach(function (j) {
+          var q = OPT.pads[j], d, ux, uy, a, b;
+          if (j === i) return;
+          d = dist(p.e, q.e);
+          if (d < 1e-6 || d > 1.6 * dmin) return;
+          ux = (q.e.x - p.e.x) / d; uy = (q.e.y - p.e.y) / d;
+          a = demi(i, ux, uy); b = d - demi(j, ux, uy) - 0.55;
+          if (b <= a) { a = d / 2; b = d / 2; }
+          p.couches.forEach(function (n) {
+            if (q.couches.indexOf(n) < 0) return;
+            l.push(optBoite({ k: 's', a: { x: p.e.x + ux * a, y: p.e.y + uy * a }, b: { x: p.e.x + ux * b, y: p.e.y + uy * b }, r: 0, couches: [n], net: OPT.cuPads[i].net, regle: true }));
+          });
+        });
+      });
+    });
+    return l;
+  }
   function optFins() {
     var l = [], parRef = {}, pf = poids().pasFin + 1e-6;
     function demi(i, ux, uy) { var bx = OPT.cuPads[i].bx; return Math.min(Math.abs(ux) > 1e-6 ? (bx[2] - bx[0]) / 2 / Math.abs(ux) : Infinity, Math.abs(uy) > 1e-6 ? (bx[3] - bx[1]) / 2 / Math.abs(uy) : Infinity); }
@@ -14670,7 +15155,7 @@ function traduire(s) {
   function optCentre(i) { var f = OPT.formes[i]; return f.disque ? optPt(f.disque.x, f.disque.y) : optPt(OPT.pads[i].e.x, OPT.pads[i].e.y); }
   function optAxes(i) {
     var f, p, c, ex = 0, ey = 0, l = [], cc, m, carre, k, d, r2 = 0.70710678;
-    OPT.axes = OPT.axes || {};
+    if (!OPT.axes || OPT.axesSouple !== VCC_SOUPLE) { OPT.axes = {}; OPT.axesSouple = VCC_SOUPLE; }
     if (OPT.axes[i]) return OPT.axes[i];
     f = OPT.formes[i]; p = OPT.pads[i]; c = optCentre(i); cc = compParRef(p.ref);
     if (f.disque) {
@@ -14679,6 +15164,8 @@ function traduire(s) {
       f.pts.forEach(function (q) { ex = Math.max(ex, Math.abs(q[0] - c.x)); ey = Math.max(ey, Math.abs(q[1] - c.y)); });
       m = Math.max(ex, ey); carre = Math.abs(ex - ey) < 0.05 * m;
       [[1, 0, ex], [-1, 0, ex], [0, 1, ey], [0, -1, ey]].forEach(function (q) { l.push({ d: [q[0], q[1]], L0: q[2], pen: carre || q[2] >= m - 1e-6 ? 0 : 1 }); });
+      /* sortie souple (alimentation principale) : départ en biais à 45° permis, L0 = sortie du rectangle sur la diagonale */
+      if (VCC_SOUPLE) [[r2, r2], [-r2, r2], [-r2, -r2], [r2, -r2]].forEach(function (q) { l.push({ d: q, L0: Math.min(ex, ey) / r2, pen: 0.2 }); });
     }
     if (cc && dist(cc, c) > 0.1) l.forEach(function (a) { if (a.d[0] * (c.x - cc.x) + a.d[1] * (c.y - cc.y) < -1e-6) a.pen += 0.6; });
     l.sort(function (a, b) { return a.pen - b.pen; });
@@ -14756,10 +15243,41 @@ function traduire(s) {
       v = B.vias[i];
       if (v.net !== net) r.push(optBoite({ k: 'd', c: { x: v.x, y: v.y }, r: v.diam / 2 + (rf && !relieMasse(v.net, v.x, v.y) ? couloir50() : 0), couches: tc, mou: NEG && NEG.nets[v.net] && !v.couture && !estPont(v) ? v.net : null }));
     }
+    /* bille d'alimentation ou de masse encore sans sa via vers le plan : place de la via réservée, toutes couches
+       (aucune piste, via ou tension d'une autre équipotentielle ne la prend) */
+    (function () {
+      var vu = {};
+      B.vias.forEach(function (v2) { vu[Math.round(v2.x * 1e3) + ',' + Math.round(v2.y * 1e3)] = 1; });
+      OPT.cuPads.forEach(function (o, q) {
+        var e = OPT.pads[q].e;
+        if (!o.net || o.net === net || !estBille(OPT.pads[q]) || vu[Math.round(e.x * 1e3) + ',' + Math.round(e.y * 1e3)] || !clePlan(o.net, e.x, e.y)) return;
+        r.push(optBoite({ k: 'd', c: { x: e.x, y: e.y }, r: B.via.diam / 2, couches: tc }));
+      });
+    })();
     OPT.obs[net] = r;
     return r;
   }
   /* Plus petit écart entre un segment épais et le cuivre étranger de sa couche (couche 0 : toutes), borné à « borne » */
+  /* Trou de via à pastille CMS (REGLE.viaPastille) pour une via de demi-diamètre h en q : trou dans une pastille CMS
+     de son équipotentielle (via dans la pastille) ou à la cote de toute pastille CMS. Trou pris au plus grand possible
+     (couronne minimale). Renvoie la marge : >= 0 règle tenue, < 0 manque (mm) */
+  function margeViaPastille(q, h, net, o) {
+    var req = REGLE.viaPastille - REGLE.couronne, rt = Math.max(0, h - REGLE.couronne), d, dedans, k, j;
+    if (!o.smd || o.bx[0] > q.x + h + req || o.bx[2] < q.x - h - req || o.bx[1] > q.y + h + req || o.bx[3] < q.y - h - req) return Infinity;
+    if (o.k === 'd') { d = dist(q, o.c) - (o.r - haloPastille()); dedans = d < 0; d = Math.abs(d); }
+    else {
+      dedans = dansPoly(o.pts, q); d = Infinity;
+      for (k = 0, j = o.pts.length - 1; k < o.pts.length; j = k++) d = Math.min(d, distSeg(q.x, q.y, o.pts[j], o.pts[k]));
+    }
+    if (dedans) return o.net && o.net === net && d >= rt - 1e-9 ? Infinity : -d - h;
+    return d - h - req;
+  }
+  function margeViaPastilles(q, h, net) {
+    var m = Infinity, i;
+    if (!OPT || !OPT.cuPads) return m;
+    for (i = 0; i < OPT.cuPads.length; i++) m = Math.min(m, margeViaPastille(q, h, net, OPT.cuPads[i]));
+    return m;
+  }
   function optJeu(a, b, h, couche, net, borne) {
     var obs = optObs(net), i, o, m = h + borne, x0 = Math.min(a.x, b.x) - m, x1 = Math.max(a.x, b.x) + m, y0 = Math.min(a.y, b.y) - m, y1 = Math.max(a.y, b.y) + m, d, j = borne;
     for (i = 0; i < obs.length; i++) {
@@ -14771,6 +15289,8 @@ function traduire(s) {
       d = ecart(a, b, h, o).d;
       if (d < j) j = d;
     }
+    /* via (point, toutes couches) : règle trou de via à pastille ; manque = jeu négatif, refusé par tout appelant */
+    if (!couche && Math.abs(a.x - b.x) < 1e-9 && Math.abs(a.y - b.y) < 1e-9) { d = margeViaPastilles(a, h, net); if (d < -1e-9 && d < j) j = d; }
     return j;
   }
   function optDansCarte(q, h) {
@@ -15366,6 +15886,491 @@ function traduire(s) {
     t.pts = np; aut.forEach(function (x) { B.pistes[x[0]].pts = x[1]; }); v.x = V.x; v.y = V.y;
     return true;
   }
+  /* --- Élargir les pistes (Mise au point) : chaque piste plus fine que ELARG_CIBLE (hors lignes 50 Ω, alimentation
+         principale, ponts d'irrigation) passe à ELARG_CIBLE, au plus la largeur de la pastille où elle
+         arrive. Isolement non tenu : le segment intérieur en défaut glisse perpendiculairement (au plus près d'abord),
+         sinon le segment intérieur de la piste voisine en face s'écarte. Sortie de pastille trop courte pour la
+         nouvelle largeur (droite dans l'axe sur la demi-pastille plus la largeur) : le premier coude recule dans l'axe
+         (segment suivant glissé, sinon arc tangent, sans cassure). Rétrécissement à la pastille seulement si l'isolement
+         l'exige, court. Arrivée hors axe d'une piste élargie : remise au centre, dans l'axe (passe 4),
+         sauf si le tracé s'allonge de plus de 0,3 mm ou prend un coude à 90° ou plus (crochet). Sans solution, la piste garde sa largeur et son tracé (voisines
+         remises). Piste en cours allumée en jaune ; Échap arrête ; connexité vérifiée à la fin, un seul Ctrl+Z --- */
+  var ELARG_CIBLE = 0.2, ELARG_DEPL = 0.5, ELARG_COL = 1.5, ELARG_JOINT = [0, 0.2, 0.4, 0.7, 1, 1.5, 2];
+  function elargirContexte(seulNet) {
+    var C = { r: { n: 0, corr: 0, ko: 0, koS: 0, ret: 0, cent: 0 } }, vcc = netVcc(), pas = Math.min(mailleRouteur(), 0.025), M = Math.ceil(ELARG_DEPL / pas);
+    function largeurPad(i2) {
+      var f = OPT.formes[i2], c = optCentre(i2), ex = 0, ey = 0;
+      if (f.disque) return 2 * f.disque.r;
+      f.pts.forEach(function (q) { ex = Math.max(ex, Math.abs(q[0] - c.x)); ey = Math.max(ey, Math.abs(q[1] - c.y)); });
+      return 2 * Math.min(ex, ey);
+    }
+    function fixe(t) { return !t || optRf(t.net) || estPont(t) || (vcc && t.net === vcc); }
+    function segKo(t) {
+      var k;
+      for (k = 0; k + 1 < t.pts.length; k++) if (!optLibre(t.pts[k], t.pts[k + 1], t.w / 2, t.couche, t.net)) return k;
+      return -1;
+    }
+    /* le segment k de la piste i glisse au plus près (± m pas) jusqu'à tenir l'isolement */
+    function glisser(i2, k) {
+      var t = B.pistes[i2], a = t.pts[k], b = t.pts[k + 1], l = dist(a, b), nx, ny, m, s, np, att;
+      if (k < 1 || k + 2 >= t.pts.length || l < 0.2) return false;
+      nx = -(b.y - a.y) / l; ny = (b.x - a.x) / l; att = optAttaches(i2);
+      for (m = 1; m <= M; m++) for (s = -1; s <= 1; s += 2) {
+        np = optGlisser(t.pts, k, nx * pas * m * s, ny * pas * m * s);
+        if (np && optPisteOk(i2, np, att)) { t.pts = np; OPT.obs = {}; return true; }
+      }
+      return false;
+    }
+    /* les segments intérieurs des pistes voisines en défaut avec le segment k de la piste i s'écartent */
+    function pousser(i2, k, sauv) {
+      var t = B.pistes[i2], a = t.pts[k], b = t.pts[k + 1], h = t.w / 2, ok = false;
+      B.pistes.forEach(function (u, j) {
+        var q, c, d, l, nx, ny, m, s, np, att;
+        if (ok || j === i2 || u.couche !== t.couche || u.net === t.net || fixe(u)) return;
+        for (q = 1; q + 2 < u.pts.length && !ok; q++) {
+          c = u.pts[q]; d = u.pts[q + 1]; l = dist(c, d);
+          if (l < 0.2 || distSegSeg(a, b, c, d).d - h - u.w / 2 >= B.isolement - 1e-6) continue;
+          nx = -(d.y - c.y) / l; ny = (d.x - c.x) / l;
+          /* sens qui éloigne du segment élargi */
+          s = distSegSeg(a, b, { x: c.x + nx * pas, y: c.y + ny * pas }, { x: d.x + nx * pas, y: d.y + ny * pas }).d >= distSegSeg(a, b, { x: c.x - nx * pas, y: c.y - ny * pas }, { x: d.x - nx * pas, y: d.y - ny * pas }).d ? 1 : -1;
+          att = optAttaches(j);
+          for (m = 1; m <= M; m++) {
+            np = optGlisser(u.pts, q, nx * pas * m * s, ny * pas * m * s);
+            if (!np || !optPisteOk(j, np, att)) continue;
+            if (!sauv[j]) sauv[j] = { pts: u.pts, arc: u.arc };
+            u.pts = np; delete u.arc; OPT.obs = {}; ok = true;
+            break;
+          }
+        }
+      });
+      return ok;
+    }
+    /* sortie de pastille (bout « fin ») allongée dans l'axe jusqu'à la demi-pastille plus la largeur */
+    /* nouveau tracé np (dans le sens de la piste) : segments nouveaux à l'isolement, attaches tenues, pas d'angle aigu ni
+       de sortie de pastille de plus (segments d'arc courts permis) */
+    function valide(i2, np, perdus) {
+      var t = B.pistes[i2], k, l, vu, att = optAttaches(i2);
+      if (np.length < 2 || optAigus(np) > optAigus(t.pts) || optSortiesKo(np, t.couche, t.net, t.w) > optSortiesKo(t.pts, t.couche, t.net, t.w)) return false;
+      for (k = 0; k + 1 < np.length; k++) {
+        for (vu = false, l = 0; l + 1 < t.pts.length && !vu; l++) vu = optEg(t.pts[l], np[k]) && optEg(t.pts[l + 1], np[k + 1]);
+        if (!vu && (dist(np[k], np[k + 1]) < 1e-3 || !optLibre(np[k], np[k + 1], t.w / 2, t.couche, t.net))) return false;
+      }
+      for (k = 0; k < att.length; k++) if (optDistPoly(att[k], np) > att[k].d + 1e-4) { if (!perdus) return false; perdus.push(att[k]); }
+      return true;
+    }
+    /* sortie de pastille (bout « fin ») trop courte pour la nouvelle largeur : partie droite allongée dans l'axe jusqu'à
+       la demi-pastille plus la largeur ; le tracé rejoint ensuite l'ancien par le segment suivant glissé, sinon par un
+       arc tangent aux deux (sortie et direction du tracé au sommet rejoint, le plus proche possible), sinon par une
+       double courbe (deux arcs tangents, suit un S), sinon raccord à 45° vers le premier segment long qui suit */
+    function allonger(i2, fin, sauv) {
+      var t = B.pistes[i2], P = fin ? t.pts.slice().reverse() : t.pts.slice(), ip = optPadSous(P[0], t.couche, t.net), c, l, ux, uy, A = null, L, np = null, g, Q, vx, vy, lv, den, sV, tQ, cr, th, tlm, f, tl, R, T1, T2, O, s1, a0, m, j, arc, S, P1, best = null;
+      /* essai d'un tracé (sens de P) : valide, raccords en T perdus reportés sur le nouveau tracé ; null si refusé */
+      function essai(np2) {
+        var perdus = [], mods;
+        if (fin) np2 = np2.slice().reverse();
+        if (!valide(i2, np2, perdus)) return null;
+        mods = perdus.length ? reattacher(i2, np2, perdus) : [];
+        return mods ? { np: np2, mods: mods } : null;
+      }
+      function appliquer(e) {
+        t.pts = e.np;
+        e.mods.forEach(function (m) { var u = B.pistes[m.j]; if (!sauv[m.j]) sauv[m.j] = { pts: u.pts, arc: u.arc }; u.pts = m.pts; delete u.arc; });
+        OPT.obs = {};
+      }
+      function poser(np2) { var e = essai(np2); if (!e) return false; appliquer(e); return true; }
+      if (ip < 0 || P.length < 3) return false;
+      c = optCentre(ip); l = dist(P[0], P[1]);
+      if (dist(P[0], c) > 0.01 || l < 1e-6) return false;
+      ux = (P[1].x - P[0].x) / l; uy = (P[1].y - P[0].y) / l;
+      optAxes(ip).forEach(function (X) { if (Math.abs(X.d[0] - ux) < 1e-3 && Math.abs(X.d[1] - uy) < 1e-3) A = X; });
+      if (!A) return false;
+      L = A.L0 + t.w + 0.005;
+      if (l >= L - 1e-3) return false;
+      if (P.length >= 4) np = optGlisser(P, 1, ux * (L - l), uy * (L - l));
+      if (np && dist(np[0], np[1]) >= L - 1e-3 && poser(np)) return true;
+      for (g = 2; g < P.length && g < 60; g++) {
+        Q = P[g]; vx = Q.x - P[g - 1].x; vy = Q.y - P[g - 1].y; lv = Math.sqrt(vx * vx + vy * vy);
+        if (lv < 1e-6) continue;
+        vx /= lv; vy /= lv;
+        cr = ux * vy - uy * vx; den = cr;
+        if (Math.abs(den) < 1e-6) continue;
+        /* V : intersection de l'axe de sortie et de la droite du segment qui arrive en Q */
+        sV = ((Q.x - P[0].x) * vy - (Q.y - P[0].y) * vx) / den;
+        tQ = (Q.x - P[0].x - ux * sV) * vx + (Q.y - P[0].y - uy * sV) * vy;
+        th = Math.atan2(Math.abs(cr), ux * vx + uy * vy);
+        tlm = Math.min(sV - L, tQ);
+        if (th < 1 * Math.PI / 180 || th > 135 * Math.PI / 180 || tlm <= 1e-3) continue;
+        s1 = cr > 0 ? 1 : -1;
+        for (f = 1; f >= 0.25; f -= 0.25) {
+          tl = tlm * f; R = tl / Math.tan(th / 2);
+          if (R < t.w) break;
+          T1 = { x: P[0].x + ux * (sV - tl), y: P[0].y + uy * (sV - tl) }; T2 = { x: P[0].x + ux * sV + vx * tl, y: P[0].y + uy * sV + vy * tl };
+          O = { x: T1.x - uy * s1 * R, y: T1.y + ux * s1 * R };
+          a0 = Math.atan2(T1.y - O.y, T1.x - O.x);
+          m = Math.max(2, Math.ceil(th * 180 / Math.PI / 6));
+          arc = [];
+          for (j = 0; j <= m; j++) arc.push(optPt(O.x + R * Math.cos(a0 + s1 * th * j / m), O.y + R * Math.sin(a0 + s1 * th * j / m)));
+          arc[0] = optPt(T1.x, T1.y); arc[m] = optPt(T2.x, T2.y);
+          np = [P[0]].concat(arc, dist(T2, Q) > 1e-3 ? [Q] : [], P.slice(g + 1));
+          np = np.filter(function (q, k) { return !k || dist(q, np[k - 1]) > 1e-4; });
+          if (poser(np)) return true;
+        }
+      }
+      /* double courbe (bi-arc) : depuis le bout de la sortie droite S (tangente u) jusqu'au sommet Q de l'ancien tracé
+         (tangente : direction du segment qui part de Q, Q pris aux sommets et le long des segments longs), deux arcs
+         tangents enchaînés ; suit un S. Le tracé valide le plus court est gardé */
+      S = { x: P[0].x + ux * L, y: P[0].y + uy * L };
+      for (g = 2; g + 1 < P.length && g < 80; g++) {
+        vx = P[g + 1].x - P[g].x; vy = P[g + 1].y - P[g].y; lv = Math.sqrt(vx * vx + vy * vy);
+        if (lv < 1e-6) continue;
+        vx /= lv; vy /= lv;
+        /* point rejoint : le sommet, puis le long d'un segment long */
+        for (f = 0; f < ELARG_JOINT.length && ELARG_JOINT[f] < lv - 0.05; f++) {
+          Q = optPt(P[g].x + vx * ELARG_JOINT[f], P[g].y + vy * ELARG_JOINT[f]);
+          if ((Q.x - S.x) * ux + (Q.y - S.y) * uy < 0.05) continue;
+          arc = biarc(S, { x: ux, y: uy }, Q, { x: vx, y: vy }, t.w / 2);
+          if (!arc) continue;
+          np = [P[0]].concat(arc, P.slice(g + 1));
+          np = np.filter(function (q, k) { return !k || dist(q, np[k - 1]) > 1e-4; });
+          if (!best || optLong(np) < optLong(best.np) - 1e-6) { np = essai(np); if (np) best = np; }
+        }
+      }
+      if (best) { appliquer(best); return true; }
+      /* raccord à 45° vers le début du premier segment long qui suit (0,5 mm ou plus) */
+      P1 = optPt(S.x, S.y);
+      for (g = 2; g + 1 < P.length; g++) {
+        if (dist(P[g], P[g + 1]) < 0.5 || (P[g].x - S.x) * ux + (P[g].y - S.y) * uy < 0.05) continue;
+        np = optNettoyer([P[0], P1].concat(coude(P1, P[g]), P.slice(g + 1)));
+        if (poser(np)) return true;
+      }
+      return false;
+    }
+    /* raccords en T (bouts de pistes de la même équipotentielle posés sur la piste i2) qui ne touchent plus le nouveau
+       tracé np : le bout est reporté au point le plus proche de np au-delà de la sortie droite (premier segment de la
+       piste raccordée refait, à l'isolement) ; via ou autre attache : refus. Renvoie [{ j, pts }] ou null */
+    function reattacher(i2, np, perdus) {
+      var t = B.pistes[i2], mods = [], ok = true;
+      perdus.forEach(function (a) {
+        var trouve = false;
+        if (!ok) return;
+        B.pistes.forEach(function (u, j) {
+          var e0, e1, J = null, bd = Infinity, k, q, nb;
+          if (!ok || j === i2 || u.couche !== t.couche || u.net !== t.net) return;
+          e0 = dist(u.pts[0], a) < 1e-3; e1 = dist(u.pts[u.pts.length - 1], a) < 1e-3;
+          if (e0 === e1) return;
+          trouve = true;
+          for (k = 1; k + 1 < np.length; k++) { q = projSeg(a, np[k], np[k + 1]); if (dist(q, a) < bd) { bd = dist(q, a); J = q; } }
+          if (!J) { ok = false; return; }
+          J = optPt(J.x, J.y); q = u.pts.map(copieObj);
+          if (e0) q[0] = J; else q[q.length - 1] = J;
+          nb = e0 ? q[1] : q[q.length - 2];
+          if (dist(J, nb) < 1e-3 || !optLibre(J, nb, u.w / 2, u.couche, u.net)) { ok = false; return; }
+          mods.push({ j: j, pts: q });
+        });
+        if (!trouve) ok = false;
+      });
+      return ok ? mods : null;
+    }
+    /* arc de A (tangente ta, unitaire) jusqu'à B : points après A (B compris) ; null si rayon < rmin ou demi-tour */
+    function arcTangent(A, ta, B, rmin) {
+      var cx = B.x - A.x, cy = B.y - A.y, c2 = cx * cx + cy * cy, cr = ta.x * cy - ta.y * cx, k, R, O, a0, sw, m, j, r = [];
+      if (c2 < 1e-10) return [];
+      k = 2 * cr / c2;
+      if (Math.abs(k) < 1e-6) return [optPt(B.x, B.y)];
+      R = 1 / Math.abs(k);
+      if (R < rmin) return null;
+      sw = 2 * Math.atan2(cr, ta.x * cx + ta.y * cy);
+      if (Math.abs(sw) > Math.PI * 0.75) return null;
+      O = { x: A.x - ta.y / k, y: A.y + ta.x / k };
+      a0 = Math.atan2(A.y - O.y, A.x - O.x);
+      m = Math.max(1, Math.ceil(Math.abs(sw) * 180 / Math.PI / 6));
+      for (j = 1; j < m; j++) r.push(optPt(O.x + R * Math.cos(a0 + sw * j / m), O.y + R * Math.sin(a0 + sw * j / m)));
+      r.push(optPt(B.x, B.y));
+      return r;
+    }
+    /* bi-arc à tangentes égales (p1, t1) → (p2, t2) : points de p1 (compris) à p2 (compris), ou null */
+    function biarc(p1, t1, p2, t2, rmin) {
+      var vx = p2.x - p1.x, vy = p2.y - p1.y, tx = t1.x + t2.x, ty = t1.y + t2.y, vt = vx * tx + vy * ty, vv = vx * vx + vy * vy,
+          den = 2 * (1 - (t1.x * t2.x + t1.y * t2.y)), d, pm, a1, a2;
+      if (Math.abs(den) < 1e-9) { d = vx * t2.x + vy * t2.y; if (Math.abs(d) < 1e-9) return null; d = vv / (4 * d); }
+      else d = (-vt + Math.sqrt(vt * vt + den * vv)) / den;
+      if (!(d > 1e-4)) return null;
+      pm = { x: (p1.x + d * t1.x + p2.x - d * t2.x) / 2, y: (p1.y + d * t1.y + p2.y - d * t2.y) / 2 };
+      a1 = arcTangent(p1, t1, pm, rmin);
+      a2 = arcTangent(p2, { x: -t2.x, y: -t2.y }, pm, rmin);
+      if (!a1 || !a2) return null;
+      a2 = [optPt(p2.x, p2.y)].concat(a2.slice(0, -1)).reverse();
+      return [optPt(p1.x, p1.y)].concat(a1, a2);
+    }
+    /* rétrécissement à la pastille (usage : sortie fine entre pattes ou billes serrées) : le tracé ne change pas ; le
+       premier et / ou le dernier morceau, côté pastille, garde la largeur d'origine, le reste passe à W. Morceaux les
+       plus courts possible ; chaque morceau tient l'isolement à sa largeur ; sortie de pastille tenue à sa largeur.
+       Un morceau fin n'existe que si l'isolement l'exige (son dernier segment ne tient pas à W, jamais pour la seule
+       longueur de sortie) et reste court (ELARG_COL mm au plus). Renvoie le nombre de morceaux fins (0 : impossible) */
+    function retrecir(t, w0, W, p0) {
+      var P = t.pts, n = P.length, a, b, best = null, k, okS, mid;
+      function segOk(k2, w) { return optLibre(P[k2], P[k2 + 1], w / 2, t.couche, t.net); }
+      function pad(E) { return optPadSous(E, t.couche, t.net) >= 0; }
+      for (a = 0; a < n - 1 && !best; a++) {
+        if (a && !pad(P[0])) break;
+        if (a && (!segOk(a - 1, w0) || optLong(P.slice(0, a + 1)) > ELARG_COL)) break;
+        if (a && segOk(a - 1, W)) continue;
+        for (b = 0; a + b < n - 1 && !best; b++) {
+          if (b && !pad(P[n - 1])) break;
+          if (b && (!segOk(n - 1 - b, w0) || optLong(P.slice(n - 1 - b)) > ELARG_COL)) break;
+          if (b && segOk(n - 1 - b, W)) continue;
+          if (!a && !b) continue;
+          for (okS = true, k = a; k < n - 1 - b && okS; k++) okS = segOk(k, W);
+          if (!okS) continue;
+          mid = P.slice(a, n - b);
+          if (!a && optSortieKo(mid, 0, t.couche, t.net, W) > optSortieKo(p0, 0, t.couche, t.net, w0)) continue;
+          if (!b && optSortieKo(mid, 1, t.couche, t.net, W) > optSortieKo(p0, 1, t.couche, t.net, w0)) continue;
+          best = [a, b];
+        }
+      }
+      if (!best) return 0;
+      a = best[0]; b = best[1];
+      if (a) B.pistes.push({ couche: t.couche, w: w0, net: t.net, pts: P.slice(0, a + 1).map(copieObj) });
+      if (b) B.pistes.push({ couche: t.couche, w: w0, net: t.net, pts: P.slice(n - 1 - b).map(copieObj) });
+      t.pts = P.slice(a, n - b); t.w = W; OPT.obs = {};
+      return (a ? 1 : 0) + (b ? 1 : 0);
+    }
+    C.candidate = function (t) { return !fixe(t) && (!seulNet || t.net === seulNet) && t.w < ELARG_CIBLE - 1e-6; };
+    /* une piste ; dernier : compter le refus ; renvoie true si élargie */
+    C.une = function (i, dernier) {
+      var t = B.pistes[i], w0 = t.w, p0 = t.pts, arc0 = t.arc, W = ELARG_CIBLE, sauv = {}, k, essais, corr = false, av = OPT.croise, ip, koS = false, s0, ok, nk, pa;
+      [t.pts[0], t.pts[t.pts.length - 1]].forEach(function (E) { ip = optPadSous(E, t.couche, t.net); if (ip >= 0) W = Math.min(W, largeurPad(ip)); });
+      W = arr(W);
+      if (W <= w0 + 1e-6) return false;
+      OPT.croise = !estAlimNom(t.net) && !estMasseNom(t.net) ? t.net : null;
+      s0 = optSortiesKo(p0, t.couche, t.net, w0);
+      t.w = W; OPT.obs = {};
+      for (essais = 0; essais < 3 * t.pts.length && (k = segKo(t)) >= 0; essais++) {
+        if (glisser(i, k) || pousser(i, k, sauv)) corr = true; else break;
+      }
+      /* sortie trop courte à la nouvelle largeur : allongée, même si l'autre bout reste à reprendre (rétrécissement) */
+      if (optSortiesKo(t.pts, t.couche, t.net, W) > s0) {
+        if (optSortieKo(t.pts, 0, t.couche, t.net, W) && !optSortieKo(p0, 0, t.couche, t.net, w0) && allonger(i, 0, sauv)) corr = true;
+        if (optSortieKo(t.pts, 1, t.couche, t.net, W) && !optSortieKo(p0, 1, t.couche, t.net, w0) && allonger(i, 1, sauv)) corr = true;
+        koS = segKo(t) < 0 && optSortiesKo(t.pts, t.couche, t.net, W) > s0;
+      }
+      ok = !koS && segKo(t) < 0 && optPisteOk(i, t.pts, optAttaches(i));
+      if (!ok && (nk = retrecir(t, w0, W, p0))) { ok = true; koS = false; }
+      if (!ok) {
+        t.w = w0; t.pts = p0; if (arc0) t.arc = arc0;
+        Object.keys(sauv).forEach(function (j) { B.pistes[j].pts = sauv[j].pts; if (sauv[j].arc) B.pistes[j].arc = sauv[j].arc; });
+        OPT.obs = {};
+        if (dernier) { if (koS) C.r.koS++; else C.r.ko++; }
+      } else { C.r.n++; if (corr) C.r.corr++; if (nk) C.r.ret++; if (optSortiesKo(t.pts, t.couche, t.net, t.w)) { pa = t.pts; if (optCentrer(i)) { if (optLong(t.pts) > optLong(pa) + 0.3 || optDroits(t.pts) > optDroits(pa)) { t.pts = pa; OPT.obs = {}; } else C.r.cent++; } } }
+      if (ok && t.pts !== p0) delete t.arc;
+      OPT.croise = av;
+      return ok;
+    };
+    return C;
+  }
+  /* --- Élargir, phase 1 « gonflage » par segments : toutes les pistes (hors lignes 50 Ω, alimentation principale,
+         ponts d'irrigation) gonflent ensemble, d'une enveloppe de 0,2 mm à GONF_EMAX mm par pas de GONF_PAS. Chaque bloc
+         reste rigide : segment intérieur droit (ses voisins gardent leur direction), suite de petits segments d'un arc
+         (déformée d'un seul tenant, bouts tenus, sans onde), segment de bout tenu par une via libre (la via suit).
+         Bloc touché par le cuivre étranger à l'enveloppe du tour : il glisse perpendiculairement du plus petit pas qui
+         le libère, à l'opposé du contact (contact au nord, il part au sud), sans jamais traverser du cuivre ; touché
+         des deux côtés sans place libre : il est à sa place idéale et ne bouge plus. Chaque glissement est contrôlé à la
+         vraie largeur (isolement, entre pattes fines, sortie de pastille, attaches, pas d'angle aigu ni d'inversion) ;
+         la place pour 0,2 mm est ainsi répartie avant l'élargissement --- */
+  var GONF_PAS = 0.025, GONF_EMAX = 1.2, GONF_PASM = 0.025, GONF_MMAX = 40, GONF_ARC = 0.3, GONF_FIN = 6;
+  function gonflerPistes(seulNet, ctl, suite) {
+    var vcc = netVcc(), e = ELARG_CIBLE, tour = 0, nTours = Math.ceil((GONF_EMAX - ELARG_CIBLE) / GONF_PAS) + GONF_FIN,
+        titre = 'Élargir les pistes · gonflage', res = { segments: 0, vias: 0 };
+    function mobile(t) { return !optRf(t.net) && !estPont(t) && !(vcc && t.net === vcc) && (!seulNet || t.net === seulNet) && t.pts.length >= 3; }
+    function croise(t) { return !estAlimNom(t.net) && !estMasseNom(t.net) ? t.net : null; }
+    function passeFins(pts, t) {
+      var n = 0, k;
+      for (k = 0; k + 1 < pts.length; k++) OPT.fins.forEach(function (f) { if (f.couches.indexOf(t.couche) >= 0 && f.na !== t.net && f.nb !== t.net && distSegSeg(pts[k], pts[k + 1], f.a, f.b).d < 1e-6) n++; });
+      return n;
+    }
+    /* blocs d'une piste */
+    function blocs(t) {
+      var P = t.pts, n = P.length, l = [], k, k0;
+      for (k = 1; k + 2 < n; k++) {
+        if (dist(P[k], P[k + 1]) < GONF_ARC && k + 3 < n && dist(P[k + 1], P[k + 2]) < GONF_ARC) {
+          k0 = k;
+          while (k + 3 < n && dist(P[k + 1], P[k + 2]) < GONF_ARC) k++;
+          l.push({ k0: k0, k1: k });
+        } else l.push({ k0: k, k1: k });
+      }
+      [0, 1].forEach(function (f) {
+        var E = f ? P[n - 1] : P[0], j;
+        for (j = 0; j < B.vias.length; j++) if (B.vias[j].net === t.net && optEg(B.vias[j], E)) { l.push({ via: j, fin: f }); return; }
+      });
+      return l;
+    }
+    function normale(a, b) { var l = dist(a, b); return l < 1e-9 ? null : { x: -(b.y - a.y) / l, y: (b.x - a.x) / l }; }
+    /* bloc déplacé de d le long de n : nouveau tracé ou null */
+    function deplace(t, b, n, d) {
+      var P = t.pts, np, k, cum = [0], tot, w;
+      if (b.k0 === b.k1) return optGlisser(P, b.k0, n.x * d, n.y * d);
+      for (k = b.k0; k <= b.k1; k++) cum.push(cum[cum.length - 1] + dist(P[k], P[k + 1]));
+      tot = cum[cum.length - 1];
+      np = P.map(copieObj);
+      for (k = b.k0 + 1; k <= b.k1; k++) { w = Math.sin(Math.PI * cum[k - b.k0] / tot); np[k] = optPt(P[k].x + n.x * d * w, P[k].y + n.y * d * w); }
+      for (k = b.k0 - 1; k <= b.k1 + 1; k++) if ((np[k + 1].x - np[k].x) * (P[k + 1].x - P[k].x) + (np[k + 1].y - np[k].y) * (P[k + 1].y - P[k].y) <= 1e-6) return null;
+      return np;
+    }
+    /* jeu le plus petit des segments k0..k1 de np (demi-largeur h) */
+    function jeuBloc(t, np, b, h) {
+      var k, j = Infinity;
+      for (k = b.k0; k <= b.k1; k++) j = Math.min(j, optJeu(np[k], np[k + 1], h, t.couche, t.net, B.isolement + 1));
+      return j;
+    }
+    function blocValide(i, np) {
+      var t = B.pistes[i], P = t.pts, k, l, vu, att;
+      if (np.length < 2 || optAigus(np) > optAigus(P) || optSortiesKo(np, t.couche, t.net, t.w) > optSortiesKo(P, t.couche, t.net, t.w)) return false;
+      if (passeFins(np, t) > passeFins(P, t)) return false;
+      delete OPT.obs[t.net];
+      for (k = 0; k + 1 < np.length; k++) {
+        for (vu = false, l = 0; l + 1 < P.length && !vu; l++) vu = optEg(P[l], np[k]) && optEg(P[l + 1], np[k + 1]);
+        if (!vu && (dist(np[k], np[k + 1]) < 1e-3 || !optLibre(np[k], np[k + 1], t.w / 2, t.couche, t.net))) return false;
+      }
+      att = optAttaches(i);
+      for (k = 0; k < att.length; k++) if (optDistPoly(att[k], np) > att[k].d + 1e-4) return false;
+      return true;
+    }
+    /* un bloc : glissement du plus petit pas qui le libère à l'enveloppe hE, jamais à travers du cuivre */
+    function traiter(i, b) {
+      var t = B.pistes[i], P = t.pts, hE = e / 2, n, m, s, np, ok, cotes = [1, -1], bloque = [false, false], q, jv, v, rvE, V, bp, A2, B2, f;
+      if (b.via !== undefined) {
+        /* segment de bout tenu par une via : la via glisse avec lui */
+        jv = b.via; v = B.vias[jv]; f = b.fin;
+        if (!v || v.couture || v.thermique || v.renfort || estPont(v) || optViaSurPastille(v, 0)) return false;
+        P = f ? t.pts.slice().reverse() : t.pts.slice();
+        if (P.length < 3 || !optEg(P[0], v)) return false;
+        n = normale(P[0], P[1]); if (!n) return false;
+        rvE = v.diam / 2 + (e - ELARG_CIBLE) / 2;
+        function libV(d) {
+          A2 = { x: P[0].x + n.x * d, y: P[0].y + n.y * d }; B2 = { x: P[1].x + n.x * d, y: P[1].y + n.y * d };
+          bp = optInter(P[1], P[2], A2, B2);
+          if (!bp) return null;
+          return { V: optPt(A2.x, A2.y), bp: bp, jeuE: Math.min(optJeu(A2, bp, hE, t.couche, t.net, B.isolement + 1), optJeu(A2, A2, rvE, 0, t.net, B.isolement + 1)), jeuR: Math.min(optJeu(A2, bp, t.w / 2, t.couche, t.net, 1), optJeu(A2, A2, v.diam / 2, 0, t.net, 1)) };
+        }
+        q = libV(0);
+        if (!q || q.jeuE >= B.isolement - 1e-6) return false;
+        for (m = 1; m <= GONF_MMAX; m++) for (s = 0; s < 2; s++) {
+          if (bloque[s]) continue;
+          q = libV(cotes[s] * m * GONF_PASM);
+          if (!q || q.jeuR < 0) { bloque[s] = true; continue; }
+          if (q.jeuE >= B.isolement - 1e-6) {
+            OPT.croise = croise(t);
+            ok = optGlisserVia(i, jv, q.V, [q.bp].concat(P.slice(2)), f);
+            OPT.croise = null;
+            if (ok) { res.vias++; OPT.obs = {}; return true; }
+            bloque[s] = true;
+          }
+        }
+        return false;
+      }
+      n = b.k0 === b.k1 ? normale(P[b.k0], P[b.k0 + 1]) : normale(P[b.k0], P[b.k1 + 1]);
+      if (!n) return false;
+      if (jeuBloc(t, P, b, hE) >= B.isolement - 1e-6) return false;
+      for (m = 1; m <= GONF_MMAX; m++) for (s = 0; s < 2; s++) {
+        if (bloque[s]) continue;
+        np = deplace(t, b, n, cotes[s] * m * GONF_PASM);
+        if (!np || jeuBloc(t, np, b, t.w / 2) < 0) { bloque[s] = true; continue; }
+        if (jeuBloc(t, np, b, hE) >= B.isolement - 1e-6) {
+          OPT.croise = croise(t);
+          ok = blocValide(i, np);
+          OPT.croise = null;
+          if (ok) { t.pts = np; delete t.arc; res.segments++; return true; }
+          bloque[s] = true;
+        }
+      }
+      return false;
+    }
+    function unTour() {
+      var bouge = [];
+      OPT.obs = {};
+      B.pistes.forEach(function (t, i) {
+        var l, k, fait = false;
+        if (!mobile(t)) return;
+        l = blocs(t);
+        for (k = 0; k < l.length; k++) {
+          OPT.croise = croise(t);
+          if (traiter(i, l[k])) { fait = true; l = blocs(t); }
+          OPT.croise = null;
+        }
+        if (fait) bouge.push(t);
+      });
+      return bouge;
+    }
+    function pas() {
+      var l;
+      if (ctl.arret || tour >= nTours) { OPT.croise = null; JAUNE = []; suite(res); return; }
+      l = unTour();
+      tour++; e = Math.min(GONF_EMAX, e + GONF_PAS);
+      JAUNE = l;
+      avancement(titre, 'Tour ' + tour + '/' + nTours + ' · enveloppe ' + String(arr(e)).replace('.', ',') + ' mm', tour, nTours, l.length + ' piste(s) en mouvement');
+      dessiner();
+      setTimeout(pas, 0);
+    }
+    optDebut();
+    setTimeout(pas, 0);
+  }
+  function elargirPistes() {
+    var selNet = B.selP ? B.pistes[B.selP.i].net : (B.selV !== null ? B.vias[B.selV].net : null), avant = instantane(), C, sig, liste, reste = [], passe = 0, j = 0, ctl = { arret: false }, titre = 'Élargir les pistes à ' + String(ELARG_CIBLE).replace('.', ',') + ' mm', t0 = Date.now(), RG = null;
+    if (B.route) terminerRoute();
+    B.selP = null; B.selV = null;
+    optDebut();
+    if (selNet === null) optFusionner();
+    optDebut(); sig = optSignature();
+    function fin() {
+      var r = C.r, l = [], casse;
+      JAUNE = []; RR = null;
+      B.pistes.forEach(function (t) { t.pts = optNettoyer(t.pts); });
+      optDebut(); casse = optSignature() !== sig; OPT = null;
+      cv.style.cursor = B.mode === 'router' ? 'crosshair' : 'default';
+      if (casse) { B.pistes = avant.pistes; B.vias = avant.vias; avancementFin(titre, 'Connexion modifiée : tout est remis', true); message(titre + ' : connexion modifiée, tout est remis', true); toutRafraichir(); return; }
+      if (RG.segments || RG.vias) l.push('gonflage : ' + RG.segments + ' glissement(s) de segment, ' + RG.vias + ' de via');
+      if (r.n) l.push(r.n + ' piste(s) élargie(s) à ' + String(ELARG_CIBLE).replace('.', ',') + ' mm (' + r.corr + ' avec espacement corrigé, ' + r.ret + ' rétrécie(s) à la pastille, ' + r.cent + ' arrivée(s) remise(s) au centre dans l\'axe)');
+      else l.push('aucune piste élargie');
+      if (r.n || RG.segments || RG.vias) empiler(avant); else { B.pistes = avant.pistes; B.vias = avant.vias; }
+      if (r.ko) l.push(r.ko + ' piste(s) laissée(s) (pas de place)');
+      if (r.koS) l.push(r.koS + ' piste(s) laissée(s) (sortie de pastille trop courte pour 0,2 mm)');
+      if (ctl.arret) l.push('arrêté (Échap)');
+      avancementFin(titre, l.join(' · ') + ' · ' + Math.round((Date.now() - t0) / 1000) + ' s', false);
+      message(titre + ' : ' + l.join(' · ') + (r.n || RG.segments || RG.vias ? ' · Ctrl+Z annule' : ''), false);
+      toutRafraichir();
+    }
+    function pas() {
+      var i;
+      if (ctl.arret) { fin(); return; }
+      if (j >= liste.length) {
+        if (passe || !reste.length) { fin(); return; }
+        passe = 1; liste = reste; reste = []; j = 0;
+      }
+      i = liste[j++];
+      JAUNE = [B.pistes[i]];
+      avancement(titre, 'Passe ' + (passe + 1) + '/2 · piste ' + j + '/' + liste.length + ' · ' + B.pistes[i].net, j, liste.length, C.r.n + ' élargie(s)');
+      $('avDecision').textContent = ''; $('avAide').textContent = 'Échap : arrêter';
+      dessiner();
+      requestAnimationFrame(function () { setTimeout(function () {
+        if (!C.une(i, passe === 1) && !passe) reste.push(i);
+        setTimeout(pas, 0);
+      }, 0); });
+    }
+    /* phase 2 : élargissement piste par piste sur le circuit gonflé */
+    function phase2(res) {
+      RG = res;
+      optDebut();
+      C = elargirContexte(selNet);
+      liste = B.pistes.map(function (t, i) { return C.candidate(t) ? i : -1; }).filter(function (i) { return i >= 0; });
+      if (!liste.length || ctl.arret) { fin(); return; }
+      setTimeout(pas, 0);
+    }
+    cv.style.cursor = 'progress';
+    $('avDecision').textContent = ''; $('avAide').textContent = 'Échap : arrêter';
+    RR = { basculer: function () {}, suivante: function () {}, precedente: function () {}, arreter: function () { ctl.arret = true; } };
+    gonflerPistes(selNet, ctl, phase2);
+  }
+
   /* --- 4. Arrivées centrées : le bout de piste est ramené au centre de sa pastille ou de sa via ;
          le dernier segment garde sa direction (le précédent s'ajuste), sinon trajet à 45° --- */
   function optCentrer(seule) {
@@ -15498,6 +16503,8 @@ function traduire(s) {
   /* Router le chevelu, passe 2 : premier essai sur les couches de signal seules (dessus et internes sans plan) ;
      la grille de recherche reste fine (moins de couches) et les plans ne sont pas entamés ; sinon toutes les couches */
   var RC_SIGNAL = false;
+  /* alimentation principale routée en dernier (Router le chevelu, étape 4) : sortie de patte souple, largeur 0,5 mm */
+  var VCC_SOUPLE = false, VCC_LARG = 0.5;
   function couchesRoutage() { return couchesSignal().filter(function (n) { return n === 1 || (n !== bas() && !netRemp(n)); }); }
   /* tampons de recherche gardés d'un tracé à l'autre (pas de réallocation par équipotentielle) */
   var TAMPON = { n: 0, gs: null, par: null, ferme: null }, ETATS_MAX = 24e6;
@@ -15553,7 +16560,7 @@ function traduire(s) {
     X0 = cale(X0, oc.x); Y0 = cale(Y0, oc.y); N = nx * ny;
     function pt(k2) { return optPt(X0 + (k2 % nx) * r, Y0 + Math.floor(k2 / nx) * r); }
     /* cartes d'occupation : piste interdite par couche (marge élargie : le segment entre deux nœuds libres reste à l'isolement), via interdite */
-    mt = Math.sqrt((h + iso) * (h + iso) + r * r / 2); mv = vd / 2 + iso; mm = Math.max(mt, mv);
+    mt = Math.sqrt((h + iso) * (h + iso) + r * r / 2); mv = vd / 2 + iso; mm = Math.max(mt, mv, vd / 2 + REGLE.viaPastille);
     if (neck) mtn = Math.sqrt((hn + iso) * (hn + iso) + r * r / 2);
     for (i = 0; i < nl; i++) blk.push(new Uint8Array(N));
     if (neck) for (i = 0; i < nl; i++) blkN.push(new Uint8Array(N));
@@ -15601,7 +16608,8 @@ function traduire(s) {
         if (ob.k === 'd') dd = dist(q, ob.c) - ob.r;
         else if (ob.k === 's') dd = distSeg(q.x, q.y, ob.a, ob.b) - ob.r;
         else if (dansPoly(ob.pts, q)) dd = -1;
-        else { dd = Infinity; for (e = 0, c2 = ob.pts.length - 1; e < ob.pts.length; c2 = e++) dd = Math.min(dd, distSeg(q.x, q.y, ob.pts[c2], ob.pts[e])); }
+        else { dd = Infinity; for (e = 0, c2 = ob.pts.length - 1; e < ob.pts.length; c2 = e++) dd = Math.min(dd, distSeg(q.x, q.y, ob.pts[c2], ob.pts[e])); dd -= ob.r || 0; }
+        if (ob.smd && !vb[iy * nx + ix] && margeViaPastille(q, vd / 2, net, ob) < -1e-9) vb[iy * nx + ix] = 1;
         if (dd < mt - 1e-9) for (z = 0; z < li.length; z++) blk[li[z]][iy * nx + ix] = 1;
         if (dd < mt - 1e-9 && lc.length) { kq = iy * nx + ix; if (ob.arc) mq = masqueRadial(q, ob.arc); for (z = 0; z < lc.length; z++) { cm[lc[z]][kq] = cz[lc[z]][kq] ? cm[lc[z]][kq] & mq : mq; cz[lc[z]][kq] = 1; } }
         if (neck && dd < mtn - 1e-9) for (z = 0; z < li.length; z++) blkN[li[z]][iy * nx + ix] = 1;
@@ -15687,7 +16695,7 @@ function traduire(s) {
        ces nœuds restent permis mais coûtent cher (1,5 mm de détour par pas), le tracé n'y passe que faute de mieux */
     for (i = 0; i < nl; i++) cher.push(null);
     OPT.pads.forEach(function (pd, q) {
-      var ob = OPT.cuPads[q], z, mc = 2 * B.degPlan + 0.05 + h, ix, iy, ix0, ix1, iy0, iy1;
+      var ob = OPT.cuPads[q], z, mc = 2 * REGLE.plan + 0.05 + h, ix, iy, ix0, ix1, iy0, iy1;
       if (!ob.net || ob.net === net || pd.e.via || padPlein(pd)) return;
       for (z = 0; z < nl; z++) {
         if (pd.couches.indexOf(L[z]) < 0 || !relieRemp(L[z], ob.net, pd.e.x, pd.e.y)) continue;
@@ -15761,9 +16769,157 @@ function traduire(s) {
         }
       });
     }
+    /* Alimentation principale (étape 4) : corde tendue sur poulies. Le chemin de la grille ne fixe que le côté de chaque
+       obstacle. 1) Tension : raccourcis libres, puis chaque sommet glisse vers la corde de ses voisins tant que c'est libre
+       (la corde s'appuie sur les obstacles, extrémités fixes au centre des pastilles, sortie dans n'importe quelle
+       direction). 2) Poulies : chaque appui devient une poulie centrée sur l'obstacle, de rayon le plus grand possible
+       (au plus loin des obstacles) ; la corde suit les tangentes entre poulies et leurs arcs. 3) Coupure au bord de la
+       zone rétrécie des pastilles fines (la piste n'y déborde pas de la pastille, 0,5 mm au-delà) */
+    var POULIE_R = [4, 3, 2.5, 2, 1.5, 1.2, 1, 0.8, 0.6, 0.45, 0.3, 0.2, 0.1, 0.05, 0];
+    function filTendu(couche, pts0) {
+      var P = optNettoyer(pts0).map(function (q) { return { x: q.x, y: q.y }; }), n, i, j, k, tour, ch, out, A, V, C, T, lo, hi, t, Vm, nd, res2, R0;
+      if (P.length < 3) return pts0;
+      function hw(q) { return neck && pres(q) ? hn : h; }
+      function lib(a, b) {
+        var L = dist(a, b), m = Math.max(1, Math.ceil(L / 0.25)), s, p0 = a, p1, mid;
+        if (!neck || !piN.some(function (q) { var c = optCentre(q); return distSeg(c.x, c.y, a, b) <= RZ; })) return optLibre(a, b, h, couche, net);
+        for (s = 1; s <= m; s++) {
+          p1 = s === m ? b : { x: a.x + (b.x - a.x) * s / m, y: a.y + (b.y - a.y) * s / m };
+          mid = { x: (p0.x + p1.x) / 2, y: (p0.y + p1.y) / 2 };
+          if (!optLibre(p0, p1, hw(mid), couche, net)) return false;
+          p0 = p1;
+        }
+        return true;
+      }
+      function chemin(Q) { for (var a = 0; a + 1 < Q.length; a++) if (!lib(Q[a], Q[a + 1])) return false; return true; }
+      if (!chemin(P)) return pts0;
+      /* 1) tension */
+      n = P.length; out = [P[0]]; i = 0;
+      while (i < n - 1) { j = n - 1; while (j > i + 1 && !lib(P[i], P[j])) j--; out.push(P[j]); i = j; }
+      for (tour = 0, ch = true; ch && tour < 40; tour++) {
+        ch = false;
+        for (k = 1; k + 1 < out.length; k++) {
+          A = out[k - 1]; V = out[k]; C = out[k + 1];
+          if (lib(A, C)) { out.splice(k, 1); k--; ch = true; continue; }
+          t = ((V.x - A.x) * (C.x - A.x) + (V.y - A.y) * (C.y - A.y)) / Math.max(1e-12, (C.x - A.x) * (C.x - A.x) + (C.y - A.y) * (C.y - A.y));
+          t = Math.max(0, Math.min(1, t)); T = { x: A.x + (C.x - A.x) * t, y: A.y + (C.y - A.y) * t };
+          if (dist(V, T) < 0.005) continue;
+          lo = 0; hi = 1;
+          for (j = 0; j < 10; j++) { Vm = (lo + hi) / 2; nd = { x: V.x + (T.x - V.x) * Vm, y: V.y + (T.y - V.y) * Vm }; if (lib(A, nd) && lib(nd, C)) lo = Vm; else hi = Vm; }
+          if (lo * dist(V, T) > 0.005) { out[k] = { x: V.x + (T.x - V.x) * lo, y: V.y + (T.y - V.y) * lo }; ch = true; }
+        }
+      }
+      if (out.length < 3) return optNettoyer(out);
+      /* 2) poulies : la corde ne tourne jamais plus autour d'une poulie qu'au coude tendu d'origine (pas de bosse) */
+      /* poulie réelle : point du cuivre étranger le plus proche de l'appui (centre de via ou de pastille ronde, point du
+         segment de piste ou du contour de pastille) ; rayon de base = demi-épaisseur de l'obstacle + isolement + demi-largeur */
+      function obstacleProche(v) {
+        var obs = optObs(net), best = null, i, o, q, ex, g, k2, j2, p2, d2;
+        for (i = 0; i < obs.length; i++) {
+          o = obs[i];
+          if (o.couches.indexOf(couche) < 0 || o.bx[0] > v.x + 6 || o.bx[2] < v.x - 6 || o.bx[1] > v.y + 6 || o.bx[3] < v.y - 6) continue;
+          ex = o.r || 0;
+          if (o.k === 'd') q = { x: o.c.x, y: o.c.y };
+          else if (o.k === 's') q = projSeg(v, o.a, o.b);
+          else {
+            if (dansPoly(o.pts, v)) continue;
+            q = null; d2 = Infinity;
+            for (k2 = 0, j2 = o.pts.length - 1; k2 < o.pts.length; j2 = k2++) { p2 = projSeg(v, o.pts[j2], o.pts[k2]); if (dist(v, p2) < d2) { d2 = dist(v, p2); q = p2; } }
+            if (!q) continue;
+          }
+          g = dist(v, q) - ex;
+          if (!best || g < best.g) best = { g: g, c: { x: q.x, y: q.y }, ex: ex };
+        }
+        return best;
+      }
+      function poulies(mode) {
+        var l = [{ c: out[0], b: 0, s: 0, dmax: 0 }], m, a, v, c, u1, u2, cr, bx, by, bn, dm, ob;
+        for (m = 1; m + 1 < out.length; m++) {
+          a = out[m - 1]; v = out[m]; c = out[m + 1];
+          u1 = { x: (v.x - a.x) / dist(a, v), y: (v.y - a.y) / dist(a, v) }; u2 = { x: (c.x - v.x) / dist(v, c), y: (c.y - v.y) / dist(v, c) };
+          cr = u1.x * u2.y - u1.y * u2.x; dm = Math.acos(Math.max(-1, Math.min(1, u1.x * u2.x + u1.y * u2.y)));
+          bx = u2.x - u1.x; by = u2.y - u1.y; bn = Math.sqrt(bx * bx + by * by);
+          if (bn < 1e-9 || Math.abs(cr) < 1e-9) { l.push({ c: v, b: 0, s: 1, dmax: 0 }); continue; }
+          ob = mode ? obstacleProche(v) : null;
+          /* obstacle du côté intérieur du coude et à portée de l'appui : la poulie est l'obstacle ; sinon coude vif au sommet */
+          if (ob && (ob.c.x - v.x) * bx + (ob.c.y - v.y) * by > 0 && ob.g < hw(v) + B.isolement + 0.3)
+            l.push({ c: ob.c, b: ob.ex + hw(v) + B.isolement + 0.01, s: cr > 0 ? 1 : -1, dmax: dm });
+          else l.push({ c: v, b: 0, s: cr > 0 ? 1 : -1, dmax: dm });
+        }
+        l.push({ c: out[out.length - 1], b: 0, s: 0, dmax: 0 });
+        return l;
+      }
+      function tangente(p, q) {
+        var ra = p.s * p.r, rb = q.s * q.r, Dx = q.c.x - p.c.x, Dy = q.c.y - p.c.y, L = Math.sqrt(Dx * Dx + Dy * Dy), de = rb - ra, be, th, nx2, ny2;
+        if (L < 1e-9 || Math.abs(de) > L - 1e-9) return null;
+        be = Math.acos(de / L); th = Math.atan2(Dy, Dx) + be; nx2 = Math.cos(th); ny2 = Math.sin(th);
+        return [{ x: p.c.x - nx2 * ra, y: p.c.y - ny2 * ra }, { x: q.c.x - nx2 * rb, y: q.c.y - ny2 * rb }];
+      }
+      function arc(p, a, b) {
+        var a0 = Math.atan2(a.y - p.c.y, a.x - p.c.x), a1 = Math.atan2(b.y - p.c.y, b.x - p.c.x), sw = a1 - a0, m, k2, r = [];
+        if (p.s > 0) { while (sw < 0) sw += 2 * Math.PI; } else { while (sw > 0) sw -= 2 * Math.PI; }
+        if (Math.abs(sw) > Math.PI + 0.3 || Math.abs(sw) > p.dmax + 0.05) return null;
+        m = Math.max(1, Math.ceil(Math.abs(sw) / (Math.PI / 18)));
+        for (k2 = 1; k2 < m; k2++) r.push({ x: p.c.x + p.r * Math.cos(a0 + sw * k2 / m), y: p.c.y + p.r * Math.sin(a0 + sw * k2 / m) });
+        return r;
+      }
+      /* tracé complet des poulies (null si incohérent) ; « seule » : contrôle limité aux tronçons touchant la poulie k */
+      function trace(l, seule) {
+        var tg = [], m, r = [l[0].c], ar, ok = true;
+        for (m = 0; m + 1 < l.length; m++) { tg.push(tangente(l[m], l[m + 1])); if (!tg[m]) return null; }
+        for (m = 0; m < tg.length; m++) {
+          if (m > 0) {
+            if (l[m].r > 1e-6) { ar = arc(l[m], tg[m - 1][1], tg[m][0]); if (!ar) return null; r = r.concat(ar); }
+            r.push(tg[m][0]);
+          }
+          if (seule === undefined || (m >= seule - 1 && m <= seule)) {
+            if (m > 0 && l[m].r > 1e-6 && (seule === undefined || m === seule)) ok = ok && chemin([tg[m - 1][1]].concat(ar, [tg[m][0]]));
+            ok = ok && lib(tg[m][0], tg[m][1]);
+          }
+          r.push(tg[m][1]);
+          if (!ok) return null;
+        }
+        return r;
+      }
+      res2 = null;
+      [1, 0].some(function (mode) {
+        var l = poulies(mode), tr, s2, m, x, base;
+        l.forEach(function (p) { p.r = p.b; });
+        base = trace(l);
+        if (!base) return false;
+        for (s2 = 0; s2 < 2; s2++) for (m = 1; m + 1 < l.length; m++) {
+          for (x = 0; x < POULIE_R.length; x++) {
+            if (s2 && l[m].b + POULIE_R[x] <= l[m].r + 1e-9) break;
+            R0 = l[m].r; l[m].r = l[m].b + POULIE_R[x];
+            tr = trace(l, m);
+            if (tr) break;
+            l[m].r = R0;
+          }
+        }
+        res2 = trace(l);
+        return !!res2;
+      });
+      if (!res2) res2 = out;
+      /* 3) coupure au bord de la zone rétrécie : 0,5 mm dès la sortie de cette zone */
+      if (neck) {
+        out = [res2[0]];
+        for (k = 1; k < res2.length; k++) {
+          A = res2[k - 1]; C = res2[k];
+          if (pres(A) !== pres(C)) {
+            lo = 0; hi = 1;
+            for (j = 0; j < 20; j++) { t = (lo + hi) / 2; if (pres({ x: A.x + (C.x - A.x) * t, y: A.y + (C.y - A.y) * t }) === pres(A)) lo = t; else hi = t; }
+            out.push({ x: A.x + (C.x - A.x) * hi, y: A.y + (C.y - A.y) * hi });
+          }
+          out.push(C);
+        }
+        res2 = out;
+      }
+      return res2.map(function (q) { return optPt(q.x, q.y); });
+    }
     /* piste(s) d'un chemin : une seule largeur, sauf ligne 50 Ω rétrécie près des pattes */
     function poser(couche, pts) {
       var seg = [], cur = null, a2, ww, L2 = [], i2;
+      if (VCC_SOUPLE) pts = filTendu(couche, pts);
       if (!neck) { pts = optNettoyer(pts); if (pts.length > 1) res.pistes.push({ couche: couche, w: w, net: net, pts: pts }); return; }
       for (a2 = 0; a2 + 1 < pts.length; a2++) {
         ww = pres(pts[a2]) || pres(pts[a2 + 1]) ? (piL.length && !presF(pts[a2]) && !presF(pts[a2 + 1]) ? largeurTenue(couche, pts[a2], pts[a2 + 1]) : wn) : w;
@@ -16080,7 +17236,7 @@ function traduire(s) {
   }
   /* Raison d'exclure une équipotentielle de tout re-routage (vide si re-routable) : 50 Ω, patch, plan, masse remplie */
   function optRaisonExclu(net) {
-    var r = optRf(net) ? 'ligne 50 Ω : jamais modifiée' : '';
+    var r = optRf(net) ? 'ligne 50 Ω : jamais modifiée' : (net === netVcc() ? 'alimentation principale : jamais modifiée' : '');
     OPT.pads.forEach(function (p, q) {
       var c;
       if (r || OPT.cuPads[q].net !== net) return;
@@ -16093,7 +17249,7 @@ function traduire(s) {
   }
   /* Raison pour laquelle une équipotentielle n'est pas re-routable entière (vide si elle l'est) */
   function optRaisonNet(net, pads, f) {
-    var r = optRf(net) ? 'ligne 50 Ω' : '', rac = null, nb = 0, inc = false;
+    var r = optRf(net) ? 'ligne 50 Ω' : (net === netVcc() ? 'alimentation principale' : ''), rac = null, nb = 0, inc = false;
     if (r) return r;
     if (!B.pistes.some(function (t) { return t.net === net; })) return 'aucune piste';
     pads.forEach(function (p) {
@@ -16230,7 +17386,8 @@ function traduire(s) {
     B.vias.forEach(function (v, i) {
       if (v.couture || estPont(v)) return;
       if (!optDansCarte(v, v.diam / 2)) { defaut('V' + i, v.net, v.net + ' · via trop près du bord de carte (' + mmTxt(v.x) + ' ; ' + mmTxt(v.y) + ')'); return; }
-      if (jeuCuivre(v, v, v.diam / 2, 0, v.net) < iso) defaut('V' + i, v.net, v.net + ' · via, isolement non tenu (' + mmTxt(v.x) + ' ; ' + mmTxt(v.y) + ')');
+      if (jeuCuivre(v, v, v.diam / 2, 0, v.net) < iso) { defaut('V' + i, v.net, v.net + ' · via, isolement non tenu (' + mmTxt(v.x) + ' ; ' + mmTxt(v.y) + ')'); return; }
+      if (!v.thermique && margeViaPastilles(v, v.diam / 2, v.net) < -1e-6) defaut('V' + i, v.net, v.net + ' · via, trou à moins de ' + String(REGLE.viaPastille).replace('.', ',') + ' mm d\'une pastille (' + mmTxt(v.x) + ' ; ' + mmTxt(v.y) + ')');
     });
     (function () {
       var ep = [], vus = {};
@@ -16451,6 +17608,11 @@ function traduire(s) {
     r.hors1 = optPadsHorsPlan();
     return r;
   }
+  /* Équipotentielle sans tracé légal : son cuivre (hors ponts et vias de couture) est remis en chevelu, jamais laissé en défaut */
+  function enChevelu(net) {
+    B.pistes = B.pistes.filter(function (t) { return t.net !== net || estPont(t); });
+    B.vias = B.vias.filter(function (v) { return v.net !== net || v.couture || estPont(v); });
+  }
   function optRerouterForce(selNet) {
     var avant = instantane(), t0 = Date.now(), titre = 'Re-routage forcé' + (selNet !== null ? ' · ' + selNet : ''), nets, sig, i = 0, ok = 0, ko = [], l0 = 0, v0 = 0, arret = false;
     function alim(n) { return estAlimNom(n) || estMasseNom(n); }
@@ -16463,16 +17625,16 @@ function traduire(s) {
     function fin() {
       var l1 = 0, v1 = 0;
       RR = null; OPT = null; JAUNE = []; MARQUE = null;
-      var nv = optNettoyerVias(sig);
+      var nv = optNettoyerVias(sig), cf = '';
       calibrerVias();
       nets.forEach(function (n) { l1 += optLongNet(n); v1 += optNbVias(n); });
       cv.style.cursor = B.mode === 'router' ? 'crosshair' : 'default';
       var tv = rv ? ' · vias de plan ' + rv.sup + ' retirée(s), ' + rv.poses + ' reposée(s)' + (rv.renfort ? ', ' + rv.renfort + ' de renfort' : '') + (rv.sorties ? ', ' + rv.sorties + ' sortie(s) refaite(s)' : '') + (rv.hors1 > rv.hors0 ? ' · ' + (rv.hors1 - rv.hors0) + ' pastille(s) non reliée(s) à leur plan (chevelu)' : '') : '';
-      if (ok || nv.doublons || nv.sauts || (rv && (rv.sup || rv.poses))) empiler(avant);
+      if (ok || ko.length || cf || nv.doublons || nv.sauts || (rv && (rv.sup || rv.poses))) empiler(avant);
       avancementFin(titre, ok + '/' + nets.length + ' équipotentielle(s) re-routée(s)' + tv + ' · longueur ' + mmTxt(l0) + ' → ' + mmTxt(l1) + ' mm · vias ' + v0 + ' → ' + v1 + (nv.doublons || nv.sauts ? ' · ' + nv.doublons + ' via(s) en double, ' + nv.sauts + ' remontée(s) supprimée(s)' : '') +
         (arret ? ' · arrêté (Échap)' : '') + ' · ' + Math.round((Date.now() - t0) / 1000) + ' s', ko.length > 0);
-      $('avDecision').textContent = ko.length ? 'Laissées comme avant :\n' + ko.map(function (x) { return '· ' + x; }).join('\n') : '';
-      message(titre + ' : ' + ok + '/' + nets.length + ' re-routée(s)' + tv + ' · ' + mmTxt(l0) + ' → ' + mmTxt(l1) + ' mm · vias ' + v0 + ' → ' + v1 + (ko.length ? ' · ' + ko.length + ' laissée(s) comme avant' : '') + ' · Ctrl+Z annule', ko.length > 0);
+      $('avDecision').textContent = (ko.length ? 'Sans tracé légal, en chevelu :\n' + ko.map(function (x) { return '· ' + x; }).join('\n') : '') + (cf ? (ko.length ? '\n' : '') + 'Contrôle final : ' + cf : '');
+      message(titre + ' : ' + ok + '/' + nets.length + ' re-routée(s)' + tv + ' · ' + mmTxt(l0) + ' → ' + mmTxt(l1) + ' mm · vias ' + v0 + ' → ' + v1 + (ko.length ? ' · ' + ko.length + ' en chevelu' : '') + (cf ? ' · ' + cf : '') + ' · Ctrl+Z annule', ko.length > 0 || !!cf || 0);
       toutRafraichir();
     }
     /* même affichage que le re-routage patte par patte : pistes de l'équipotentielle en jaune pendant le traitement,
@@ -16482,7 +17644,7 @@ function traduire(s) {
       if (arret || i >= nets.length) { fin(); return; }
       net = nets[i++];
       JAUNE = B.pistes.filter(function (t) { return t.net === net; }); MARQUE = null;
-      avancement(titre, 'Équipotentielle ' + i + '/' + nets.length + ' · ' + net, i, nets.length, ok + ' re-routée(s) · ' + ko.length + ' laissée(s) comme avant');
+      avancement(titre, 'Équipotentielle ' + i + '/' + nets.length + ' · ' + net, i, nets.length, ok + ' re-routée(s) · ' + ko.length + ' en chevelu');
       $('avDecision').textContent = 'Traitement…'; $('avAide').textContent = 'Automatique · Échap : arrêter';
       dessiner();
       requestAnimationFrame(function () { setTimeout(function () {
@@ -16490,8 +17652,10 @@ function traduire(s) {
         try { if (optRerouterNet(net, sig, det)) ok++; else ko.push(net + ' (' + (det.raison || 'aucun tracé') + ')'); }
         catch (e) { det.raison = (e && e.message) || String(e); ko.push(net + ' (' + det.raison + ')'); }
         OPT = null;
+        /* aucun tracé légal : l'équipotentielle passe en chevelu (connexité de référence mise à jour pour les suivantes) */
+        if (!det.garde) { enChevelu(net); optDebut(); sig = optSignature(); OPT = null; }
         l = det.garde ? net + ' : re-routée · ' + mmTxt(det.l0) + ' → ' + mmTxt(det.l1) + ' mm · vias ' + det.nv0 + ' → ' + det.nv1
-                      : net + ' : laissée comme avant — ' + (det.raison || 'aucun tracé');
+                      : net + ' : en chevelu — ' + (det.raison || 'aucun tracé');
         JAUNE = B.pistes.filter(function (t) { return t.net === net; });
         $('avDecision').textContent = l; message(titre + ' · ' + l, !det.garde);
         dessiner();
@@ -17198,12 +18362,63 @@ function traduire(s) {
     });
     return l;
   }
+  /* Pousseur de via d'alimentation (Router le chevelu, étape 1) : via d'une équipotentielle à plan posée dans une patte
+     CMS (hors bille) qui viole une règle (isolement, trou de via à pastille) avec une via ou une patte voisine : retirée,
+     une seule reste dans sa patte ; l'autre sort dans l'axe de sa patte, vers l'extérieur du boîtier, au bout d'une
+     piste de longueur minimale où tout passe ; sinon (ou via déjà reliée à des pistes) la patte repasse en chevelu */
+  function optPousserVias(seul) {
+    var n = { pous: 0, chev: 0 }, iso = B.isolement, j, v, i, net, bv, f, rac, tour, change;
+    /* via à via : cuivre à cuivre au moins pastille à pastille (REGLE) */
+    function proche(q, d) { return B.vias.some(function (w) { return dist(w, q) - (w.diam + d) / 2 < REGLE.pastillePastille - 1e-9; }); }
+    function padDe(q) {
+      var k, p;
+      for (k = 0; k < OPT.pads.length; k++) { p = OPT.pads[k]; if (p.e.t === 'smd' && !estBille(p) && p.couches.length === 1 && OPT.cuPads[k].net === q.net && optDansPad(k, q.x, q.y, 0)) return k; }
+      return -1;
+    }
+    function pousser(v, i) {
+      var ce = optCentre(i), bx = cadrePad(OPT.pads[i].e), w = Math.min(bx[2] - bx[0], bx[3] - bx[1]), co = OPT.pads[i].couches[0], vd = v.diam, ok = false;
+      optAxes(i).some(function (A) {
+        var g, V, L;
+        for (g = 0; g <= 2.5 && !ok; g += 0.05) {
+          L = A.L0 + iso + vd / 2 + g; V = optPt(ce.x + A.d[0] * L, ce.y + A.d[1] * L);
+          if (!optDansCarte(V, vd / 2) || proche(V, vd)) continue;
+          if (optJeu(V, V, vd / 2, 0, v.net, iso) < iso - 1e-6 || !optLibre(ce, V, w / 2, co, v.net)) continue;
+          B.pistes.push({ couche: co, w: arr(w), net: v.net, pts: [optPt(ce.x, ce.y), V] });
+          B.vias.push({ x: V.x, y: V.y, perc: v.perc, diam: vd, net: v.net }); OPT.obs = {}; ok = true;
+        }
+        return ok;
+      });
+      return ok;
+    }
+    for (tour = 0, change = true; tour < 4 && change; tour++) {
+      change = false;
+      for (j = B.vias.length - 1; j >= 0; j--) {
+        if (j >= B.vias.length) continue;
+        v = B.vias[j]; net = v.net;
+        if (v.couture || v.thermique || v.renfort || estPont(v) || !net || (seul !== null && seul !== undefined && seul !== net) || optRf(net) || !netAPlan(net)) continue;
+        i = padDe(v);
+        if (i < 0) continue;
+        B.vias.splice(j, 1); OPT.obs = {};
+        if (!proche(v, v.diam) && optJeu(v, v, v.diam / 2, 0, net, iso) >= iso - 1e-6) { B.vias.splice(j, 0, v); OPT.obs = {}; continue; }
+        B.vias.splice(j, 0, v); bv = optBoutsVia(j);
+        if (bv.bouts.length || bv.floue) {
+          f = groupesCuivre(); rac = {}; rac[f('V' + j)] = true; retirerGroupes(f, rac);
+          n.chev++;
+        } else {
+          B.vias.splice(j, 1);
+          if (pousser(v, i)) n.pous++; else n.chev++;
+        }
+        OPT.obs = {}; change = true;
+      }
+    }
+    return n;
+  }
   function optSorties(seul) {
     var n = { th: 0, ep: 0, via: 0 }, cc, f, vt = VIA_THERMIQUE, iso = B.isolement;
     optDebut(); cc = carresCentraux();
     function idx(p) { var i; for (i = 0; i < OPT.pads.length; i++) if (OPT.pads[i].ref === p.ref && OPT.pads[i].nom === p.nom) return i; return -1; }
     function viaIci(q, d, net) { return B.vias.some(function (v) { return dist(v, q) < (v.diam + d) / 2 + 0.05 && (v.net !== net || true); }); }
-    function evidee(q, r) { return cc.some(function (c) { return q.x > c.bx[0] - B.degPlan - r && q.x < c.bx[2] + B.degPlan + r && q.y > c.bx[1] - B.degPlan - r && q.y < c.bx[3] + B.degPlan + r; }); }
+    function evidee(q, r) { var g = REGLE.plan; return cc.some(function (c) { return q.x > c.bx[0] - g - r && q.x < c.bx[2] + g + r && q.y > c.bx[1] - g - r && q.y < c.bx[3] + g + r; }); }
     function poserPiste(couche, w, net, pts) { B.pistes.push({ couche: couche, w: arr(w), net: net, pts: pts.map(function (q) { return optPt(q.x, q.y); }) }); OPT.obs = {}; }
     function poserVia(q, perc, diam, net, th) { var v = { x: arr(q.x), y: arr(q.y), perc: perc, diam: diam, net: net }; if (th) v.thermique = true; B.vias.push(v); OPT.obs = {}; }
     /* 1. matrice de vias thermiques dans le carré central (boîtier du dessus) */
@@ -17252,7 +18467,7 @@ function traduire(s) {
       var net = OPT.cuPads[i].net, e = p.e, co, cible, pl, bx, w, ce, vd = B.via.diam, ok = false, comp = compParRef(p.ref);
       if (!net || (seul !== null && seul !== net) || e.t !== 'smd' || e.via || estBille(p) || (comp && (comp.type === 'PATCH' || comp.type === 'PONT'))) return;
       co = p.couches[0];
-      if (p.couches.length !== 1 || relieRemp(co, net, e.x, e.y) || net === netVcc()) return;
+      if (p.couches.length !== 1 || (co !== 1 && relieRemp(co, net, e.x, e.y)) || net === netVcc()) return;
       pl = coucheRemp(net, e.x, e.y);
       cible = pl ? cleRemp(pl, e.x, e.y) : null;
       if (!cible || f('P:' + p.ref + ':' + p.nom) === f(cible)) return;
@@ -17845,11 +19060,12 @@ function traduire(s) {
     return res.pistes.length ? res : null;
   }
   function optRouterChevelu(selNet) {
-    var avant = instantane(), hors = { n: 0 }, nets, i = 0, faites = 0, restent = 0, t0 = Date.now(), tDessin = Date.now(), nvp, ns, np = 1, passe, f1 = 0;
+    var avant = instantane(), hors = { n: 0 }, nets, i = 0, faites = 0, restent = 0, t0 = Date.now(), tDessin = Date.now(), nvp, ns, npv = { pous: 0, chev: 0 }, np = 1, passe, f1 = 0;
     B.selP = null; B.selV = null;
     /* Étapes : 1 sorties de masse et d'alimentation ; 2 passe 1 (spirale horaire, dessus seul, aucune via) ;
        3 passe 2 (ce qui reste, spirale anti-horaire, couche interne prioritaire) ; contrôle des plans
-       d'alimentation coupés (avertissement seul : les ponts se posent par Irrigation ▸ Placer). Rien de posé n'est retiré */
+       d'alimentation coupés (avertissement seul : les ponts se posent par Irrigation ▸ Placer). Rien de posé n'est retiré,
+       sauf les vias d'alimentation dans les pattes en infraction (pousseur de via, étape 1) */
     function titre() { return 'Routage du chevelu' + (selNet !== null ? ' · ' + selNet : ''); }
     function fin() {
       avancement(titre(), 'Contrôle des plans d\'alimentation', 0, 1, faites + ' liaison(s) routée(s)');
@@ -17862,8 +19078,8 @@ function traduire(s) {
       OPT = null; dur = Math.round((Date.now() - t0) / 1000);
       avancementFin(titre(), faites + ' liaison(s) routée(s) · ' + restent + ' restante(s) · ' + dur + ' s' + (irr.ko.length ? ' · plan d\'alimentation coupé : Irrigation ▸ Placer' : ''), irr.ko.length > 0);
       calibrerVias();
-      if (faites || nvp || ns.th || ns.ep || ns.via) empiler(avant); else { B.pistes = avant.pistes; B.vias = avant.vias; }
-      message('Routage du chevelu : ' + faites + ' liaison(s) routée(s) (' + f1 + ' sur le dessus) · ' + restent + ' restante(s)' + (nvp ? ' · ' + nvp + ' via(s) de plan dans les billes' : '') + (ns.th ? ' · ' + ns.th + ' via(s) thermique(s)' : '') + (ns.ep ? ' · ' + ns.ep + ' patte(s) de masse au carré central' : '') + (ns.via ? ' · ' + ns.via + ' sortie(s) vers plan' : '') +
+      if (faites || nvp || ns.th || ns.ep || ns.via || npv.pous || npv.chev) empiler(avant); else { B.pistes = avant.pistes; B.vias = avant.vias; }
+      message('Routage du chevelu : ' + faites + ' liaison(s) routée(s) (' + f1 + ' sur le dessus) · ' + restent + ' restante(s)' + (nvp ? ' · ' + nvp + ' via(s) de plan dans les billes' : '') + (ns.th ? ' · ' + ns.th + ' via(s) thermique(s)' : '') + (ns.ep ? ' · ' + ns.ep + ' patte(s) de masse au carré central' : '') + (ns.via ? ' · ' + ns.via + ' sortie(s) vers plan' : '') + (npv.pous ? ' · ' + npv.pous + ' via(s) poussée(s) hors des pattes' : '') + (npv.chev ? ' · ' + npv.chev + ' via(s) de patte en chevelu (règles)' : '') +
         (hors.n ? ' · ' + hors.n + ' liaison(s) laissée(s) en chevelu (alimentation principale, patchs)' : '') + (function () { var p50 = passages50(); return p50 ? ' · ' + p50 + ' passage(s) sous une ligne 50 Ω (dernier recours)' : ''; })() + ' · ' + Math.round((Date.now() - t0) / 1000) + ' s' + (irr.ko.length ? ' · ATTENTION plan d\'alimentation coupé, vias non irriguées : ' + irr.ko.join(', ') + ' — Irrigation ▸ Placer' : ''), (!faites && !nvp && !ns.th && !ns.ep && !ns.via) || irr.ko.length > 0);
       toutRafraichir();
     }
@@ -17889,6 +19105,7 @@ function traduire(s) {
       B.pistes.forEach(function (t) { if (t.net === net && !estPont(t)) lg[t.w] = (lg[t.w] || 0) + optLong(t.pts); });
       Object.keys(lg).forEach(function (k) { if (lg[k] > m) { m = lg[k]; w = parseFloat(k); } });
       if (!w || optRf(net)) w = largeurNet(net);
+      if (VCC_SOUPLE) w = VCC_LARG;
       /* patte de signal : la piste n'est jamais plus large que la patte la plus fine de l'équipotentielle ; si la
          liaison ne passe pas, la largeur descend par paliers jusqu'à la moitié de cette patte */
       essais = [w];
@@ -17905,7 +19122,7 @@ function traduire(s) {
            alimentation principale : sur le dessus, sans via (elle n'a pas de plan) */
         res = essai(w, optRf(net) || net === netVcc() ? { couche: 1, stricte: true } : passe);
         for (k = 1; (!res || !res.pistes.length) && k < essais.length; k++) res = essai(essais[k], passe);
-        if ((!res || !res.pistes.length) && B.largeur < w - 1e-6 && !optRf(net)) res = essai(B.largeur, passe);
+        if ((!res || !res.pistes.length) && B.largeur < w - 1e-6 && !optRf(net) && !VCC_SOUPLE) res = essai(B.largeur, passe);
         if (res && res.pistes.length && optRf(net)) res.pistes.forEach(function (t2) { if (t2.pts.length > 4) t2.pts = optTirerRf(t2.pts, t2.w, t2.couche, net); });
         if (res && res.pistes.length) {
           B.pistes = B.pistes.concat(res.pistes); B.vias = B.vias.concat(viasNeuves(net, res.vias));
@@ -17924,7 +19141,7 @@ function traduire(s) {
           OPT.obs = {}; nets = optNetsChevelu(selNet, { n: 0 }, -1);
           if (nets.length) { suite(); return; }
         }
-        fin(); return;
+        phaseVcc(fin); return;
       }
       message('Routage du chevelu : passe ' + np + '/2 · ' + (i + 1) + '/' + nets.length + ' · ' + nets[i] + ' · ' + faites + ' liaison(s) routée(s)');
       avancement(titre(), np === 1 ? 'Étape 2/3 · passe 1/2 · sens horaire, dessus seul, sans via' : 'Étape 3/3 · passe 2/2 · sens anti-horaire, couches internes', i, nets.length,
@@ -17966,14 +19183,41 @@ function traduire(s) {
     function demarrer() {
     avancement(titre(), 'Étape 1/3 · sorties de masse et d\'alimentation', 0, 1, '');
     requestAnimationFrame(function () { setTimeout(function () {
+      npv = optPousserVias(selNet);
       nvp = optViasBillesPlan(selNet);
       ns = optSorties(selNet);
       passe = { couche: 1, stricte: PASSE1_STRICTE };
       optDebut(); nets = optNetsChevelu(selNet, hors, 1);
       if (!nets.length) { np = 2; f1 = 0; passe = { couche: signalInternes(B.nc).filter(function (x) { return !netRemp(x); })[0] || signalInternes(B.nc)[0] || bas(), stricte: false }; OPT.obs = {}; nets = optNetsChevelu(selNet, { n: 0 }, -1); }
-      if (!nets.length) { fin(); return; }
+      if (!nets.length) { phaseVcc(fin); return; }
       suite();
     }, 0); });
+    }
+    /* Étape 4 : il ne reste en chevelu que l'alimentation principale (dessus) : routée sur le dessus, sans via, pistes de
+       0,5 mm (largeur de la pastille si elle est plus fine), sortie de patte souple (biais à 45° permis) */
+    function phaseVcc(apres) {
+      var v = netVcc(), gr, c;
+      if (!v || (selNet !== null && selNet !== v)) { apres(); return; }
+      OPT.obs = {};
+      if (optNetsChevelu(null, { n: 0 }, -1).length) { apres(); return; }
+      gr = optGroupes(); c = optNbGroupes(v, gr) - 1;
+      if (c < 1) { apres(); return; }
+      avancement(titre(), 'Étape 4/4 · alimentation principale ' + v + ' sur le dessus', 0, 1, c + ' liaison(s)');
+      requestAnimationFrame(function () { setTimeout(function () {
+        var f0 = faites;
+        hors.n = Math.max(0, hors.n - c);
+        var rg = OPT.regles, r0 = restent;
+        /* d'abord en contournant les composants (aucun passage entre pattes voisines) ; ce qui reste en chevelu est
+           repris avec le passage entre pattes permis : le but est de router */
+        VCC_SOUPLE = true; OPT.axes = null; OPT.regles = rg.concat(optEntreToutes()); OPT.obs = {};
+        try {
+          un(v);
+          OPT.regles = rg; OPT.obs = {};
+          if (optNbGroupes(v, optGroupes()) > 1) { restent = r0; un(v); }
+        } finally { VCC_SOUPLE = false; OPT.axes = null; OPT.regles = rg; OPT.obs = {}; }
+        if (faites > f0) { f1 += faites - f0; dessiner(); }
+        apres();
+      }, 0); });
     }
   }
 
@@ -18129,7 +19373,7 @@ function traduire(s) {
       var face = c.dessous ? bas() : 1, tx0 = c.tx, ty0 = c.ty,
           autres = formes(tousPads().filter(function (p2) { return p2.ref !== c.ref && p2.couches.indexOf(face) >= 0; }).map(function (p2) { return p2.e; })),
           txts = B.comps.filter(function (d) { return d !== c && gab(d) && texteSerig(d) && !!d.dessous === !!c.dessous; }).map(function (d) { return { l: traitsComp(d), h: hTexte(d), bx: boiteComp(d) }; })
-            .concat(B.textes.filter(function (t) { return !!t.dessous === !!c.dessous; }).map(function (t) { return { l: traitsLibre(t), h: t.h, bx: boiteLibre(t) }; }));
+            .concat(B.textes.filter(function (t) { return !!t.dessous === !!c.dessous; }).map(function (t) { return { l: traitsLibre(t), h: hLibre(t), bx: boiteLibre(t) }; }));
       function serigOk() {
         var mes = formes(gab(c).el.filter(estPad).map(function (e) { return elMonde(c, e); })), tous = autres.concat(mes), bx;
         if (txts.some(function (t) { return texteSurPastille(t.l, t.h, t.bx, mes); })) return false;
@@ -18212,6 +19456,17 @@ function traduire(s) {
     if (B.route) terminerRoute();
     if (quoi === 'decouplage') { revueDecouplages(); return; }
     if (quoi === 'placerdec') { message('Placement des découplages…'); cv.style.cursor = 'progress'; requestAnimationFrame(function () { setTimeout(function () { try { placerDecouplages(); } finally { cv.style.cursor = B.mode === 'router' ? 'crosshair' : 'default'; } }, 0); }); return; }
+    if (quoi === 'pousservias') {
+      (function () {
+        var avant = instantane(), net = B.selP ? B.pistes[B.selP.i].net : (B.selV !== null ? B.vias[B.selV].net : null), r;
+        B.selP = null; B.selV = null;
+        optDebut(); r = optPousserVias(net); OPT = null; calibrerVias();
+        if (r.pous || r.chev) empiler(avant);
+        message('Vias de patte : ' + r.pous + ' poussée(s) hors des pattes · ' + r.chev + ' en chevelu (règles)');
+        toutRafraichir();
+      })();
+      return;
+    }
     if (quoi === 'chevelu') {
       message('Routage du chevelu…'); cv.style.cursor = 'progress';
       optRouterChevelu(B.selP ? B.pistes[B.selP.i].net : (B.selV !== null ? B.vias[B.selV].net : null));
@@ -18219,9 +19474,11 @@ function traduire(s) {
     }
     if (!B.pistes.length) { message('Aucune piste à optimiser.', true); return; }
     message('Optimisation en cours…'); cv.style.cursor = 'progress';
+    if (quoi === 'arrondir') { var selA = B.selP ? B.pistes[B.selP.i].net : (B.selV !== null ? B.vias[B.selV].net : null); requestAnimationFrame(function () { setTimeout(function () { try { arrondirTout(selA); } finally { cv.style.cursor = B.mode === 'router' ? 'crosshair' : 'default'; } }, 0); }); return; }
     if (quoi === 'rerouter') { optRerouter(B.selP ? B.pistes[B.selP.i].net : (B.selV !== null ? B.vias[B.selV].net : null)); return; }
     if (quoi === 'negocier') { var selN = B.selP ? B.pistes[B.selP.i].net : (B.selV !== null ? B.vias[B.selV].net : null); requestAnimationFrame(function () { setTimeout(function () { optNegocier(selN); }, 0); }); return; }
     if (quoi === 'forcer') { var selF = B.selP ? B.pistes[B.selP.i].net : (B.selV !== null ? B.vias[B.selV].net : null); requestAnimationFrame(function () { setTimeout(function () { optRerouterForce(selF); }, 0); }); return; }
+    if (quoi === 'elargir') { elargirPistes(); return; }
     if (quoi === 'rapprocher') { requestAnimationFrame(function () { setTimeout(optRapprocher, 0); }); return; }
     requestAnimationFrame(function () { setTimeout(function () {
       try { optLancer(quoi); } finally { cv.style.cursor = B.mode === 'router' ? 'crosshair' : 'default'; }
@@ -18272,8 +19529,8 @@ function traduire(s) {
     var m = $('menu'), r = $('btOptimiser').getBoundingClientRect(), cible = B.selV !== null ? 'via sélectionnée' : (B.selP ? 'piste sélectionnée' : 'tout le circuit');
     m.textContent = '';
     m.appendChild(E('div', 'titre', 'Optimiser · ' + cible));
-    [['poids', 'Pondérations du routage…'], ['chevelu', 'Router le chevelu (liaisons non routées)'], ['decouplage', 'Revue des découplages (propositions, appliquées au schéma)'], ['placerdec', 'Placer les découplages (au plus près de leur patte)'], ['rerouter', 'Re-router au plus court, ligne par ligne, puis tout'], ['forcer', 'Re-router quoi qu\'il en coûte (hors 50 Ω), gardé même plus long'], ['negocier', 'Re-router par négociation (optimum global, hors 50 Ω)'], ['rapprocher', 'Rapprocher les LED, résistances et condensateurs de liaison'], ['tout', 'Tout, dans cet ordre de priorité'], ['vias', '1 · Vias : au plus court, inutiles supprimées'], ['coudes', '2 · Coudes à 45° au lieu de 90°'],
-     ['ecarter', '3 · Écarter les pistes qui se longent'], ['centrer', '4 · Arrivées centrées, dans l\'axe des pastilles'], ['grille', '5 · Aligner sur la grille'], ['milieu', 'Centrer entre les voisines (hors « Tout »)']].forEach(function (x) {
+    [['poids', 'Pondérations du routage…'], ['chevelu', 'Router le chevelu (liaisons non routées)'], ['pousservias', 'Pousser les vias de patte en infraction (alimentations)'], ['decouplage', 'Revue des découplages (propositions, appliquées au schéma)'], ['placerdec', 'Placer les découplages (au plus près de leur patte)'], ['rerouter', 'Re-router au plus court, ligne par ligne, puis tout'], ['forcer', 'Re-router quoi qu\'il en coûte (hors 50 Ω), gardé même plus long'], ['negocier', 'Re-router par négociation (optimum global, hors 50 Ω)'], ['rapprocher', 'Rapprocher les LED, résistances et condensateurs de liaison'], ['tout', 'Tout, dans cet ordre de priorité'], ['vias', '1 · Vias : au plus court, inutiles supprimées'], ['coudes', '2 · Coudes à 45° au lieu de 90°'],
+     ['ecarter', '3 · Écarter les pistes qui se longent'], ['centrer', '4 · Arrivées centrées, dans l\'axe des pastilles'], ['grille', '5 · Aligner sur la grille'], ['milieu', 'Centrer entre les voisines (hors « Tout »)'], ['elargir', 'Élargir les pistes à 0,2 mm (hors « Tout »)']].forEach(function (x) {
       var o = E('div', 'option', x[1]);
       o.addEventListener('mousedown', function (e2) { e2.preventDefault(); e2.stopPropagation(); fermerMenu(); optimiser(x[0]); });
       m.appendChild(o);
@@ -18417,13 +19674,14 @@ function traduire(s) {
   var AP = { fichiers: [], couches: [], ct: null, vue: -1, z: 1, ox: 0, oy: 0, pan: null, ref: null, dpr: 1 };
   var COUL_FICHIER = [
     [/vernis-dessus/, '#E0B84A'], [/vernis-dessous/, '#5FB3B3'], [/serigraphie-dessus/, '#F0F0F0'],
-    [/serigraphie-dessous/, '#8FB0E8'], [/contour/, '#E8D44D'], [/percage/, '#FFFFFF']
+    [/serigraphie-dessous/, '#8FB0E8'], [/pate-dessus/, '#B8B8C8'], [/contour/, '#E8D44D'], [/percage/, '#FFFFFF']
   ];
   function couleurFichier(nom) { var i, m = /-cuivre(\d)[.-]/.exec(nom); if (m) return coulCouche(parseInt(m[1], 10)); for (i = 0; i < COUL_FICHIER.length; i++) if (COUL_FICHIER[i][0].test(nom)) return COUL_FICHIER[i][1]; return '#cccccc'; }
   function titreFichier(nom) {
-    var m = /-cuivre(\d)[.-]/.exec(nom), t = { gts: 'Vernis dessus', gbs: 'Vernis dessous',
-              gto: 'Sérigraphie dessus', gbo: 'Sérigraphie dessous', gko: 'Contour', drl: 'Perçage' }, e = nom.split('.').pop().toLowerCase();
-    if (m) return nomCouche(parseInt(m[1], 10));
+    /* titre tiré du nom du fichier seul : <nom>-cuivreN[-équipotentielle].gtl / .gNl / .gbl */
+    var m = /-cuivre(\d+)(?:-(.+?))?\.(g[a-z0-9]{2})$/i.exec(nom), t = { gts: 'Vernis dessus', gbs: 'Vernis dessous',
+              gto: 'Sérigraphie dessus', gbo: 'Sérigraphie dessous', gtp: 'Pâte à braser dessus', gko: 'Contour', drl: 'Perçage' }, e = nom.split('.').pop().toLowerCase();
+    if (m) return 'Cuivre ' + m[1] + ' (' + (/^gtl$/i.test(m[3]) ? 'dessus' : /^gbl$/i.test(m[3]) ? 'dessous' : 'interne') + ')' + (m[2] ? ' · ' + m[2] : '');
     return t[e] || nom;
   }
   /* Lecture Gerber RS-274X : ouvertures C, R, O, P ; D01, D02, D03 ; G01, G02, G03 (G75) ; G36/G37 ; LPD/LPC */
@@ -18582,7 +19840,7 @@ function traduire(s) {
     planche();
     drcLancer();
   }
-  function fermerApercu() { $('apercu').className = 'cache'; AP.couches = []; AP.fichiers = []; DRC = null; }
+  function fermerApercu() { $('apercu').className = 'cache'; AP.couches = []; AP.fichiers = []; AP.xyImport = null; $('apTelecharger').style.display = ''; DRC = null; }
   /* Vue agrandie : couches superposables, transparence, zoom, déplacement, coordonnées, distance (Maj + clic) */
   function ouvrirVueAp(i) {
     var l = $('apCouches'), k, L, d, cb, rg;
@@ -18684,8 +19942,9 @@ function traduire(s) {
      trou ; cuivre et trous trop près du bord. Erreur : zip grisé tant qu'elle n'est pas en dérogation (case
      cochée, enregistrée avec le circuit, DXF EXCL=) ; avertissement : information
      ====================================================================== */
-  /* Trou à trou bord à bord ; cuivre au bord (PCBCart 0,2 détouré + 30 %) ; bord de trou au bord (via 0,2 / trou 0,4 + 30 %) */
-  var DRC_MINI = { trous: 0.25, bord: 0.26, bordVia: 0.26, bordTrou: 0.52, via: 0.45 };
+  /* Cuivre au bord, via au bord, trou au bord : REGLE (PCBCart + 30 %) ; trou à trou bord à bord : non publié par PCBCart ;
+     via : diamètre de trou jusqu'auquel un trou est classé via (règle du bord) */
+  var DRC_MINI = { trous: 0.25, bord: REGLE.bord, bordVia: REGLE.bordVia, bordTrou: REGLE.bordTrou, via: 0.45 };
   var DRC = null;
   function drcExclu(d) { return (B.excl || []).indexOf(d.sig) >= 0; }
   function drcPos(x, y) { return '(' + mmTxt(x) + ' ; ' + mmTxt(y) + ')'; }
@@ -18712,6 +19971,7 @@ function traduire(s) {
       });
       etapes.push(function () { drcBilan(D, R); R = null; });
     }
+    if (AP.xyImport) etapes.push(function () { D.etape = 'XY'; majDrc(); drcXY(D); });
     (function suivant(k) {
       if (DRC !== D) return;
       if (k >= etapes.length) { D.fini = true; D.etape = ''; majDrc(); return; }
@@ -18792,7 +20052,7 @@ function traduire(s) {
     c.setTransform(1 / R.px, 0, 0, -1 / R.px, -R.X0 / R.px, R.Y1 / R.px);
     c.beginPath(); ctr.forEach(function (q, k2) { if (k2) c.lineTo(q.x, q.y); else c.moveTo(q.x, q.y); }); c.closePath();
     c.globalCompositeOperation = 'destination-out'; c.fill();
-    c.globalCompositeOperation = 'source-over'; c.strokeStyle = '#fff'; c.lineJoin = 'round'; c.lineWidth = 2 * DRC_MINI.bord; c.stroke();
+    c.globalCompositeOperation = 'source-over'; c.strokeStyle = '#fff'; c.lineJoin = 'round'; c.lineWidth = 2 * (DRC_MINI.bord - R.px); c.stroke(); /* tolérance : un pas de relecture (cuivre à la cote exacte du minimum) */
     d = c.getImageData(0, 0, R.W, R.H).data;
     for (i = 0; i < R.N; i++) R.bord[i] = d[4 * i + 3] >= 128 ? 1 : 0;
     d = null;
@@ -19047,6 +20307,68 @@ function traduire(s) {
     }
     return res;
   }
+  /* ---------- DRC : règles PCBCart que la relecture du cuivre ne distingue pas ----------
+     piste à pastille, pastille à pastille, bord du trou de via au bord d'une pastille CMS : erreurs ;
+     via dans une pastille CMS : avertissement (option de fabrication « Via in pad » à commander) */
+  function drcRegles(D) {
+    var pads = tousPads(), netPin = {}, P = [], tol = DRC_TOL, vip = [], i, j, k, a, b, t, v, e, g, s2, o;
+    function f3(x) { return String(Math.round(Math.max(0, x) * 1000) / 1000).replace('.', ','); }
+    function forme(e2) { var f = formePad(e2); return f.disque ? { k: 'd', c: { x: f.disque.x, y: f.disque.y }, r: f.disque.r } : { k: 'p', pts: f.pts.map(function (q) { return { x: q[0], y: q[1] }; }) }; }
+    function ecartFormes(A, Bf) {
+      var m = Infinity, k2;
+      if (A.k === 'd') return ecart(A.c, A.c, A.r, Bf).d;
+      for (k2 = 0; k2 < A.pts.length; k2++) m = Math.min(m, ecart(A.pts[k2], A.pts[(k2 + 1) % A.pts.length], 0, Bf).d);
+      if (Bf.k === 'p' && dansPoly(Bf.pts, A.pts[0])) m = Math.min(m, 0);
+      return m;
+    }
+    function dedans(q, F) { return F.k === 'd' ? dist(q, F.c) < F.r : dansPoly(F.pts, q); }
+    B.nets.forEach(function (n) { n.pins.forEach(function (x) { netPin[x] = n.nom; }); });
+    pads.forEach(function (p) {
+      var F = forme(p.e), bx = optBoite(F.k === 'd' ? { k: 'd', c: F.c, r: F.r } : { k: 'p', pts: F.pts }).bx;
+      P.push({ ref: p.ref, nom: p.nom, net: netPin[p.ref + ':' + p.nom] || '#' + p.ref + ':' + p.nom, couches: p.couches, smd: p.e.t === 'smd', F: F, bx: bx });
+    });
+    function proche(bx, x0, y0, x1, y1, m) { return !(bx[0] > x1 + m || bx[2] < x0 - m || bx[1] > y1 + m || bx[3] < y0 - m); }
+    /* piste à pastille */
+    for (i = 0; i < B.pistes.length; i++) {
+      t = B.pistes[i];
+      for (k = 0; k + 1 < t.pts.length; k++) {
+        a = t.pts[k]; b = t.pts[k + 1];
+        for (j = 0; j < P.length; j++) {
+          o = P[j];
+          if (o.net === t.net || o.couches.indexOf(t.couche) < 0 || !proche(o.bx, Math.min(a.x, b.x), Math.min(a.y, b.y), Math.max(a.x, b.x), Math.max(a.y, b.y), t.w / 2 + REGLE.pistePastille)) continue;
+          e = ecart(a, b, t.w / 2, o.F);
+          if (e.d >= REGLE.pistePastille - tol) continue;
+          D.err.push({ sig: 'PISTEPAD|' + t.couche + '|' + t.net + '|' + o.ref + ':' + o.nom, txt: 'DRC · piste à ' + f3(e.d) + ' mm de la pastille ' + o.ref + '.' + o.nom + ' (minimum ' + f3(REGLE.pistePastille) + ', PCBCart 4 mil + 30 %) · ' + nomCouche(t.couche) + ' · ' + t.net + ' ' + drcPos(e.p.x, e.p.y), x: e.p.x, y: e.p.y, n: t.couche });
+        }
+      }
+    }
+    /* pastille à pastille */
+    for (i = 0; i < P.length; i++) for (j = i + 1; j < P.length; j++) {
+      a = P[i]; b = P[j];
+      if (a.net === b.net || !proche(a.bx, b.bx[0], b.bx[1], b.bx[2], b.bx[3], REGLE.pastillePastille)) continue;
+      s2 = a.couches.filter(function (c2) { return b.couches.indexOf(c2) >= 0; });
+      if (!s2.length) continue;
+      g = Math.min(ecartFormes(a.F, b.F), ecartFormes(b.F, a.F));
+      if (g >= REGLE.pastillePastille - tol) continue;
+      D.err.push({ sig: 'PADPAD|' + a.ref + ':' + a.nom + '|' + b.ref + ':' + b.nom, txt: 'DRC · pastilles à ' + f3(g) + ' mm : ' + a.ref + '.' + a.nom + ' / ' + b.ref + '.' + b.nom + ' (minimum ' + f3(REGLE.pastillePastille) + ', PCBCart 5 mil + 30 %) · ' + nomCouche(s2[0]) + ' ' + drcPos((a.bx[0] + a.bx[2]) / 2, (a.bx[1] + a.bx[3]) / 2), x: (a.bx[0] + a.bx[2]) / 2, y: (a.bx[1] + a.bx[3]) / 2, n: s2[0] });
+    }
+    /* trou de via et pastilles CMS (toutes équipotentielles) */
+    for (i = 0; i < B.vias.length; i++) {
+      v = B.vias[i]; a = { x: v.x, y: v.y };
+      for (j = 0; j < P.length; j++) {
+        o = P[j];
+        if (!o.smd || !proche(o.bx, v.x, v.y, v.x, v.y, v.perc / 2 + REGLE.viaPastille)) continue;
+        if (dedans(a, o.F)) { vip.push(o.ref); continue; }
+        g = ecart(a, a, v.perc / 2, o.F).d;
+        if (g >= REGLE.viaPastille - tol) continue;
+        D.err.push({ sig: 'VIAPAD|' + v.x.toFixed(3) + ',' + v.y.toFixed(3) + '|' + o.ref + ':' + o.nom, txt: 'DRC · trou de via à ' + f3(g) + ' mm de la pastille ' + o.ref + '.' + o.nom + ' (minimum ' + f3(REGLE.viaPastille) + ', PCBCart 8 mil + 30 %) · ' + v.net + ' ' + drcPos(v.x, v.y), x: v.x, y: v.y, n: o.couches[0] });
+      }
+    }
+    if (vip.length) {
+      s2 = vip.filter(function (r2, k2, l2) { return l2.indexOf(r2) === k2; });
+      D.avt.push({ sig: 'VIAINPAD|' + vip.length, txt: 'DRC · ' + vip.length + ' via(s) dans des pastilles CMS (' + s2.slice(0, 6).join(', ') + (s2.length > 6 ? '…' : '') + ') : commander l\'option PCBCart « Via in pad » (via bouchée résine et recouverte)', x: B.vias[0].x, y: B.vias[0].y, n: 1 });
+    }
+  }
   /* ---------- DRC : bilan (connectivité, isolement, bord, largeur, couronnes) ---------- */
   function drcBilan(D, R) {
     var par = new Int32Array(R.tot), id = {}, rac = {}, parNet = {}, i, j, k, r, l, n, q, g, iso = B.isolement || MINI.isolement, agr = {}, mi = mires(AP.ct), az = cadreAzs(), cnt = 0;
@@ -19106,6 +20428,7 @@ function traduire(s) {
       if (!q) continue;
       D.err.push({ sig: 'ISO|' + k, txt: 'DRC · isolement ' + mmTxt(q.gap) + ' mm (minimum ' + mmTxt(iso) + ') · ' + nomCouche(q.n) + ' · ' + q.ia + ' / ' + q.ib + ' ' + drcPos(q.x, q.y), x: q.x, y: q.y, n: q.n });
     }
+    drcRegles(D);
     /* cuivre trop près du bord, largeur, couronnes */
     D.cu.forEach(function (C, j2) {
       var vu = {};
@@ -19231,8 +20554,92 @@ function traduire(s) {
     v.setUint32(12, tailleC, true); v.setUint32(16, pos, true); v.setUint16(20, 0, true);
     return new Blob(parts.concat(central, [v]), { type: 'application/zip' });
   }
+  /* ---------- Relecture d'un zip de fabrication (même format que l'export) ----------
+     Aperçu et même contrôle ERC / DRC sur les fichiers relus, contre le circuit ouvert ; fichier XY recoupé avec le
+     circuit (présence, couche, position à 0,01 mm, rotation) et avec le cuivre du dessus relu (chaque pastille CMS du
+     composant, placé selon le XY, tombe sur du cuivre) ; rien n'est écrit, pas de téléchargement */
+  function lireZipGerber(buf) {
+    var v = new DataView(buf), u = new Uint8Array(buf), i, e = -1, n, off, l = [], td = new TextDecoder('utf-8');
+    for (i = u.length - 22; i >= Math.max(0, u.length - 65557); i--) if (v.getUint32(i, true) === 0x06054b50) { e = i; break; }
+    if (e < 0) return Promise.reject(new Error('zip illisible'));
+    n = v.getUint16(e + 10, true); off = v.getUint32(e + 16, true);
+    for (i = 0; i < n; i++) {
+      if (v.getUint32(off, true) !== 0x02014b50) return Promise.reject(new Error('zip illisible'));
+      (function (meth, taille, nl, lo, nom) {
+        var d0 = lo + 30 + v.getUint16(lo + 26, true) + v.getUint16(lo + 28, true), brut = u.subarray(d0, d0 + taille);
+        if (/\/$/.test(nom)) return;
+        if (meth === 0) l.push(Promise.resolve([nom, td.decode(brut)]));
+        else if (meth === 8 && typeof DecompressionStream !== 'undefined')
+          l.push(new Response(new Blob([brut]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer().then(function (b) { return [nom, td.decode(b)]; }));
+        else l.push(Promise.reject(new Error(nom + ' : compression non prise en charge')));
+      })(v.getUint16(off + 10, true), v.getUint32(off + 20, true), v.getUint16(off + 28, true), v.getUint32(off + 42, true),
+         td.decode(u.subarray(off + 46, off + 46 + v.getUint16(off + 28, true))));
+      off += 46 + v.getUint16(off + 28, true) + v.getUint16(off + 30, true) + v.getUint16(off + 32, true);
+    }
+    return Promise.all(l);
+  }
+  function importerGerber(fl) {
+    var ct = calculerContour(), seul = !ct;
+    fl.arrayBuffer().then(lireZipGerber).then(function (l) {
+      var f = [], xy = null, c, g, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      l.forEach(function (x) { x[0] = x[0].replace(/^.*\//, ''); if (/-XY\.csv$/i.test(x[0])) xy = x; else if (/\.(g[a-z0-9]{2}|drl)$/i.test(x[0])) f.push(x); });
+      if (!f.length) { message('Relecture : aucun fichier Gerber dans ' + fl.name, true); return; }
+      /* projet vide : visionneuse autonome, contour tiré du fichier contour relu, contrôle géométrique seul */
+      if (seul) {
+        c = f.filter(function (x) { return /-contour\./i.test(x[0]) || /\.gko$/i.test(x[0]); })[0];
+        g = c && lireGerber(c[1]);
+        if (!g || !g.ops.length || !g.ops[0].pts) { message('Relecture : contour absent du zip', true); return; }
+        g.ops[0].pts.forEach(function (q) { x0 = Math.min(x0, q.x); y0 = Math.min(y0, q.y); x1 = Math.max(x1, q.x); y1 = Math.max(y1, q.y); });
+        ct = { nom: fl.name.replace(/\.zip$/i, ''), x0: x0, y0: y0, x1: x1, y1: y1, l: x1 - x0, h: y1 - y0 };
+      }
+      AP.xyImport = seul ? null : xy || ['', ''];
+      apercuGerber(f, ct);
+      AP.xy = null; $('apTelecharger').style.display = 'none';
+      message('Relecture : ' + fl.name + ' · ' + f.length + ' fichier(s)' + (xy ? ' + XY' : ' · XY absent') + (seul ? ' · visionneuse (projet vide) : contrôle géométrique seul' : ' · contrôle contre le circuit ouvert') + ', rien n\'est écrit');
+    }).catch(function (e) { message('Relecture : ' + ((e && e.message) || e), true); });
+  }
+  function lireXY(txt) {
+    var m = {};
+    (txt || '').split(/\r?\n/).slice(1).forEach(function (l) { var a = l.split(','); if (a.length >= 5 && a[0].trim()) m[a[0].trim()] = { x: parseFloat(a[1]), y: parseFloat(a[2]), couche: a[3].trim(), rot: parseFloat(a[4]) }; });
+    return m;
+  }
+  function drcXY(D) {
+    var xi = AP.xyImport, att, lu, cu1, c, cv, R2 = {}, ct = AP.ct;
+    function err(ref, txt, x, y) { D.err.push({ sig: 'XY|' + ref + '|' + txt, txt: 'XY · ' + ref + ' : ' + txt, x: x, y: y, n: 1 }); }
+    if (!xi[0]) { D.err.push({ sig: 'XY|absent', txt: 'XY · fichier <nom>-XY.csv absent du zip', x: ct.x0, y: ct.y0, n: 1 }); return; }
+    att = lireXY(xyCsv()); lu = lireXY(xi[1]);
+    cu1 = AP.couches.filter(function (L) { return /-cuivre1\./.test(L.nom) && L.ger; })[0];
+    if (cu1) {
+      R2.px = 0.05; R2.X0 = ct.x0 - 1; R2.Y1 = ct.y0 + ct.h + 1; R2.W = Math.ceil((ct.l + 2) / R2.px); R2.H = Math.ceil((ct.h + 2) / R2.px);
+      cv = document.createElement('canvas'); cv.width = R2.W; cv.height = R2.H; c = cv.getContext('2d', { willReadFrequently: true });
+      c.setTransform(1 / R2.px, 0, 0, -1 / R2.px, -R2.X0 / R2.px, R2.Y1 / R2.px);
+      tracerCouche(c, { nom: cu1.nom, ger: cu1.ger, coul: '#fff' }, []); /* sans les perçages : via dans la pastille */
+      R2.d = c.getImageData(0, 0, R2.W, R2.H).data;
+    }
+    function surCuivre(x, y) { var i = Math.floor((x - R2.X0) / R2.px), j = Math.floor((R2.Y1 - y) / R2.px); return i >= 0 && j >= 0 && i < R2.W && j < R2.H && R2.d[4 * (j * R2.W + i) + 3] >= 128; }
+    Object.keys(att).forEach(function (r) {
+      var a = att[r], b = lu[r], comp, p, dr, cs, sn;
+      if (!b) { err(r, 'absent du fichier XY', a.x, a.y); return; }
+      if (b.couche !== 'Top') err(r, 'couche ' + b.couche + ' (circuit : Top)', b.x, b.y);
+      if (!(Math.sqrt((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y)) <= 0.01)) err(r, 'position ' + mmTxt(b.x) + ' ; ' + mmTxt(b.y) + ' (circuit : ' + mmTxt(a.x) + ' ; ' + mmTxt(a.y) + ')', a.x, a.y);
+      dr = isNaN(b.rot) ? NaN : (((b.rot - a.rot) % 360) + 360) % 360;
+      if (!(dr <= 0.01 || dr >= 359.99)) err(r, 'rotation ' + b.rot + '° (circuit : ' + a.rot + '°)', a.x, a.y);
+      if (!R2.d || isNaN(b.x) || isNaN(b.y) || isNaN(dr)) return;
+      comp = B.comps.filter(function (c2) { return ascii(c2.ref) === r; })[0]; p = comp && gabPose(comp);
+      if (!p) return;
+      cs = Math.cos(dr * Math.PI / 180); sn = Math.sin(dr * Math.PI / 180);
+      p.el.forEach(function (e) {
+        var w, dx, dy, x, y;
+        if (e.t !== 'smd' || e.via) return;
+        w = elMonde(comp, e); dx = w.x - a.x; dy = w.y - a.y; x = b.x + dx * cs - dy * sn; y = b.y + dx * sn + dy * cs;
+        if (!surCuivre(x, y)) err(r, 'patte ' + e.nom + ' hors du cuivre relu (' + mmTxt(x) + ' ; ' + mmTxt(y) + ')', x, y);
+      });
+    });
+    Object.keys(lu).forEach(function (r) { if (!att[r]) err(r, 'dans le fichier XY mais pas parmi les composants posés du circuit', lu[r].x, lu[r].y); });
+  }
+  $('fichierGerber').addEventListener('change', function () { if (this.files && this.files[0]) importerGerber(this.files[0]); });
   $('apTelecharger').addEventListener('click', function () {
-    var f = AP.fichiers, base = f[0][0].replace(/-cuivre1\.gtl$/i, ''), nom = base + '-gerber.zip', url = URL.createObjectURL(zip(f)), a = document.createElement('a');
+    var f = AP.fichiers.concat(AP.xy ? [AP.xy] : []), base = f[0][0].replace(/-cuivre1\.gtl$/i, ''), nom = base + '-gerber.zip', url = URL.createObjectURL(zip(f)), a = document.createElement('a');
     a.href = url; a.download = nom;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
@@ -19247,7 +20654,7 @@ function traduire(s) {
      ====================================================================== */
   var CALQUES = [['CUIVRE_1', 1], ['CUIVRE_2', 6], ['CUIVRE_3', 4], ['CUIVRE_4', 5], ['CUIVRE_5', 3], ['CUIVRE_6', 30], ['CUIVRE_7', 40], ['CUIVRE_8', 60], ['VERNIS_DESSUS', 8], ['VERNIS_DESSOUS', 9],
                  ['TEXTE_DESSUS', 7], ['TEXTE_DESSOUS', 150], ['PERCAGE', 2], ['CHEVELU', 51], ['AZSCAD', 8]];
-  var MARGE_VERNIS = 0.1;
+  var MARGE_VERNIS = REGLE.vernis;
   function nb(v) { return String(arr(v)); }
   function Dxf() { this.l = []; }
   Dxf.prototype.g = function (code, val) { this.l.push(String(code), String(val)); return this; };
@@ -19338,7 +20745,7 @@ function traduire(s) {
     for (k in B.memoGab) if (B.memoGab.hasOwnProperty(k)) memo.push(k + ':' + B.memoGab[k]);
     d.g(0, 'POINT').g(8, 'AZSCAD').g(10, 0).g(20, 0).g(30, 0);
     d.xdata(['BOARD', 'VERSION=0.8.0', 'LIB=' + B.libNom, 'SCH=' + B.schNom, 'MEMO=' + memo.join(';'),
-             'LARGEUR=' + B.largeur, 'VIA=' + B.via.perc + '/' + B.via.diam, 'SUBSTRAT=' + B.substrat, 'ISOLEMENT=' + B.isolement, 'REGLESAUTO=' + (B.reglesAuto ? 1 : 0), 'POIDS=' + poidsTxt(poids()), 'COUCHES=' + B.nc, 'GRILLE=' + ($('selGrille').value === 'auto' ? 'auto' : B.grille), 'PLANVCC=' + B.planVcc, 'PLANSAL=' + B.plansAl, 'DEGPLAN=' + B.degPlan, 'HDIEL=' + B.hDiel, 'REMP=' + B.remp, 'SERIG=' + B.serig.h + '/' + B.serig.contenu + '/' + B.serig.orient, 'COUPE=' + (B.coupe ? (B.coupe.agndG ? 'G' : 'D') + ':' + B.coupe.pts.map(function (q) { return q.x + ',' + q.y; }).join(';') : ''), 'CONTOUR=' + B.contour.type + ':' + B.contour.l + 'x' + B.contour.h + (typeof B.contour.x0 === 'number' ? '@' + B.contour.x0 + ',' + B.contour.y0 : ''), 'BORD=' + margeContour() + '/' + coinsContour() + '/' + rayonCoin(), 'EXCL=' + (B.excl || []).join('~')]);
+             'LARGEUR=' + B.largeur, 'VIA=' + B.via.perc + '/' + B.via.diam, 'SUBSTRAT=' + B.substrat, 'ISOLEMENT=' + B.isolement, 'REGLESAUTO=' + (B.reglesAuto ? 1 : 0), 'POIDS=' + poidsTxt(poids()), 'COUCHES=' + B.nc, 'GRILLE=' + ($('selGrille').value === 'auto' ? 'auto' : B.grille), 'PLANVCC=' + B.planVcc, 'PLANSAL=' + B.plansAl, 'HDIEL=' + B.hDiel, 'REMP=' + B.remp, 'SERIG=' + B.serig.h + '/' + B.serig.contenu + '/' + B.serig.orient, 'COUPE=' + (B.coupe ? (B.coupe.agndG ? 'G' : 'D') + ':' + B.coupe.pts.map(function (q) { return q.x + ',' + q.y; }).join(';') : ''), 'CONTOUR=' + B.contour.type + ':' + B.contour.l + 'x' + B.contour.h + (typeof B.contour.x0 === 'number' ? '@' + B.contour.x0 + ',' + B.contour.y0 : ''), 'BORD=' + margeContour() + '/' + coinsContour() + '/' + rayonCoin(), 'EXCL=' + (B.excl || []).join('~')]);
     for (i = 0; i < B.comps.length; i++) {
       c = B.comps[i];
       d.g(0, 'INSERT').g(8, '0').g(2, 'P_' + c.id).g(10, nb(c.x)).g(20, nb(c.y)).g(30, 0).g(50, nb(c.rot));
@@ -19503,6 +20910,7 @@ function traduire(s) {
     enrProj: function () { if (hote()) hote().enregistrerProjet(); },
     maj: function () { if (hote()) hote().majCircuit(); },
     gerber: exporterGerber,
+    importGerber: function () { var f = $('fichierGerber'); f.value = ''; f.click(); },
     bomXls: exporterNomenclatureXls,
     bom: exporterNomenclature
   };
